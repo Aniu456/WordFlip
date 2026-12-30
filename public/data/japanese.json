@@ -1,0 +1,3258 @@
+{
+  "version": 1,
+  "language": "ja",
+  "categories": [
+    {
+      "id": "greetings",
+      "title": "问候与日常",
+      "count": 23
+    },
+    {
+      "id": "time",
+      "title": "数字与时间",
+      "count": 47
+    },
+    {
+      "id": "people",
+      "title": "家庭与人",
+      "count": 33
+    },
+    {
+      "id": "food",
+      "title": "食物与饮品",
+      "count": 38
+    },
+    {
+      "id": "places",
+      "title": "地点与交通",
+      "count": 38
+    },
+    {
+      "id": "objects",
+      "title": "物品与身体",
+      "count": 41
+    },
+    {
+      "id": "verbs",
+      "title": "动词",
+      "count": 54
+    },
+    {
+      "id": "adjectives",
+      "title": "形容词",
+      "count": 57
+    },
+    {
+      "id": "nature",
+      "title": "自然与生活",
+      "count": 35
+    },
+    {
+      "id": "common",
+      "title": "方位与常用词",
+      "count": 34
+    }
+  ],
+  "words": [
+    {
+      "id": "ja-1",
+      "word": "おはようございます",
+      "kana": "おはようございます",
+      "romaji": "ohayou gozaimasu",
+      "meaning": "早上好（礼貌）",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-2",
+      "word": "おはよう",
+      "kana": "おはよう",
+      "romaji": "ohayou",
+      "meaning": "早上好",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-3",
+      "word": "こんにちは",
+      "kana": "こんにちは",
+      "romaji": "konnichiwa",
+      "meaning": "你好；午安",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-4",
+      "word": "こんばんは",
+      "kana": "こんばんは",
+      "romaji": "konbanwa",
+      "meaning": "晚上好",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-5",
+      "word": "おやすみなさい",
+      "kana": "おやすみなさい",
+      "romaji": "oyasuminasai",
+      "meaning": "晚安",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-6",
+      "word": "さようなら",
+      "kana": "さようなら",
+      "romaji": "sayounara",
+      "meaning": "再见",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-7",
+      "word": "ありがとう",
+      "kana": "ありがとう",
+      "romaji": "arigatou",
+      "meaning": "谢谢",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-8",
+      "word": "ありがとうございます",
+      "kana": "ありがとうございます",
+      "romaji": "arigatou gozaimasu",
+      "meaning": "非常感谢",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-9",
+      "word": "すみません",
+      "kana": "すみません",
+      "romaji": "sumimasen",
+      "meaning": "对不起；劳驾",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-10",
+      "word": "ごめんなさい",
+      "kana": "ごめんなさい",
+      "romaji": "gomennasai",
+      "meaning": "对不起",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-11",
+      "word": "はじめまして",
+      "kana": "はじめまして",
+      "romaji": "hajimemashite",
+      "meaning": "初次见面",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-12",
+      "word": "よろしくお願いします",
+      "kana": "よろしくおねがいします",
+      "romaji": "yoroshiku onegaishimasu",
+      "meaning": "请多关照",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-13",
+      "word": "いただきます",
+      "kana": "いただきます",
+      "romaji": "itadakimasu",
+      "meaning": "我开动了",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-14",
+      "word": "ごちそうさまでした",
+      "kana": "ごちそうさまでした",
+      "romaji": "gochisousama deshita",
+      "meaning": "我吃饱了（餐后致谢）",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-15",
+      "word": "いってきます",
+      "kana": "いってきます",
+      "romaji": "itte kimasu",
+      "meaning": "我出门了",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-16",
+      "word": "いってらっしゃい",
+      "kana": "いってらっしゃい",
+      "romaji": "itterasshai",
+      "meaning": "路上小心（送别）",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-17",
+      "word": "ただいま",
+      "kana": "ただいま",
+      "romaji": "tadaima",
+      "meaning": "我回来了",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-18",
+      "word": "おかえりなさい",
+      "kana": "おかえりなさい",
+      "romaji": "okaerinasai",
+      "meaning": "欢迎回来",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-19",
+      "word": "失礼します",
+      "kana": "しつれいします",
+      "romaji": "shitsurei shimasu",
+      "meaning": "打扰了；告辞了",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-20",
+      "word": "大丈夫",
+      "kana": "だいじょうぶ",
+      "romaji": "daijoubu",
+      "meaning": "没关系；没问题",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-21",
+      "word": "はい",
+      "kana": "はい",
+      "romaji": "hai",
+      "meaning": "是的",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-22",
+      "word": "いいえ",
+      "kana": "いいえ",
+      "romaji": "iie",
+      "meaning": "不是；不",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-23",
+      "word": "どういたしまして",
+      "kana": "どういたしまして",
+      "romaji": "douitashimashite",
+      "meaning": "不客气",
+      "category": "greetings"
+    },
+    {
+      "id": "ja-24",
+      "word": "一",
+      "kana": "いち",
+      "romaji": "ichi",
+      "meaning": "一",
+      "category": "time"
+    },
+    {
+      "id": "ja-25",
+      "word": "二",
+      "kana": "に",
+      "romaji": "ni",
+      "meaning": "二",
+      "category": "time"
+    },
+    {
+      "id": "ja-26",
+      "word": "三",
+      "kana": "さん",
+      "romaji": "san",
+      "meaning": "三",
+      "category": "time"
+    },
+    {
+      "id": "ja-27",
+      "word": "四",
+      "kana": "よん",
+      "romaji": "yon",
+      "meaning": "四",
+      "category": "time"
+    },
+    {
+      "id": "ja-28",
+      "word": "五",
+      "kana": "ご",
+      "romaji": "go",
+      "meaning": "五",
+      "category": "time"
+    },
+    {
+      "id": "ja-29",
+      "word": "六",
+      "kana": "ろく",
+      "romaji": "roku",
+      "meaning": "六",
+      "category": "time"
+    },
+    {
+      "id": "ja-30",
+      "word": "七",
+      "kana": "なな",
+      "romaji": "nana",
+      "meaning": "七",
+      "category": "time"
+    },
+    {
+      "id": "ja-31",
+      "word": "八",
+      "kana": "はち",
+      "romaji": "hachi",
+      "meaning": "八",
+      "category": "time"
+    },
+    {
+      "id": "ja-32",
+      "word": "九",
+      "kana": "きゅう",
+      "romaji": "kyuu",
+      "meaning": "九",
+      "category": "time"
+    },
+    {
+      "id": "ja-33",
+      "word": "十",
+      "kana": "じゅう",
+      "romaji": "juu",
+      "meaning": "十",
+      "category": "time"
+    },
+    {
+      "id": "ja-34",
+      "word": "百",
+      "kana": "ひゃく",
+      "romaji": "hyaku",
+      "meaning": "一百",
+      "category": "time"
+    },
+    {
+      "id": "ja-35",
+      "word": "千",
+      "kana": "せん",
+      "romaji": "sen",
+      "meaning": "一千",
+      "category": "time"
+    },
+    {
+      "id": "ja-36",
+      "word": "万",
+      "kana": "まん",
+      "romaji": "man",
+      "meaning": "一万",
+      "category": "time"
+    },
+    {
+      "id": "ja-37",
+      "word": "今日",
+      "kana": "きょう",
+      "romaji": "kyou",
+      "meaning": "今天",
+      "category": "time"
+    },
+    {
+      "id": "ja-38",
+      "word": "明日",
+      "kana": "あした",
+      "romaji": "ashita",
+      "meaning": "明天",
+      "category": "time"
+    },
+    {
+      "id": "ja-39",
+      "word": "昨日",
+      "kana": "きのう",
+      "romaji": "kinou",
+      "meaning": "昨天",
+      "category": "time"
+    },
+    {
+      "id": "ja-40",
+      "word": "今",
+      "kana": "いま",
+      "romaji": "ima",
+      "meaning": "现在",
+      "category": "time"
+    },
+    {
+      "id": "ja-41",
+      "word": "朝",
+      "kana": "あさ",
+      "romaji": "asa",
+      "meaning": "早晨",
+      "category": "time"
+    },
+    {
+      "id": "ja-42",
+      "word": "昼",
+      "kana": "ひる",
+      "romaji": "hiru",
+      "meaning": "中午；白天",
+      "category": "time"
+    },
+    {
+      "id": "ja-43",
+      "word": "夜",
+      "kana": "よる",
+      "romaji": "yoru",
+      "meaning": "夜晚",
+      "category": "time"
+    },
+    {
+      "id": "ja-44",
+      "word": "夕方",
+      "kana": "ゆうがた",
+      "romaji": "yuugata",
+      "meaning": "傍晚",
+      "category": "time"
+    },
+    {
+      "id": "ja-45",
+      "word": "時間",
+      "kana": "じかん",
+      "romaji": "jikan",
+      "meaning": "时间",
+      "category": "time"
+    },
+    {
+      "id": "ja-46",
+      "word": "毎週",
+      "kana": "まいしゅう",
+      "romaji": "maishuu",
+      "meaning": "每周",
+      "category": "time"
+    },
+    {
+      "id": "ja-47",
+      "word": "毎日",
+      "kana": "まいにち",
+      "romaji": "mainichi",
+      "meaning": "每天",
+      "category": "time"
+    },
+    {
+      "id": "ja-48",
+      "word": "今週",
+      "kana": "こんしゅう",
+      "romaji": "konshuu",
+      "meaning": "本周",
+      "category": "time"
+    },
+    {
+      "id": "ja-49",
+      "word": "来週",
+      "kana": "らいしゅう",
+      "romaji": "raishuu",
+      "meaning": "下周",
+      "category": "time"
+    },
+    {
+      "id": "ja-50",
+      "word": "先週",
+      "kana": "せんしゅう",
+      "romaji": "senshuu",
+      "meaning": "上周",
+      "category": "time"
+    },
+    {
+      "id": "ja-51",
+      "word": "今月",
+      "kana": "こんげつ",
+      "romaji": "kongetsu",
+      "meaning": "这个月",
+      "category": "time"
+    },
+    {
+      "id": "ja-52",
+      "word": "来月",
+      "kana": "らいげつ",
+      "romaji": "raigetsu",
+      "meaning": "下个月",
+      "category": "time"
+    },
+    {
+      "id": "ja-53",
+      "word": "先月",
+      "kana": "せんげつ",
+      "romaji": "sengetsu",
+      "meaning": "上个月",
+      "category": "time"
+    },
+    {
+      "id": "ja-54",
+      "word": "今年",
+      "kana": "ことし",
+      "romaji": "kotoshi",
+      "meaning": "今年",
+      "category": "time"
+    },
+    {
+      "id": "ja-55",
+      "word": "来年",
+      "kana": "らいねん",
+      "romaji": "rainen",
+      "meaning": "明年",
+      "category": "time"
+    },
+    {
+      "id": "ja-56",
+      "word": "去年",
+      "kana": "きょねん",
+      "romaji": "kyonen",
+      "meaning": "去年",
+      "category": "time"
+    },
+    {
+      "id": "ja-57",
+      "word": "月曜日",
+      "kana": "げつようび",
+      "romaji": "getsuyoubi",
+      "meaning": "星期一",
+      "category": "time"
+    },
+    {
+      "id": "ja-58",
+      "word": "火曜日",
+      "kana": "かようび",
+      "romaji": "kayoubi",
+      "meaning": "星期二",
+      "category": "time"
+    },
+    {
+      "id": "ja-59",
+      "word": "水曜日",
+      "kana": "すいようび",
+      "romaji": "suiyoubi",
+      "meaning": "星期三",
+      "category": "time"
+    },
+    {
+      "id": "ja-60",
+      "word": "木曜日",
+      "kana": "もくようび",
+      "romaji": "mokuyoubi",
+      "meaning": "星期四",
+      "category": "time"
+    },
+    {
+      "id": "ja-61",
+      "word": "金曜日",
+      "kana": "きんようび",
+      "romaji": "kin'youbi",
+      "meaning": "星期五",
+      "category": "time"
+    },
+    {
+      "id": "ja-62",
+      "word": "土曜日",
+      "kana": "どようび",
+      "romaji": "doyoubi",
+      "meaning": "星期六",
+      "category": "time"
+    },
+    {
+      "id": "ja-63",
+      "word": "日曜日",
+      "kana": "にちようび",
+      "romaji": "nichiyoubi",
+      "meaning": "星期日",
+      "category": "time"
+    },
+    {
+      "id": "ja-64",
+      "word": "週末",
+      "kana": "しゅうまつ",
+      "romaji": "shuumatsu",
+      "meaning": "周末",
+      "category": "time"
+    },
+    {
+      "id": "ja-65",
+      "word": "春",
+      "kana": "はる",
+      "romaji": "haru",
+      "meaning": "春天",
+      "category": "time"
+    },
+    {
+      "id": "ja-66",
+      "word": "夏",
+      "kana": "なつ",
+      "romaji": "natsu",
+      "meaning": "夏天",
+      "category": "time"
+    },
+    {
+      "id": "ja-67",
+      "word": "秋",
+      "kana": "あき",
+      "romaji": "aki",
+      "meaning": "秋天",
+      "category": "time"
+    },
+    {
+      "id": "ja-68",
+      "word": "冬",
+      "kana": "ふゆ",
+      "romaji": "fuyu",
+      "meaning": "冬天",
+      "category": "time"
+    },
+    {
+      "id": "ja-69",
+      "word": "誕生日",
+      "kana": "たんじょうび",
+      "romaji": "tanjoubi",
+      "meaning": "生日",
+      "category": "time"
+    },
+    {
+      "id": "ja-70",
+      "word": "休日",
+      "kana": "きゅうじつ",
+      "romaji": "kyuujitsu",
+      "meaning": "休息日",
+      "category": "time"
+    },
+    {
+      "id": "ja-71",
+      "word": "私",
+      "kana": "わたし",
+      "romaji": "watashi",
+      "meaning": "我",
+      "category": "people"
+    },
+    {
+      "id": "ja-72",
+      "word": "あなた",
+      "kana": "あなた",
+      "romaji": "anata",
+      "meaning": "你",
+      "category": "people"
+    },
+    {
+      "id": "ja-73",
+      "word": "彼",
+      "kana": "かれ",
+      "romaji": "kare",
+      "meaning": "他",
+      "category": "people"
+    },
+    {
+      "id": "ja-74",
+      "word": "彼女",
+      "kana": "かのじょ",
+      "romaji": "kanojo",
+      "meaning": "她",
+      "category": "people"
+    },
+    {
+      "id": "ja-75",
+      "word": "私たち",
+      "kana": "わたしたち",
+      "romaji": "watashitachi",
+      "meaning": "我们",
+      "category": "people"
+    },
+    {
+      "id": "ja-76",
+      "word": "家族",
+      "kana": "かぞく",
+      "romaji": "kazoku",
+      "meaning": "家人；家庭",
+      "category": "people"
+    },
+    {
+      "id": "ja-77",
+      "word": "父",
+      "kana": "ちち",
+      "romaji": "chichi",
+      "meaning": "（我的）父亲",
+      "category": "people"
+    },
+    {
+      "id": "ja-78",
+      "word": "母",
+      "kana": "はは",
+      "romaji": "haha",
+      "meaning": "（我的）母亲",
+      "category": "people"
+    },
+    {
+      "id": "ja-79",
+      "word": "お父さん",
+      "kana": "おとうさん",
+      "romaji": "otousan",
+      "meaning": "爸爸",
+      "category": "people"
+    },
+    {
+      "id": "ja-80",
+      "word": "お母さん",
+      "kana": "おかあさん",
+      "romaji": "okaasan",
+      "meaning": "妈妈",
+      "category": "people"
+    },
+    {
+      "id": "ja-81",
+      "word": "兄",
+      "kana": "あに",
+      "romaji": "ani",
+      "meaning": "（我的）哥哥",
+      "category": "people"
+    },
+    {
+      "id": "ja-82",
+      "word": "姉",
+      "kana": "あね",
+      "romaji": "ane",
+      "meaning": "（我的）姐姐",
+      "category": "people"
+    },
+    {
+      "id": "ja-83",
+      "word": "弟",
+      "kana": "おとうと",
+      "romaji": "otouto",
+      "meaning": "弟弟",
+      "category": "people"
+    },
+    {
+      "id": "ja-84",
+      "word": "妹",
+      "kana": "いもうと",
+      "romaji": "imouto",
+      "meaning": "妹妹",
+      "category": "people"
+    },
+    {
+      "id": "ja-85",
+      "word": "夫",
+      "kana": "おっと",
+      "romaji": "otto",
+      "meaning": "丈夫",
+      "category": "people"
+    },
+    {
+      "id": "ja-86",
+      "word": "妻",
+      "kana": "つま",
+      "romaji": "tsuma",
+      "meaning": "妻子",
+      "category": "people"
+    },
+    {
+      "id": "ja-87",
+      "word": "両親",
+      "kana": "りょうしん",
+      "romaji": "ryoushin",
+      "meaning": "父母",
+      "category": "people"
+    },
+    {
+      "id": "ja-88",
+      "word": "子供",
+      "kana": "こども",
+      "romaji": "kodomo",
+      "meaning": "孩子",
+      "category": "people"
+    },
+    {
+      "id": "ja-89",
+      "word": "赤ちゃん",
+      "kana": "あかちゃん",
+      "romaji": "akachan",
+      "meaning": "婴儿",
+      "category": "people"
+    },
+    {
+      "id": "ja-90",
+      "word": "おじいさん",
+      "kana": "おじいさん",
+      "romaji": "ojiisan",
+      "meaning": "祖父；老爷爷",
+      "category": "people"
+    },
+    {
+      "id": "ja-91",
+      "word": "おばあさん",
+      "kana": "おばあさん",
+      "romaji": "obaasan",
+      "meaning": "祖母；老奶奶",
+      "category": "people"
+    },
+    {
+      "id": "ja-92",
+      "word": "友達",
+      "kana": "ともだち",
+      "romaji": "tomodachi",
+      "meaning": "朋友",
+      "category": "people"
+    },
+    {
+      "id": "ja-93",
+      "word": "先生",
+      "kana": "せんせい",
+      "romaji": "sensei",
+      "meaning": "老师",
+      "category": "people"
+    },
+    {
+      "id": "ja-94",
+      "word": "学生",
+      "kana": "がくせい",
+      "romaji": "gakusei",
+      "meaning": "学生",
+      "category": "people"
+    },
+    {
+      "id": "ja-95",
+      "word": "医者",
+      "kana": "いしゃ",
+      "romaji": "isha",
+      "meaning": "医生",
+      "category": "people"
+    },
+    {
+      "id": "ja-96",
+      "word": "看護師",
+      "kana": "かんごし",
+      "romaji": "kangoshi",
+      "meaning": "护士",
+      "category": "people"
+    },
+    {
+      "id": "ja-97",
+      "word": "店員",
+      "kana": "てんいん",
+      "romaji": "ten'in",
+      "meaning": "店员",
+      "category": "people"
+    },
+    {
+      "id": "ja-98",
+      "word": "会社員",
+      "kana": "かいしゃいん",
+      "romaji": "kaishain",
+      "meaning": "公司职员",
+      "category": "people"
+    },
+    {
+      "id": "ja-99",
+      "word": "男の人",
+      "kana": "おとこのひと",
+      "romaji": "otoko no hito",
+      "meaning": "男人",
+      "category": "people"
+    },
+    {
+      "id": "ja-100",
+      "word": "女の人",
+      "kana": "おんなのひと",
+      "romaji": "onna no hito",
+      "meaning": "女人",
+      "category": "people"
+    },
+    {
+      "id": "ja-101",
+      "word": "隣",
+      "kana": "となり",
+      "romaji": "tonari",
+      "meaning": "旁边；隔壁",
+      "category": "people"
+    },
+    {
+      "id": "ja-102",
+      "word": "名前",
+      "kana": "なまえ",
+      "romaji": "namae",
+      "meaning": "名字",
+      "category": "people"
+    },
+    {
+      "id": "ja-103",
+      "word": "人",
+      "kana": "ひと",
+      "romaji": "hito",
+      "meaning": "人",
+      "category": "people"
+    },
+    {
+      "id": "ja-104",
+      "word": "ご飯",
+      "kana": "ごはん",
+      "romaji": "gohan",
+      "meaning": "米饭；饭菜",
+      "category": "food"
+    },
+    {
+      "id": "ja-105",
+      "word": "パン",
+      "kana": "パン",
+      "romaji": "pan",
+      "meaning": "面包",
+      "category": "food"
+    },
+    {
+      "id": "ja-106",
+      "word": "水",
+      "kana": "みず",
+      "romaji": "mizu",
+      "meaning": "水",
+      "category": "food"
+    },
+    {
+      "id": "ja-107",
+      "word": "お茶",
+      "kana": "おちゃ",
+      "romaji": "ocha",
+      "meaning": "茶",
+      "category": "food"
+    },
+    {
+      "id": "ja-108",
+      "word": "コーヒー",
+      "kana": "コーヒー",
+      "romaji": "koohii",
+      "meaning": "咖啡",
+      "category": "food"
+    },
+    {
+      "id": "ja-109",
+      "word": "紅茶",
+      "kana": "こうちゃ",
+      "romaji": "koucha",
+      "meaning": "红茶",
+      "category": "food"
+    },
+    {
+      "id": "ja-110",
+      "word": "牛乳",
+      "kana": "ぎゅうにゅう",
+      "romaji": "gyuunyuu",
+      "meaning": "牛奶",
+      "category": "food"
+    },
+    {
+      "id": "ja-111",
+      "word": "ジュース",
+      "kana": "ジュース",
+      "romaji": "juusu",
+      "meaning": "果汁",
+      "category": "food"
+    },
+    {
+      "id": "ja-112",
+      "word": "ビール",
+      "kana": "ビール",
+      "romaji": "biiru",
+      "meaning": "啤酒",
+      "category": "food"
+    },
+    {
+      "id": "ja-113",
+      "word": "お酒",
+      "kana": "おさけ",
+      "romaji": "osake",
+      "meaning": "酒",
+      "category": "food"
+    },
+    {
+      "id": "ja-114",
+      "word": "肉",
+      "kana": "にく",
+      "romaji": "niku",
+      "meaning": "肉",
+      "category": "food"
+    },
+    {
+      "id": "ja-115",
+      "word": "豚肉",
+      "kana": "ぶたにく",
+      "romaji": "butaniku",
+      "meaning": "猪肉",
+      "category": "food"
+    },
+    {
+      "id": "ja-116",
+      "word": "牛肉",
+      "kana": "ぎゅうにく",
+      "romaji": "gyuuniku",
+      "meaning": "牛肉",
+      "category": "food"
+    },
+    {
+      "id": "ja-117",
+      "word": "鶏肉",
+      "kana": "とりにく",
+      "romaji": "toriniku",
+      "meaning": "鸡肉",
+      "category": "food"
+    },
+    {
+      "id": "ja-118",
+      "word": "魚",
+      "kana": "さかな",
+      "romaji": "sakana",
+      "meaning": "鱼",
+      "category": "food"
+    },
+    {
+      "id": "ja-119",
+      "word": "卵",
+      "kana": "たまご",
+      "romaji": "tamago",
+      "meaning": "鸡蛋",
+      "category": "food"
+    },
+    {
+      "id": "ja-120",
+      "word": "野菜",
+      "kana": "やさい",
+      "romaji": "yasai",
+      "meaning": "蔬菜",
+      "category": "food"
+    },
+    {
+      "id": "ja-121",
+      "word": "果物",
+      "kana": "くだもの",
+      "romaji": "kudamono",
+      "meaning": "水果",
+      "category": "food"
+    },
+    {
+      "id": "ja-122",
+      "word": "りんご",
+      "kana": "りんご",
+      "romaji": "ringo",
+      "meaning": "苹果",
+      "category": "food"
+    },
+    {
+      "id": "ja-123",
+      "word": "みかん",
+      "kana": "みかん",
+      "romaji": "mikan",
+      "meaning": "橘子",
+      "category": "food"
+    },
+    {
+      "id": "ja-124",
+      "word": "バナナ",
+      "kana": "バナナ",
+      "romaji": "banana",
+      "meaning": "香蕉",
+      "category": "food"
+    },
+    {
+      "id": "ja-125",
+      "word": "いちご",
+      "kana": "いちご",
+      "romaji": "ichigo",
+      "meaning": "草莓",
+      "category": "food"
+    },
+    {
+      "id": "ja-126",
+      "word": "寿司",
+      "kana": "すし",
+      "romaji": "sushi",
+      "meaning": "寿司",
+      "category": "food"
+    },
+    {
+      "id": "ja-127",
+      "word": "ラーメン",
+      "kana": "ラーメン",
+      "romaji": "raamen",
+      "meaning": "拉面",
+      "category": "food"
+    },
+    {
+      "id": "ja-128",
+      "word": "うどん",
+      "kana": "うどん",
+      "romaji": "udon",
+      "meaning": "乌冬面",
+      "category": "food"
+    },
+    {
+      "id": "ja-129",
+      "word": "そば",
+      "kana": "そば",
+      "romaji": "soba",
+      "meaning": "荞麦面",
+      "category": "food"
+    },
+    {
+      "id": "ja-130",
+      "word": "カレー",
+      "kana": "カレー",
+      "romaji": "karee",
+      "meaning": "咖喱",
+      "category": "food"
+    },
+    {
+      "id": "ja-131",
+      "word": "サラダ",
+      "kana": "サラダ",
+      "romaji": "sarada",
+      "meaning": "沙拉",
+      "category": "food"
+    },
+    {
+      "id": "ja-132",
+      "word": "スープ",
+      "kana": "スープ",
+      "romaji": "suupu",
+      "meaning": "汤",
+      "category": "food"
+    },
+    {
+      "id": "ja-133",
+      "word": "朝ご飯",
+      "kana": "あさごはん",
+      "romaji": "asagohan",
+      "meaning": "早饭",
+      "category": "food"
+    },
+    {
+      "id": "ja-134",
+      "word": "昼ご飯",
+      "kana": "ひるごはん",
+      "romaji": "hirugohan",
+      "meaning": "午饭",
+      "category": "food"
+    },
+    {
+      "id": "ja-135",
+      "word": "晩ご飯",
+      "kana": "ばんごはん",
+      "romaji": "bangohan",
+      "meaning": "晚饭",
+      "category": "food"
+    },
+    {
+      "id": "ja-136",
+      "word": "お菓子",
+      "kana": "おかし",
+      "romaji": "okashi",
+      "meaning": "点心；零食",
+      "category": "food"
+    },
+    {
+      "id": "ja-137",
+      "word": "ケーキ",
+      "kana": "ケーキ",
+      "romaji": "keeki",
+      "meaning": "蛋糕",
+      "category": "food"
+    },
+    {
+      "id": "ja-138",
+      "word": "砂糖",
+      "kana": "さとう",
+      "romaji": "satou",
+      "meaning": "砂糖",
+      "category": "food"
+    },
+    {
+      "id": "ja-139",
+      "word": "塩",
+      "kana": "しお",
+      "romaji": "shio",
+      "meaning": "盐",
+      "category": "food"
+    },
+    {
+      "id": "ja-140",
+      "word": "醤油",
+      "kana": "しょうゆ",
+      "romaji": "shouyu",
+      "meaning": "酱油",
+      "category": "food"
+    },
+    {
+      "id": "ja-141",
+      "word": "弁当",
+      "kana": "べんとう",
+      "romaji": "bentou",
+      "meaning": "便当",
+      "category": "food"
+    },
+    {
+      "id": "ja-142",
+      "word": "家",
+      "kana": "いえ",
+      "romaji": "ie",
+      "meaning": "家；房子",
+      "category": "places"
+    },
+    {
+      "id": "ja-143",
+      "word": "学校",
+      "kana": "がっこう",
+      "romaji": "gakkou",
+      "meaning": "学校",
+      "category": "places"
+    },
+    {
+      "id": "ja-144",
+      "word": "大学",
+      "kana": "だいがく",
+      "romaji": "daigaku",
+      "meaning": "大学",
+      "category": "places"
+    },
+    {
+      "id": "ja-145",
+      "word": "病院",
+      "kana": "びょういん",
+      "romaji": "byouin",
+      "meaning": "医院",
+      "category": "places"
+    },
+    {
+      "id": "ja-146",
+      "word": "駅",
+      "kana": "えき",
+      "romaji": "eki",
+      "meaning": "车站",
+      "category": "places"
+    },
+    {
+      "id": "ja-147",
+      "word": "銀行",
+      "kana": "ぎんこう",
+      "romaji": "ginkou",
+      "meaning": "银行",
+      "category": "places"
+    },
+    {
+      "id": "ja-148",
+      "word": "郵便局",
+      "kana": "ゆうびんきょく",
+      "romaji": "yuubinkyoku",
+      "meaning": "邮局",
+      "category": "places"
+    },
+    {
+      "id": "ja-149",
+      "word": "図書館",
+      "kana": "としょかん",
+      "romaji": "toshokan",
+      "meaning": "图书馆",
+      "category": "places"
+    },
+    {
+      "id": "ja-150",
+      "word": "公園",
+      "kana": "こうえん",
+      "romaji": "kouen",
+      "meaning": "公园",
+      "category": "places"
+    },
+    {
+      "id": "ja-151",
+      "word": "店",
+      "kana": "みせ",
+      "romaji": "mise",
+      "meaning": "商店",
+      "category": "places"
+    },
+    {
+      "id": "ja-152",
+      "word": "スーパー",
+      "kana": "スーパー",
+      "romaji": "suupaa",
+      "meaning": "超市",
+      "category": "places"
+    },
+    {
+      "id": "ja-153",
+      "word": "コンビニ",
+      "kana": "コンビニ",
+      "romaji": "konbini",
+      "meaning": "便利店",
+      "category": "places"
+    },
+    {
+      "id": "ja-154",
+      "word": "レストラン",
+      "kana": "レストラン",
+      "romaji": "resutoran",
+      "meaning": "餐厅",
+      "category": "places"
+    },
+    {
+      "id": "ja-155",
+      "word": "喫茶店",
+      "kana": "きっさてん",
+      "romaji": "kissaten",
+      "meaning": "咖啡馆；茶馆",
+      "category": "places"
+    },
+    {
+      "id": "ja-156",
+      "word": "本屋",
+      "kana": "ほんや",
+      "romaji": "hon'ya",
+      "meaning": "书店",
+      "category": "places"
+    },
+    {
+      "id": "ja-157",
+      "word": "ホテル",
+      "kana": "ホテル",
+      "romaji": "hoteru",
+      "meaning": "酒店",
+      "category": "places"
+    },
+    {
+      "id": "ja-158",
+      "word": "空港",
+      "kana": "くうこう",
+      "romaji": "kuukou",
+      "meaning": "机场",
+      "category": "places"
+    },
+    {
+      "id": "ja-159",
+      "word": "会社",
+      "kana": "かいしゃ",
+      "romaji": "kaisha",
+      "meaning": "公司",
+      "category": "places"
+    },
+    {
+      "id": "ja-160",
+      "word": "部屋",
+      "kana": "へや",
+      "romaji": "heya",
+      "meaning": "房间",
+      "category": "places"
+    },
+    {
+      "id": "ja-161",
+      "word": "台所",
+      "kana": "だいどころ",
+      "romaji": "daidokoro",
+      "meaning": "厨房",
+      "category": "places"
+    },
+    {
+      "id": "ja-162",
+      "word": "トイレ",
+      "kana": "トイレ",
+      "romaji": "toire",
+      "meaning": "厕所",
+      "category": "places"
+    },
+    {
+      "id": "ja-163",
+      "word": "お風呂",
+      "kana": "おふろ",
+      "romaji": "ofuro",
+      "meaning": "浴缸；洗澡",
+      "category": "places"
+    },
+    {
+      "id": "ja-164",
+      "word": "庭",
+      "kana": "にわ",
+      "romaji": "niwa",
+      "meaning": "院子；庭院",
+      "category": "places"
+    },
+    {
+      "id": "ja-165",
+      "word": "道",
+      "kana": "みち",
+      "romaji": "michi",
+      "meaning": "道路",
+      "category": "places"
+    },
+    {
+      "id": "ja-166",
+      "word": "町",
+      "kana": "まち",
+      "romaji": "machi",
+      "meaning": "城镇",
+      "category": "places"
+    },
+    {
+      "id": "ja-167",
+      "word": "海",
+      "kana": "うみ",
+      "romaji": "umi",
+      "meaning": "大海",
+      "category": "places"
+    },
+    {
+      "id": "ja-168",
+      "word": "山",
+      "kana": "やま",
+      "romaji": "yama",
+      "meaning": "山",
+      "category": "places"
+    },
+    {
+      "id": "ja-169",
+      "word": "川",
+      "kana": "かわ",
+      "romaji": "kawa",
+      "meaning": "河流",
+      "category": "places"
+    },
+    {
+      "id": "ja-170",
+      "word": "電車",
+      "kana": "でんしゃ",
+      "romaji": "densha",
+      "meaning": "电车",
+      "category": "places"
+    },
+    {
+      "id": "ja-171",
+      "word": "バス",
+      "kana": "バス",
+      "romaji": "basu",
+      "meaning": "公交车",
+      "category": "places"
+    },
+    {
+      "id": "ja-172",
+      "word": "タクシー",
+      "kana": "タクシー",
+      "romaji": "takushii",
+      "meaning": "出租车",
+      "category": "places"
+    },
+    {
+      "id": "ja-173",
+      "word": "自転車",
+      "kana": "じてんしゃ",
+      "romaji": "jitensha",
+      "meaning": "自行车",
+      "category": "places"
+    },
+    {
+      "id": "ja-174",
+      "word": "車",
+      "kana": "くるま",
+      "romaji": "kuruma",
+      "meaning": "汽车",
+      "category": "places"
+    },
+    {
+      "id": "ja-175",
+      "word": "飛行機",
+      "kana": "ひこうき",
+      "romaji": "hikouki",
+      "meaning": "飞机",
+      "category": "places"
+    },
+    {
+      "id": "ja-176",
+      "word": "地下鉄",
+      "kana": "ちかてつ",
+      "romaji": "chikatetsu",
+      "meaning": "地铁",
+      "category": "places"
+    },
+    {
+      "id": "ja-177",
+      "word": "切符",
+      "kana": "きっぷ",
+      "romaji": "kippu",
+      "meaning": "车票",
+      "category": "places"
+    },
+    {
+      "id": "ja-178",
+      "word": "入口",
+      "kana": "いりぐち",
+      "romaji": "iriguchi",
+      "meaning": "入口",
+      "category": "places"
+    },
+    {
+      "id": "ja-179",
+      "word": "出口",
+      "kana": "でぐち",
+      "romaji": "deguchi",
+      "meaning": "出口",
+      "category": "places"
+    },
+    {
+      "id": "ja-180",
+      "word": "本",
+      "kana": "ほん",
+      "romaji": "hon",
+      "meaning": "书",
+      "category": "objects"
+    },
+    {
+      "id": "ja-181",
+      "word": "辞書",
+      "kana": "じしょ",
+      "romaji": "jisho",
+      "meaning": "词典",
+      "category": "objects"
+    },
+    {
+      "id": "ja-182",
+      "word": "新聞",
+      "kana": "しんぶん",
+      "romaji": "shinbun",
+      "meaning": "报纸",
+      "category": "objects"
+    },
+    {
+      "id": "ja-183",
+      "word": "雑誌",
+      "kana": "ざっし",
+      "romaji": "zasshi",
+      "meaning": "杂志",
+      "category": "objects"
+    },
+    {
+      "id": "ja-184",
+      "word": "手紙",
+      "kana": "てがみ",
+      "romaji": "tegami",
+      "meaning": "信件",
+      "category": "objects"
+    },
+    {
+      "id": "ja-185",
+      "word": "写真",
+      "kana": "しゃしん",
+      "romaji": "shashin",
+      "meaning": "照片",
+      "category": "objects"
+    },
+    {
+      "id": "ja-186",
+      "word": "鉛筆",
+      "kana": "えんぴつ",
+      "romaji": "enpitsu",
+      "meaning": "铅笔",
+      "category": "objects"
+    },
+    {
+      "id": "ja-187",
+      "word": "ペン",
+      "kana": "ペン",
+      "romaji": "pen",
+      "meaning": "笔",
+      "category": "objects"
+    },
+    {
+      "id": "ja-188",
+      "word": "ノート",
+      "kana": "ノート",
+      "romaji": "nooto",
+      "meaning": "笔记本",
+      "category": "objects"
+    },
+    {
+      "id": "ja-189",
+      "word": "紙",
+      "kana": "かみ",
+      "romaji": "kami",
+      "meaning": "纸",
+      "category": "objects"
+    },
+    {
+      "id": "ja-190",
+      "word": "かばん",
+      "kana": "かばん",
+      "romaji": "kaban",
+      "meaning": "包",
+      "category": "objects"
+    },
+    {
+      "id": "ja-191",
+      "word": "財布",
+      "kana": "さいふ",
+      "romaji": "saifu",
+      "meaning": "钱包",
+      "category": "objects"
+    },
+    {
+      "id": "ja-192",
+      "word": "お金",
+      "kana": "おかね",
+      "romaji": "okane",
+      "meaning": "钱",
+      "category": "objects"
+    },
+    {
+      "id": "ja-193",
+      "word": "鍵",
+      "kana": "かぎ",
+      "romaji": "kagi",
+      "meaning": "钥匙",
+      "category": "objects"
+    },
+    {
+      "id": "ja-194",
+      "word": "時計",
+      "kana": "とけい",
+      "romaji": "tokei",
+      "meaning": "钟表",
+      "category": "objects"
+    },
+    {
+      "id": "ja-195",
+      "word": "傘",
+      "kana": "かさ",
+      "romaji": "kasa",
+      "meaning": "伞",
+      "category": "objects"
+    },
+    {
+      "id": "ja-196",
+      "word": "眼鏡",
+      "kana": "めがね",
+      "romaji": "megane",
+      "meaning": "眼镜",
+      "category": "objects"
+    },
+    {
+      "id": "ja-197",
+      "word": "電話",
+      "kana": "でんわ",
+      "romaji": "denwa",
+      "meaning": "电话",
+      "category": "objects"
+    },
+    {
+      "id": "ja-198",
+      "word": "テレビ",
+      "kana": "テレビ",
+      "romaji": "terebi",
+      "meaning": "电视",
+      "category": "objects"
+    },
+    {
+      "id": "ja-199",
+      "word": "パソコン",
+      "kana": "パソコン",
+      "romaji": "pasokon",
+      "meaning": "个人电脑",
+      "category": "objects"
+    },
+    {
+      "id": "ja-200",
+      "word": "机",
+      "kana": "つくえ",
+      "romaji": "tsukue",
+      "meaning": "书桌",
+      "category": "objects"
+    },
+    {
+      "id": "ja-201",
+      "word": "椅子",
+      "kana": "いす",
+      "romaji": "isu",
+      "meaning": "椅子",
+      "category": "objects"
+    },
+    {
+      "id": "ja-202",
+      "word": "ベッド",
+      "kana": "ベッド",
+      "romaji": "beddo",
+      "meaning": "床",
+      "category": "objects"
+    },
+    {
+      "id": "ja-203",
+      "word": "窓",
+      "kana": "まど",
+      "romaji": "mado",
+      "meaning": "窗户",
+      "category": "objects"
+    },
+    {
+      "id": "ja-204",
+      "word": "ドア",
+      "kana": "ドア",
+      "romaji": "doa",
+      "meaning": "门",
+      "category": "objects"
+    },
+    {
+      "id": "ja-205",
+      "word": "靴",
+      "kana": "くつ",
+      "romaji": "kutsu",
+      "meaning": "鞋",
+      "category": "objects"
+    },
+    {
+      "id": "ja-206",
+      "word": "服",
+      "kana": "ふく",
+      "romaji": "fuku",
+      "meaning": "衣服",
+      "category": "objects"
+    },
+    {
+      "id": "ja-207",
+      "word": "帽子",
+      "kana": "ぼうし",
+      "romaji": "boushi",
+      "meaning": "帽子",
+      "category": "objects"
+    },
+    {
+      "id": "ja-208",
+      "word": "コップ",
+      "kana": "コップ",
+      "romaji": "koppu",
+      "meaning": "杯子",
+      "category": "objects"
+    },
+    {
+      "id": "ja-209",
+      "word": "皿",
+      "kana": "さら",
+      "romaji": "sara",
+      "meaning": "盘子",
+      "category": "objects"
+    },
+    {
+      "id": "ja-210",
+      "word": "箸",
+      "kana": "はし",
+      "romaji": "hashi",
+      "meaning": "筷子",
+      "category": "objects"
+    },
+    {
+      "id": "ja-211",
+      "word": "薬",
+      "kana": "くすり",
+      "romaji": "kusuri",
+      "meaning": "药",
+      "category": "objects"
+    },
+    {
+      "id": "ja-212",
+      "word": "頭",
+      "kana": "あたま",
+      "romaji": "atama",
+      "meaning": "头",
+      "category": "objects"
+    },
+    {
+      "id": "ja-213",
+      "word": "目",
+      "kana": "め",
+      "romaji": "me",
+      "meaning": "眼睛",
+      "category": "objects"
+    },
+    {
+      "id": "ja-214",
+      "word": "耳",
+      "kana": "みみ",
+      "romaji": "mimi",
+      "meaning": "耳朵",
+      "category": "objects"
+    },
+    {
+      "id": "ja-215",
+      "word": "口",
+      "kana": "くち",
+      "romaji": "kuchi",
+      "meaning": "嘴",
+      "category": "objects"
+    },
+    {
+      "id": "ja-216",
+      "word": "鼻",
+      "kana": "はな",
+      "romaji": "hana",
+      "meaning": "鼻子",
+      "category": "objects"
+    },
+    {
+      "id": "ja-217",
+      "word": "手",
+      "kana": "て",
+      "romaji": "te",
+      "meaning": "手",
+      "category": "objects"
+    },
+    {
+      "id": "ja-218",
+      "word": "足",
+      "kana": "あし",
+      "romaji": "ashi",
+      "meaning": "脚；腿",
+      "category": "objects"
+    },
+    {
+      "id": "ja-219",
+      "word": "歯",
+      "kana": "は",
+      "romaji": "ha",
+      "meaning": "牙齿",
+      "category": "objects"
+    },
+    {
+      "id": "ja-220",
+      "word": "体",
+      "kana": "からだ",
+      "romaji": "karada",
+      "meaning": "身体",
+      "category": "objects"
+    },
+    {
+      "id": "ja-221",
+      "word": "食べる",
+      "kana": "たべる",
+      "romaji": "taberu",
+      "meaning": "吃",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-222",
+      "word": "飲む",
+      "kana": "のむ",
+      "romaji": "nomu",
+      "meaning": "喝",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-223",
+      "word": "行く",
+      "kana": "いく",
+      "romaji": "iku",
+      "meaning": "去",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-224",
+      "word": "来る",
+      "kana": "くる",
+      "romaji": "kuru",
+      "meaning": "来",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-225",
+      "word": "帰る",
+      "kana": "かえる",
+      "romaji": "kaeru",
+      "meaning": "返回；回家",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-226",
+      "word": "見る",
+      "kana": "みる",
+      "romaji": "miru",
+      "meaning": "看",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-227",
+      "word": "聞く",
+      "kana": "きく",
+      "romaji": "kiku",
+      "meaning": "听；询问",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-228",
+      "word": "話す",
+      "kana": "はなす",
+      "romaji": "hanasu",
+      "meaning": "说话",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-229",
+      "word": "読む",
+      "kana": "よむ",
+      "romaji": "yomu",
+      "meaning": "阅读",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-230",
+      "word": "書く",
+      "kana": "かく",
+      "romaji": "kaku",
+      "meaning": "写",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-231",
+      "word": "買う",
+      "kana": "かう",
+      "romaji": "kau",
+      "meaning": "买",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-232",
+      "word": "売る",
+      "kana": "うる",
+      "romaji": "uru",
+      "meaning": "卖",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-233",
+      "word": "作る",
+      "kana": "つくる",
+      "romaji": "tsukuru",
+      "meaning": "制作；做",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-234",
+      "word": "使う",
+      "kana": "つかう",
+      "romaji": "tsukau",
+      "meaning": "使用",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-235",
+      "word": "待つ",
+      "kana": "まつ",
+      "romaji": "matsu",
+      "meaning": "等待",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-236",
+      "word": "会う",
+      "kana": "あう",
+      "romaji": "au",
+      "meaning": "见面",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-237",
+      "word": "起きる",
+      "kana": "おきる",
+      "romaji": "okiru",
+      "meaning": "起床",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-238",
+      "word": "寝る",
+      "kana": "ねる",
+      "romaji": "neru",
+      "meaning": "睡觉",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-239",
+      "word": "働く",
+      "kana": "はたらく",
+      "romaji": "hataraku",
+      "meaning": "工作",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-240",
+      "word": "休む",
+      "kana": "やすむ",
+      "romaji": "yasumu",
+      "meaning": "休息",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-241",
+      "word": "勉強する",
+      "kana": "べんきょうする",
+      "romaji": "benkyou suru",
+      "meaning": "学习",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-242",
+      "word": "遊ぶ",
+      "kana": "あそぶ",
+      "romaji": "asobu",
+      "meaning": "玩耍",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-243",
+      "word": "歩く",
+      "kana": "あるく",
+      "romaji": "aruku",
+      "meaning": "步行",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-244",
+      "word": "走る",
+      "kana": "はしる",
+      "romaji": "hashiru",
+      "meaning": "跑",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-245",
+      "word": "泳ぐ",
+      "kana": "およぐ",
+      "romaji": "oyogu",
+      "meaning": "游泳",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-246",
+      "word": "立つ",
+      "kana": "たつ",
+      "romaji": "tatsu",
+      "meaning": "站立",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-247",
+      "word": "座る",
+      "kana": "すわる",
+      "romaji": "suwaru",
+      "meaning": "坐下",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-248",
+      "word": "入る",
+      "kana": "はいる",
+      "romaji": "hairu",
+      "meaning": "进入",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-249",
+      "word": "出る",
+      "kana": "でる",
+      "romaji": "deru",
+      "meaning": "出去；离开",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-250",
+      "word": "開ける",
+      "kana": "あける",
+      "romaji": "akeru",
+      "meaning": "打开（某物）",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-251",
+      "word": "閉める",
+      "kana": "しめる",
+      "romaji": "shimeru",
+      "meaning": "关闭（某物）",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-252",
+      "word": "乗る",
+      "kana": "のる",
+      "romaji": "noru",
+      "meaning": "乘坐",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-253",
+      "word": "降りる",
+      "kana": "おりる",
+      "romaji": "oriru",
+      "meaning": "下车；下去",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-254",
+      "word": "教える",
+      "kana": "おしえる",
+      "romaji": "oshieru",
+      "meaning": "教；告知",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-255",
+      "word": "習う",
+      "kana": "ならう",
+      "romaji": "narau",
+      "meaning": "学习（受教）",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-256",
+      "word": "分かる",
+      "kana": "わかる",
+      "romaji": "wakaru",
+      "meaning": "明白",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-257",
+      "word": "知る",
+      "kana": "しる",
+      "romaji": "shiru",
+      "meaning": "知道",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-258",
+      "word": "覚える",
+      "kana": "おぼえる",
+      "romaji": "oboeru",
+      "meaning": "记住",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-259",
+      "word": "忘れる",
+      "kana": "わすれる",
+      "romaji": "wasureru",
+      "meaning": "忘记",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-260",
+      "word": "思う",
+      "kana": "おもう",
+      "romaji": "omou",
+      "meaning": "认为；想",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-261",
+      "word": "考える",
+      "kana": "かんがえる",
+      "romaji": "kangaeru",
+      "meaning": "思考",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-262",
+      "word": "持つ",
+      "kana": "もつ",
+      "romaji": "motsu",
+      "meaning": "拿着；持有",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-263",
+      "word": "洗う",
+      "kana": "あらう",
+      "romaji": "arau",
+      "meaning": "洗",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-264",
+      "word": "着る",
+      "kana": "きる",
+      "romaji": "kiru",
+      "meaning": "穿（上衣）",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-265",
+      "word": "脱ぐ",
+      "kana": "ぬぐ",
+      "romaji": "nugu",
+      "meaning": "脱（衣服）",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-266",
+      "word": "貸す",
+      "kana": "かす",
+      "romaji": "kasu",
+      "meaning": "借出",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-267",
+      "word": "借りる",
+      "kana": "かりる",
+      "romaji": "kariru",
+      "meaning": "借入",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-268",
+      "word": "返す",
+      "kana": "かえす",
+      "romaji": "kaesu",
+      "meaning": "归还",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-269",
+      "word": "送る",
+      "kana": "おくる",
+      "romaji": "okuru",
+      "meaning": "寄送",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-270",
+      "word": "始める",
+      "kana": "はじめる",
+      "romaji": "hajimeru",
+      "meaning": "开始（做某事）",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-271",
+      "word": "終わる",
+      "kana": "おわる",
+      "romaji": "owaru",
+      "meaning": "结束",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-272",
+      "word": "住む",
+      "kana": "すむ",
+      "romaji": "sumu",
+      "meaning": "居住",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-273",
+      "word": "歌う",
+      "kana": "うたう",
+      "romaji": "utau",
+      "meaning": "唱歌",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-274",
+      "word": "手伝う",
+      "kana": "てつだう",
+      "romaji": "tetsudau",
+      "meaning": "帮忙",
+      "category": "verbs"
+    },
+    {
+      "id": "ja-275",
+      "word": "大きい",
+      "kana": "おおきい",
+      "romaji": "ookii",
+      "meaning": "大的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-276",
+      "word": "小さい",
+      "kana": "ちいさい",
+      "romaji": "chiisai",
+      "meaning": "小的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-277",
+      "word": "新しい",
+      "kana": "あたらしい",
+      "romaji": "atarashii",
+      "meaning": "新的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-278",
+      "word": "古い",
+      "kana": "ふるい",
+      "romaji": "furui",
+      "meaning": "旧的；古老的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-279",
+      "word": "高い",
+      "kana": "たかい",
+      "romaji": "takai",
+      "meaning": "高的；昂贵的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-280",
+      "word": "安い",
+      "kana": "やすい",
+      "romaji": "yasui",
+      "meaning": "便宜的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-281",
+      "word": "低い",
+      "kana": "ひくい",
+      "romaji": "hikui",
+      "meaning": "低的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-282",
+      "word": "長い",
+      "kana": "ながい",
+      "romaji": "nagai",
+      "meaning": "长的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-283",
+      "word": "短い",
+      "kana": "みじかい",
+      "romaji": "mijikai",
+      "meaning": "短的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-284",
+      "word": "広い",
+      "kana": "ひろい",
+      "romaji": "hiroi",
+      "meaning": "宽敞的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-285",
+      "word": "狭い",
+      "kana": "せまい",
+      "romaji": "semai",
+      "meaning": "狭窄的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-286",
+      "word": "暑い",
+      "kana": "あつい",
+      "romaji": "atsui",
+      "meaning": "炎热的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-287",
+      "word": "寒い",
+      "kana": "さむい",
+      "romaji": "samui",
+      "meaning": "寒冷的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-288",
+      "word": "暖かい",
+      "kana": "あたたかい",
+      "romaji": "atatakai",
+      "meaning": "温暖的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-289",
+      "word": "涼しい",
+      "kana": "すずしい",
+      "romaji": "suzushii",
+      "meaning": "凉爽的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-290",
+      "word": "冷たい",
+      "kana": "つめたい",
+      "romaji": "tsumetai",
+      "meaning": "冰凉的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-291",
+      "word": "美味しい",
+      "kana": "おいしい",
+      "romaji": "oishii",
+      "meaning": "美味的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-292",
+      "word": "まずい",
+      "kana": "まずい",
+      "romaji": "mazui",
+      "meaning": "难吃的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-293",
+      "word": "甘い",
+      "kana": "あまい",
+      "romaji": "amai",
+      "meaning": "甜的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-294",
+      "word": "辛い",
+      "kana": "からい",
+      "romaji": "karai",
+      "meaning": "辣的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-295",
+      "word": "多い",
+      "kana": "おおい",
+      "romaji": "ooi",
+      "meaning": "多的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-296",
+      "word": "少ない",
+      "kana": "すくない",
+      "romaji": "sukunai",
+      "meaning": "少的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-297",
+      "word": "早い",
+      "kana": "はやい",
+      "romaji": "hayai",
+      "meaning": "早的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-298",
+      "word": "遅い",
+      "kana": "おそい",
+      "romaji": "osoi",
+      "meaning": "晚的；慢的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-299",
+      "word": "近い",
+      "kana": "ちかい",
+      "romaji": "chikai",
+      "meaning": "近的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-300",
+      "word": "遠い",
+      "kana": "とおい",
+      "romaji": "tooi",
+      "meaning": "远的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-301",
+      "word": "明るい",
+      "kana": "あかるい",
+      "romaji": "akarui",
+      "meaning": "明亮的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-302",
+      "word": "暗い",
+      "kana": "くらい",
+      "romaji": "kurai",
+      "meaning": "昏暗的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-303",
+      "word": "重い",
+      "kana": "おもい",
+      "romaji": "omoi",
+      "meaning": "重的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-304",
+      "word": "軽い",
+      "kana": "かるい",
+      "romaji": "karui",
+      "meaning": "轻的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-305",
+      "word": "難しい",
+      "kana": "むずかしい",
+      "romaji": "muzukashii",
+      "meaning": "困难的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-306",
+      "word": "易しい",
+      "kana": "やさしい",
+      "romaji": "yasashii",
+      "meaning": "简单的；容易的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-307",
+      "word": "優しい",
+      "kana": "やさしい",
+      "romaji": "yasashii",
+      "meaning": "温柔的；和善的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-308",
+      "word": "楽しい",
+      "kana": "たのしい",
+      "romaji": "tanoshii",
+      "meaning": "快乐的；有趣的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-309",
+      "word": "忙しい",
+      "kana": "いそがしい",
+      "romaji": "isogashii",
+      "meaning": "忙碌的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-310",
+      "word": "嬉しい",
+      "kana": "うれしい",
+      "romaji": "ureshii",
+      "meaning": "高兴的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-311",
+      "word": "悲しい",
+      "kana": "かなしい",
+      "romaji": "kanashii",
+      "meaning": "悲伤的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-312",
+      "word": "痛い",
+      "kana": "いたい",
+      "romaji": "itai",
+      "meaning": "疼痛的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-313",
+      "word": "眠い",
+      "kana": "ねむい",
+      "romaji": "nemui",
+      "meaning": "困倦的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-314",
+      "word": "欲しい",
+      "kana": "ほしい",
+      "romaji": "hoshii",
+      "meaning": "想要的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-315",
+      "word": "面白い",
+      "kana": "おもしろい",
+      "romaji": "omoshiroi",
+      "meaning": "有趣的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-316",
+      "word": "怖い",
+      "kana": "こわい",
+      "romaji": "kowai",
+      "meaning": "害怕的；可怕的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-317",
+      "word": "白い",
+      "kana": "しろい",
+      "romaji": "shiroi",
+      "meaning": "白色的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-318",
+      "word": "黒い",
+      "kana": "くろい",
+      "romaji": "kuroi",
+      "meaning": "黑色的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-319",
+      "word": "赤い",
+      "kana": "あかい",
+      "romaji": "akai",
+      "meaning": "红色的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-320",
+      "word": "青い",
+      "kana": "あおい",
+      "romaji": "aoi",
+      "meaning": "蓝色的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-321",
+      "word": "静か",
+      "kana": "しずか",
+      "romaji": "shizuka",
+      "meaning": "安静的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-322",
+      "word": "賑やか",
+      "kana": "にぎやか",
+      "romaji": "nigiyaka",
+      "meaning": "热闹的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-323",
+      "word": "綺麗",
+      "kana": "きれい",
+      "romaji": "kirei",
+      "meaning": "漂亮的；干净的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-324",
+      "word": "好き",
+      "kana": "すき",
+      "romaji": "suki",
+      "meaning": "喜欢",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-325",
+      "word": "嫌い",
+      "kana": "きらい",
+      "romaji": "kirai",
+      "meaning": "讨厌",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-326",
+      "word": "便利",
+      "kana": "べんり",
+      "romaji": "benri",
+      "meaning": "方便的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-327",
+      "word": "元気",
+      "kana": "げんき",
+      "romaji": "genki",
+      "meaning": "健康的；有精神的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-328",
+      "word": "暇",
+      "kana": "ひま",
+      "romaji": "hima",
+      "meaning": "空闲的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-329",
+      "word": "上手",
+      "kana": "じょうず",
+      "romaji": "jouzu",
+      "meaning": "擅长的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-330",
+      "word": "下手",
+      "kana": "へた",
+      "romaji": "heta",
+      "meaning": "不擅长的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-331",
+      "word": "簡単",
+      "kana": "かんたん",
+      "romaji": "kantan",
+      "meaning": "简单的",
+      "category": "adjectives"
+    },
+    {
+      "id": "ja-332",
+      "word": "天気",
+      "kana": "てんき",
+      "romaji": "tenki",
+      "meaning": "天气",
+      "category": "nature"
+    },
+    {
+      "id": "ja-333",
+      "word": "雨",
+      "kana": "あめ",
+      "romaji": "ame",
+      "meaning": "雨",
+      "category": "nature"
+    },
+    {
+      "id": "ja-334",
+      "word": "雪",
+      "kana": "ゆき",
+      "romaji": "yuki",
+      "meaning": "雪",
+      "category": "nature"
+    },
+    {
+      "id": "ja-335",
+      "word": "風",
+      "kana": "かぜ",
+      "romaji": "kaze",
+      "meaning": "风",
+      "category": "nature"
+    },
+    {
+      "id": "ja-336",
+      "word": "雲",
+      "kana": "くも",
+      "romaji": "kumo",
+      "meaning": "云",
+      "category": "nature"
+    },
+    {
+      "id": "ja-337",
+      "word": "空",
+      "kana": "そら",
+      "romaji": "sora",
+      "meaning": "天空",
+      "category": "nature"
+    },
+    {
+      "id": "ja-338",
+      "word": "太陽",
+      "kana": "たいよう",
+      "romaji": "taiyou",
+      "meaning": "太阳",
+      "category": "nature"
+    },
+    {
+      "id": "ja-339",
+      "word": "月",
+      "kana": "つき",
+      "romaji": "tsuki",
+      "meaning": "月亮；月份",
+      "category": "nature"
+    },
+    {
+      "id": "ja-340",
+      "word": "星",
+      "kana": "ほし",
+      "romaji": "hoshi",
+      "meaning": "星星",
+      "category": "nature"
+    },
+    {
+      "id": "ja-341",
+      "word": "花",
+      "kana": "はな",
+      "romaji": "hana",
+      "meaning": "花",
+      "category": "nature"
+    },
+    {
+      "id": "ja-342",
+      "word": "木",
+      "kana": "き",
+      "romaji": "ki",
+      "meaning": "树",
+      "category": "nature"
+    },
+    {
+      "id": "ja-343",
+      "word": "犬",
+      "kana": "いぬ",
+      "romaji": "inu",
+      "meaning": "狗",
+      "category": "nature"
+    },
+    {
+      "id": "ja-344",
+      "word": "猫",
+      "kana": "ねこ",
+      "romaji": "neko",
+      "meaning": "猫",
+      "category": "nature"
+    },
+    {
+      "id": "ja-345",
+      "word": "鳥",
+      "kana": "とり",
+      "romaji": "tori",
+      "meaning": "鸟",
+      "category": "nature"
+    },
+    {
+      "id": "ja-346",
+      "word": "動物",
+      "kana": "どうぶつ",
+      "romaji": "doubutsu",
+      "meaning": "动物",
+      "category": "nature"
+    },
+    {
+      "id": "ja-347",
+      "word": "仕事",
+      "kana": "しごと",
+      "romaji": "shigoto",
+      "meaning": "工作（名词）",
+      "category": "nature"
+    },
+    {
+      "id": "ja-348",
+      "word": "旅行",
+      "kana": "りょこう",
+      "romaji": "ryokou",
+      "meaning": "旅行",
+      "category": "nature"
+    },
+    {
+      "id": "ja-349",
+      "word": "音楽",
+      "kana": "おんがく",
+      "romaji": "ongaku",
+      "meaning": "音乐",
+      "category": "nature"
+    },
+    {
+      "id": "ja-350",
+      "word": "映画",
+      "kana": "えいが",
+      "romaji": "eiga",
+      "meaning": "电影",
+      "category": "nature"
+    },
+    {
+      "id": "ja-351",
+      "word": "歌",
+      "kana": "うた",
+      "romaji": "uta",
+      "meaning": "歌曲",
+      "category": "nature"
+    },
+    {
+      "id": "ja-352",
+      "word": "運動",
+      "kana": "うんどう",
+      "romaji": "undou",
+      "meaning": "运动",
+      "category": "nature"
+    },
+    {
+      "id": "ja-353",
+      "word": "料理",
+      "kana": "りょうり",
+      "romaji": "ryouri",
+      "meaning": "烹饪；菜肴",
+      "category": "nature"
+    },
+    {
+      "id": "ja-354",
+      "word": "買い物",
+      "kana": "かいもの",
+      "romaji": "kaimono",
+      "meaning": "购物",
+      "category": "nature"
+    },
+    {
+      "id": "ja-355",
+      "word": "宿題",
+      "kana": "しゅくだい",
+      "romaji": "shukudai",
+      "meaning": "作业",
+      "category": "nature"
+    },
+    {
+      "id": "ja-356",
+      "word": "試験",
+      "kana": "しけん",
+      "romaji": "shiken",
+      "meaning": "考试",
+      "category": "nature"
+    },
+    {
+      "id": "ja-357",
+      "word": "問題",
+      "kana": "もんだい",
+      "romaji": "mondai",
+      "meaning": "问题",
+      "category": "nature"
+    },
+    {
+      "id": "ja-358",
+      "word": "質問",
+      "kana": "しつもん",
+      "romaji": "shitsumon",
+      "meaning": "提问",
+      "category": "nature"
+    },
+    {
+      "id": "ja-359",
+      "word": "答え",
+      "kana": "こたえ",
+      "romaji": "kotae",
+      "meaning": "答案",
+      "category": "nature"
+    },
+    {
+      "id": "ja-360",
+      "word": "言葉",
+      "kana": "ことば",
+      "romaji": "kotoba",
+      "meaning": "语言；词语",
+      "category": "nature"
+    },
+    {
+      "id": "ja-361",
+      "word": "日本語",
+      "kana": "にほんご",
+      "romaji": "nihongo",
+      "meaning": "日语",
+      "category": "nature"
+    },
+    {
+      "id": "ja-362",
+      "word": "英語",
+      "kana": "えいご",
+      "romaji": "eigo",
+      "meaning": "英语",
+      "category": "nature"
+    },
+    {
+      "id": "ja-363",
+      "word": "中国語",
+      "kana": "ちゅうごくご",
+      "romaji": "chuugokugo",
+      "meaning": "中文",
+      "category": "nature"
+    },
+    {
+      "id": "ja-364",
+      "word": "国",
+      "kana": "くに",
+      "romaji": "kuni",
+      "meaning": "国家",
+      "category": "nature"
+    },
+    {
+      "id": "ja-365",
+      "word": "世界",
+      "kana": "せかい",
+      "romaji": "sekai",
+      "meaning": "世界",
+      "category": "nature"
+    },
+    {
+      "id": "ja-366",
+      "word": "意味",
+      "kana": "いみ",
+      "romaji": "imi",
+      "meaning": "意思",
+      "category": "nature"
+    },
+    {
+      "id": "ja-367",
+      "word": "上",
+      "kana": "うえ",
+      "romaji": "ue",
+      "meaning": "上面",
+      "category": "common"
+    },
+    {
+      "id": "ja-368",
+      "word": "下",
+      "kana": "した",
+      "romaji": "shita",
+      "meaning": "下面",
+      "category": "common"
+    },
+    {
+      "id": "ja-369",
+      "word": "前",
+      "kana": "まえ",
+      "romaji": "mae",
+      "meaning": "前面；之前",
+      "category": "common"
+    },
+    {
+      "id": "ja-370",
+      "word": "後ろ",
+      "kana": "うしろ",
+      "romaji": "ushiro",
+      "meaning": "后面",
+      "category": "common"
+    },
+    {
+      "id": "ja-371",
+      "word": "右",
+      "kana": "みぎ",
+      "romaji": "migi",
+      "meaning": "右边",
+      "category": "common"
+    },
+    {
+      "id": "ja-372",
+      "word": "左",
+      "kana": "ひだり",
+      "romaji": "hidari",
+      "meaning": "左边",
+      "category": "common"
+    },
+    {
+      "id": "ja-373",
+      "word": "中",
+      "kana": "なか",
+      "romaji": "naka",
+      "meaning": "里面",
+      "category": "common"
+    },
+    {
+      "id": "ja-374",
+      "word": "外",
+      "kana": "そと",
+      "romaji": "soto",
+      "meaning": "外面",
+      "category": "common"
+    },
+    {
+      "id": "ja-375",
+      "word": "北",
+      "kana": "きた",
+      "romaji": "kita",
+      "meaning": "北",
+      "category": "common"
+    },
+    {
+      "id": "ja-376",
+      "word": "南",
+      "kana": "みなみ",
+      "romaji": "minami",
+      "meaning": "南",
+      "category": "common"
+    },
+    {
+      "id": "ja-377",
+      "word": "東",
+      "kana": "ひがし",
+      "romaji": "higashi",
+      "meaning": "东",
+      "category": "common"
+    },
+    {
+      "id": "ja-378",
+      "word": "西",
+      "kana": "にし",
+      "romaji": "nishi",
+      "meaning": "西",
+      "category": "common"
+    },
+    {
+      "id": "ja-379",
+      "word": "これ",
+      "kana": "これ",
+      "romaji": "kore",
+      "meaning": "这个",
+      "category": "common"
+    },
+    {
+      "id": "ja-380",
+      "word": "それ",
+      "kana": "それ",
+      "romaji": "sore",
+      "meaning": "那个（离听话人近）",
+      "category": "common"
+    },
+    {
+      "id": "ja-381",
+      "word": "あれ",
+      "kana": "あれ",
+      "romaji": "are",
+      "meaning": "那个（离双方都远）",
+      "category": "common"
+    },
+    {
+      "id": "ja-382",
+      "word": "ここ",
+      "kana": "ここ",
+      "romaji": "koko",
+      "meaning": "这里",
+      "category": "common"
+    },
+    {
+      "id": "ja-383",
+      "word": "そこ",
+      "kana": "そこ",
+      "romaji": "soko",
+      "meaning": "那里",
+      "category": "common"
+    },
+    {
+      "id": "ja-384",
+      "word": "どこ",
+      "kana": "どこ",
+      "romaji": "doko",
+      "meaning": "哪里",
+      "category": "common"
+    },
+    {
+      "id": "ja-385",
+      "word": "誰",
+      "kana": "だれ",
+      "romaji": "dare",
+      "meaning": "谁",
+      "category": "common"
+    },
+    {
+      "id": "ja-386",
+      "word": "何",
+      "kana": "なに",
+      "romaji": "nani",
+      "meaning": "什么",
+      "category": "common"
+    },
+    {
+      "id": "ja-387",
+      "word": "いつ",
+      "kana": "いつ",
+      "romaji": "itsu",
+      "meaning": "什么时候",
+      "category": "common"
+    },
+    {
+      "id": "ja-388",
+      "word": "どうして",
+      "kana": "どうして",
+      "romaji": "doushite",
+      "meaning": "为什么",
+      "category": "common"
+    },
+    {
+      "id": "ja-389",
+      "word": "いくら",
+      "kana": "いくら",
+      "romaji": "ikura",
+      "meaning": "多少钱",
+      "category": "common"
+    },
+    {
+      "id": "ja-390",
+      "word": "いつも",
+      "kana": "いつも",
+      "romaji": "itsumo",
+      "meaning": "总是",
+      "category": "common"
+    },
+    {
+      "id": "ja-391",
+      "word": "時々",
+      "kana": "ときどき",
+      "romaji": "tokidoki",
+      "meaning": "有时",
+      "category": "common"
+    },
+    {
+      "id": "ja-392",
+      "word": "もう",
+      "kana": "もう",
+      "romaji": "mou",
+      "meaning": "已经；再",
+      "category": "common"
+    },
+    {
+      "id": "ja-393",
+      "word": "まだ",
+      "kana": "まだ",
+      "romaji": "mada",
+      "meaning": "还；尚未",
+      "category": "common"
+    },
+    {
+      "id": "ja-394",
+      "word": "とても",
+      "kana": "とても",
+      "romaji": "totemo",
+      "meaning": "非常",
+      "category": "common"
+    },
+    {
+      "id": "ja-395",
+      "word": "少し",
+      "kana": "すこし",
+      "romaji": "sukoshi",
+      "meaning": "一点儿",
+      "category": "common"
+    },
+    {
+      "id": "ja-396",
+      "word": "たくさん",
+      "kana": "たくさん",
+      "romaji": "takusan",
+      "meaning": "很多",
+      "category": "common"
+    },
+    {
+      "id": "ja-397",
+      "word": "全部",
+      "kana": "ぜんぶ",
+      "romaji": "zenbu",
+      "meaning": "全部",
+      "category": "common"
+    },
+    {
+      "id": "ja-398",
+      "word": "一緒に",
+      "kana": "いっしょに",
+      "romaji": "isshoni",
+      "meaning": "一起",
+      "category": "common"
+    },
+    {
+      "id": "ja-399",
+      "word": "すぐ",
+      "kana": "すぐ",
+      "romaji": "sugu",
+      "meaning": "马上",
+      "category": "common"
+    },
+    {
+      "id": "ja-400",
+      "word": "ゆっくり",
+      "kana": "ゆっくり",
+      "romaji": "yukkuri",
+      "meaning": "慢慢地",
+      "category": "common"
+    }
+  ]
+}

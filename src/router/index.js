@@ -1,0 +1,41 @@
+import { createRouter, createWebHistory } from 'vue-router'
+import HomeView from '../views/HomeView.vue'
+import { useGameStore } from '../stores/game'
+import { stopSpeaking } from '../utils/speech'
+
+const router = createRouter({
+  history: createWebHistory(import.meta.env.BASE_URL),
+  routes: [
+    { path: '/', name: 'home', component: HomeView },
+    { path: '/game', name: 'game', component: () => import('../views/GameView.vue') },
+    { path: '/result', name: 'result', component: () => import('../views/ResultView.vue') },
+    { path: '/:pathMatch(.*)*', redirect: '/' },
+  ],
+  scrollBehavior() {
+    return { top: 0 }
+  },
+})
+
+router.beforeEach((to) => {
+  const game = useGameStore()
+  if (to.name === 'game' && game.status !== 'playing') {
+    return game.status === 'finished' ? { name: 'result' } : { name: 'home' }
+  }
+  if (to.name === 'result' && game.status !== 'finished') {
+    return { name: game.status === 'playing' ? 'game' : 'home' }
+  }
+})
+
+router.afterEach((to, from, failure) => {
+  if (failure) return
+  if (to.name === 'home') {
+    useGameStore().quit()
+    stopSpeaking()
+  }
+  document.title =
+    to.name === 'game' ? '翻牌游戏 · WordFlip' :
+    to.name === 'result' ? '本局复习 · WordFlip' :
+    'WordFlip · 英语与日语学习'
+})
+
+export default router

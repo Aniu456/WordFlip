@@ -13,7 +13,8 @@ const ja = normalizePhrases(japanese, 'ja')
 
 test('所有会话与原创例句均有双语分段和语法，逐字保留两边自然语序及标点', () => {
   const words = [...en.words, ...ja.words]
-  assert.equal(new Set(words.map(w => w.id)).size, 144)
+  assert.equal(words.length, 600)
+  assert.equal(new Set(words.map(w => w.id)).size, words.length)
   for (const word of words) {
     const note = alignment(word)
     assert.ok(note, word.id)
@@ -56,9 +57,9 @@ test('英文时间短语和日语助词按意义对应，重复的“一下”�
   assert.deepEqual(repeated.translation.filter(t => t.group !== undefined).map(t => t.group), [0, 2, 1, 2])
 })
 
-test('演讲例句单独分组，三个难度都可完成，最小牌组也可组出拼句干扰项', t => {
+function createVocab(t) {
   const original = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
-  Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => null }, configurable: true })
+  Object.defineProperty(globalThis, 'localStorage', { value: { getItem: () => null, setItem() {} }, configurable: true })
   t.after(() => {
     if (original) Object.defineProperty(globalThis, 'localStorage', original)
     else delete globalThis.localStorage
@@ -67,19 +68,43 @@ test('演讲例句单独分组，三个难度都可完成，最小牌组也可�
   const vocab = useVocabularyStore()
   vocab.data['en-phrases'] = en
   vocab.data['ja-phrases'] = ja
-  assert.equal(vocab.bookWords('en', 'scene-all').length, 60)
-  assert.equal(vocab.bookWords('ja', 'scene-all').length, 60)
+  return vocab
+}
+
+test('日常场景不含演讲例句，各场景均能按顺序点读和完成挑战难度', t => {
+  const vocab = createVocab(t)
+  for (const lang of ['en', 'ja']) {
+    const words = vocab.bookWords(lang, 'scene-all')
+    assert.equal(words.length, 240)
+    assert.equal(new Set(words.map(w => w.category)).size, 18)
+    for (const book of vocab.data[lang + '-phrases'].books.filter(b => !b.talk && b.scene !== 'all')) {
+      const pool = vocab.bookWords(lang, book.id)
+      assert.ok([10, 20].includes(book.count))
+      assert.deepEqual(pool.map(w => w.order), Array.from({ length: book.count }, (_, i) => i + 1))
+      for (const w of pool) {
+        if (lang === 'ja') assert.match(w.romaji, /^[A-Za-z]/)
+        assert.doesNotMatch(w.soundHint, /[?ぁ-ヿ]/u)
+        for (const other of pool.filter(o => o.id !== w.id)) {
+          assert.equal(conflicts(w, other), false, w.id + ' / ' + other.id)
+        }
+      }
+    }
+  }
+})
+
+test('演讲例句单独分组，三个难度都可完成，任意两句都可组出拼句干扰项', t => {
+  const vocab = createVocab(t)
   assert.equal(ja.books.filter(b => b.talk).length, 0)
   const lessons = en.books.filter(b => b.talk)
   assert.equal(lessons.length, 6)
   for (const book of lessons) {
-    assert.deepEqual([6, 8, 12].map(n => vocab.roundSize(book, n)), [2, 3, 4])
+    assert.deepEqual([6, 8, 12].map(n => vocab.roundSize(book, n)), [6, 8, 12])
     const words = vocab.bookWords('en', book.id)
-    assert.equal(words.length, 4)
+    assert.equal(words.length, 20)
     for (const w of words) {
       assert.match(w.soundHint, /\p{Script=Han}/u)
       for (const other of words.filter(o => o.id !== w.id)) {
-        assert.equal(conflicts(w, other), false)
+        assert.equal(conflicts(w, other), false, w.id + ' / ' + other.id)
         const question = makeQuestion(w, [w, other])
         assert.ok(question.answer.length >= 2)
         assert.ok(new Set(question.choices).size >= 3)
@@ -87,4 +112,15 @@ test('演讲例句单独分组，三个难度都可完成，最小牌组也可�
       }
     }
   }
+})
+
+test('场景会话和 TED 演讲分别记住选择，来回切换时互不覆盖', t => {
+  const vocab = createVocab(t)
+  vocab.sources.en = 'phrases'
+  vocab.selectBook('scene-cafe')
+  vocab.selectBook('scene-ted-voice')
+  assert.equal(vocab.lastLesson('daily'), 'scene-cafe')
+  vocab.selectBook(vocab.lastLesson('daily'))
+  assert.equal(vocab.currentBook.scene, 'cafe')
+  assert.equal(vocab.lastLesson('ted'), 'scene-ted-voice')
 })

@@ -1,7 +1,8 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useVocabularyStore } from '@/stores/vocabulary'
-import { speak, speakingId, speechError, speechSupported, voiceLabel } from '@/utils/speech'
+import { speak, speakingId, voiceLabel } from '@/utils/speech'
+import SpeechNotice from './SpeechNotice.vue'
 import SpeakButton from './SpeakButton.vue'
 import AlignedLine from './AlignedLine.vue'
 import { alignment } from '@/utils/alignment'
@@ -11,6 +12,7 @@ const props = defineProps({
   offset: { type: Number, default: 0 },
 })
 const vocab = useVocabularyStore()
+const visitorRoles = new Set(['你', '顾客', '住客', '旅客', '游客', '乘客', '患者', '来电人', '读者', '失主', '租客'])
 const slow = ref(false)
 const rate = computed(() => slow.value ? 0.65 : 1)
 const rows = computed(() => props.words.map(word => ({ word, note: alignment(word) })))
@@ -67,9 +69,7 @@ watch([() => props.words, () => vocab.hints.aligned], () => {
       </div>
     </div>
     <p v-if="hasNotes && vocab.hints.aligned" class="guide">点同色片段看对应意思和语法，点喇叭听整句。</p>
-    <p v-if="speechError || !speechSupported" class="error" role="alert">
-      {{ speechError || '当前浏览器不支持语音朗读。' }}
-    </p>
+    <SpeechNotice />
     <ol class="phrase-list">
       <li
         v-for="({ word, note }, index) in rows"
@@ -80,7 +80,7 @@ watch([() => props.words, () => vocab.hints.aligned], () => {
       >
         <span class="number">{{ String(offset + index + 1).padStart(2, '0') }}</span>
         <div class="meaning">
-          <span v-if="word.speaker" class="speaker-role" :class="{ visitor: ['你', '顾客'].includes(word.speaker) }">{{ word.speaker }}</span>
+          <span v-if="word.speaker" class="speaker-role" :class="{ visitor: visitorRoles.has(word.speaker) }">{{ word.speaker }}</span>
           <strong class="translation">
             <AlignedLine v-if="note && vocab.hints.aligned" :segments="note.translation" v-bind="lineProps(word, note)" />
             <template v-else>{{ word.pos ? word.pos + ' ' : '' }}{{ word.meaning }}</template>

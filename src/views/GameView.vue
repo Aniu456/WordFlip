@@ -5,7 +5,8 @@ import MemoryCard from '@/components/MemoryCard.vue'
 import { useGameStore } from '@/stores/game'
 import { useVocabularyStore } from '@/stores/vocabulary'
 import { formatTime } from '@/utils/vocabulary'
-import { loadRecordingIndex, speak, speakingId, speechError, stopSpeaking } from '@/utils/speech'
+import { loadRecordingIndex, speak, speakingId, stopSpeaking } from '@/utils/speech'
+import SpeechNotice from '@/components/SpeechNotice.vue'
 
 const game = useGameStore()
 const vocab = useVocabularyStore()
@@ -102,7 +103,8 @@ onBeforeUnmount(() => {
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" /></svg>
       </RouterLink>
       <h1>
-        <span>{{ game.mode.language === 'ja' ? '日语' : '英语' }}{{ game.mode.kind === 'phrase' ? '会话' : '单词' }}</span>
+        <span v-if="game.mode.scene?.startsWith('ted-')">TED 主题练习</span>
+        <span v-else>{{ game.mode.language === 'ja' ? '日语' : '英语' }}{{ game.mode.kind === 'phrase' ? '会话' : '单词' }}</span>
         {{ game.mode.title }}
       </h1>
     </div>
@@ -188,7 +190,8 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <p v-if="error || speechError" class="error" role="alert">{{ error || speechError }}</p>
+    <p v-if="error" class="error" role="alert">{{ error }}</p>
+    <SpeechNotice v-else />
 
     <div ref="board" :key="round" class="board" :class="['pairs-' + game.mode.pairs, { 'phrase-board': game.mode.kind === 'phrase' }]">
       <MemoryCard
@@ -335,8 +338,6 @@ h1 span { padding: 4px 8px; border-radius: 9px; background: #ffffffa6; }
 }
 .pairs-6 { --card-height: clamp(142px, 27svh - 38px, 204px); }
 .phrase-board { --card-height: clamp(172px, 23svh, 208px); }
-.pairs-2, .pairs-4 { --cols: 2; }
-.pairs-3 { --cols: 3; }
 @media (min-width: 960px) {
   .pairs-10 { --cols: 5; }
   .pairs-12:not(.phrase-board) { --cols: 6; }
@@ -360,7 +361,6 @@ h1 span { padding: 4px 8px; border-radius: 9px; background: #ffffffa6; }
   .meter-heading { font-size: 12px; }
   .progress { height: 10px; }
   .phrase-board { --cols: 3; }
-  .pairs-2, .pairs-4 { --cols: 2; }
   .phrase-board.pairs-8 > :last-child { grid-column: 2; }
 }
 @media (max-width: 540px) {

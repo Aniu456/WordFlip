@@ -31,6 +31,66 @@
       "id": "smalltalk",
       "title": "日常寒暄",
       "description": "从打招呼、近况交流到告别"
+    },
+    {
+      "id": "cafe",
+      "title": "咖啡店",
+      "description": "选饮品、换牛奶、打包取餐"
+    },
+    {
+      "id": "taxi",
+      "title": "打车",
+      "description": "确认目的地、路线和下车位置"
+    },
+    {
+      "id": "clinic",
+      "title": "预约看诊",
+      "description": "预约时间、说明症状和拿药"
+    },
+    {
+      "id": "phone",
+      "title": "打电话",
+      "description": "接听电话、留言和回电"
+    },
+    {
+      "id": "library",
+      "title": "图书馆",
+      "description": "办理借书证、借阅和续借"
+    },
+    {
+      "id": "weather",
+      "title": "天气与出行",
+      "description": "看预报、讨论穿着和调整计划"
+    },
+    {
+      "id": "office",
+      "title": "公司开会",
+      "description": "修改会议时间、分享资料和确认分工"
+    },
+    {
+      "id": "lost",
+      "title": "失物招领",
+      "description": "说明遗失物品、描述外观和认领"
+    },
+    {
+      "id": "friends",
+      "title": "约朋友",
+      "description": "约周末、改时间和确认见面地点"
+    },
+    {
+      "id": "post",
+      "title": "邮局寄件",
+      "description": "选寄送方式、确认运费和查询物流"
+    },
+    {
+      "id": "rent",
+      "title": "看房租房",
+      "description": "询问租金、家具和入住条件"
+    },
+    {
+      "id": "market",
+      "title": "生鲜市场",
+      "description": "挑水果、称重和询问新鲜程度"
     }
   ],
   "phrases": [
@@ -125,6 +185,196 @@
       "soundHint": "三克 优。海夫 额 奈斯 伊夫宁！"
     },
     {
+      "id": "en-phrase-restaurant-11",
+      "scene": "restaurant",
+      "order": 11,
+      "speaker": "顾客",
+      "text": "What do you recommend today?",
+      "meaning": "今天有什么推荐的吗？",
+      "note": {
+        "split": "What|do you recommend|today?",
+        "pairs": [
+          "有什么",
+          "推荐的吗",
+          "今天"
+        ],
+        "title": "recommend",
+        "explanation": "询问对方的建议时，用 What do you recommend 加时间或场合。"
+      },
+      "soundHint": "瓦特 杜 优 雷克门德 特戴"
+    },
+    {
+      "id": "en-phrase-restaurant-12",
+      "scene": "restaurant",
+      "order": 12,
+      "speaker": "店员",
+      "text": "The grilled fish is very popular.",
+      "meaning": "烤鱼很受欢迎。",
+      "note": {
+        "split": "The grilled fish|is very popular.",
+        "pairs": [
+          "烤鱼",
+          "很受欢迎"
+        ],
+        "title": "grilled",
+        "explanation": "动词 grill 加 ed 放在 fish 前面，说明鱼的做法。"
+      },
+      "soundHint": "泽 格里尔德 菲什 伊兹 维里 帕皮尤勒尔"
+    },
+    {
+      "id": "en-phrase-restaurant-13",
+      "scene": "restaurant",
+      "order": 13,
+      "speaker": "顾客",
+      "text": "Does it contain peanuts?",
+      "meaning": "里面有花生吗？",
+      "note": {
+        "split": "Does it|contain peanuts?",
+        "pairs": [
+          [
+            "里面",
+            "吗"
+          ],
+          "有花生"
+        ],
+        "title": "contain",
+        "explanation": "表示含有某种食材，用 does 提问时动词保持原形。"
+      },
+      "soundHint": "达兹 伊特 肯泰恩 皮纳特斯"
+    },
+    {
+      "id": "en-phrase-restaurant-14",
+      "scene": "restaurant",
+      "order": 14,
+      "speaker": "店员",
+      "text": "No, but the sauce contains milk.",
+      "meaning": "没有，但酱汁里有牛奶。",
+      "note": {
+        "split": "No,|but the sauce contains milk.",
+        "pairs": [
+          "没有",
+          "但酱汁里有牛奶"
+        ],
+        "title": "contains",
+        "explanation": "这里的主语 sauce 是单数，陈述句里的动词加 s。"
+      },
+      "soundHint": "诺 巴特 泽 索斯 肯泰恩兹 米尔克"
+    },
+    {
+      "id": "en-phrase-restaurant-15",
+      "scene": "restaurant",
+      "order": 15,
+      "speaker": "顾客",
+      "text": "Please serve the sauce on the side.",
+      "meaning": "请把酱汁分开放。",
+      "note": {
+        "split": "Please serve|the sauce|on the side.",
+        "pairs": [
+          "请把",
+          "酱汁",
+          "分开放"
+        ],
+        "title": "on the side",
+        "explanation": "在餐厅里表示单独装在旁边，常用来要求酱汁另放。"
+      },
+      "soundHint": "普利兹 瑟尔夫 泽 索斯 昂德 赛德"
+    },
+    {
+      "id": "en-phrase-restaurant-16",
+      "scene": "restaurant",
+      "order": 16,
+      "speaker": "店员",
+      "text": "Would you like rice or bread?",
+      "meaning": "您想要米饭还是面包？",
+      "note": {
+        "split": "Would you like|rice|or bread?",
+        "pairs": [
+          "您想要",
+          "米饭",
+          "还是面包"
+        ],
+        "title": "rice or bread",
+        "explanation": "两种食物在这里都不可数，不需要在前面加 a。"
+      },
+      "soundHint": "乌德 优 赖克 赖斯 奥尔 布雷德"
+    },
+    {
+      "id": "en-phrase-restaurant-17",
+      "scene": "restaurant",
+      "order": 17,
+      "speaker": "顾客",
+      "text": "I'll have rice, just a small portion.",
+      "meaning": "我要米饭，小份就好。",
+      "note": {
+        "split": "I'll have|rice,|just a small portion.",
+        "pairs": [
+          "我要",
+          "米饭",
+          "小份就好"
+        ],
+        "title": "portion",
+        "explanation": "表示一份食物，small 放在它前面表示小份。"
+      },
+      "soundHint": "艾尔 哈夫 赖斯 扎斯特 阿 斯莫尔 珀尔申"
+    },
+    {
+      "id": "en-phrase-restaurant-18",
+      "scene": "restaurant",
+      "order": 18,
+      "speaker": "店员",
+      "text": "Would you like another cup of tea?",
+      "meaning": "还要再来一杯茶吗？",
+      "note": {
+        "split": "Would you like|another cup of tea?",
+        "pairs": [
+          [
+            "还要",
+            "吗"
+          ],
+          "再来一杯茶"
+        ],
+        "title": "another",
+        "explanation": "another 加单数 cup 表示在原来之外再要一杯。"
+      },
+      "soundHint": "乌德 优 赖克 阿纳德尔 卡普 阿夫 蒂"
+    },
+    {
+      "id": "en-phrase-restaurant-19",
+      "scene": "restaurant",
+      "order": 19,
+      "speaker": "顾客",
+      "text": "No thanks. Can we pay separately?",
+      "meaning": "不用了，可以分开结账吗？",
+      "note": {
+        "split": "No thanks.|Can we pay separately?",
+        "pairs": [
+          "不用了",
+          "可以分开结账吗"
+        ],
+        "title": "separately",
+        "explanation": "副词修饰 pay，指各付各的部分。"
+      },
+      "soundHint": "诺 桑克斯 坎 维 佩 塞普勒特利"
+    },
+    {
+      "id": "en-phrase-restaurant-20",
+      "scene": "restaurant",
+      "order": 20,
+      "speaker": "店员",
+      "text": "Certainly. Please pay at the counter.",
+      "meaning": "当然可以，请到收银台付款。",
+      "note": {
+        "split": "Certainly.|Please pay at the counter.",
+        "pairs": [
+          "当然可以",
+          "请到收银台付款"
+        ],
+        "title": "at the counter",
+        "explanation": "说付款的地点时用 at，counter 在这里是收银台。"
+      },
+      "soundHint": "瑟尔恩利 普利兹 佩 艾特 泽 考恩特尔"
+    },
+    {
       "id": "en-phrase-hotel-01",
       "scene": "hotel",
       "order": 1,
@@ -213,6 +463,202 @@
       "text": "Enjoy your stay!",
       "meaning": "祝您入住愉快！",
       "soundHint": "恩乔伊 优尔 斯特伊！"
+    },
+    {
+      "id": "en-phrase-hotel-11",
+      "scene": "hotel",
+      "order": 11,
+      "speaker": "住客",
+      "text": "Could I check in early?",
+      "meaning": "我可以提前入住吗？",
+      "note": {
+        "split": "Could I|check in early?",
+        "pairs": [
+          [
+            "我可以",
+            "吗"
+          ],
+          "提前入住"
+        ],
+        "title": "check in",
+        "explanation": "作为动词分开写，early 放在后面表示提前。"
+      },
+      "soundHint": "库德 艾 切克 因 厄尔利"
+    },
+    {
+      "id": "en-phrase-hotel-12",
+      "scene": "hotel",
+      "order": 12,
+      "speaker": "前台",
+      "text": "Your room isn't ready yet.",
+      "meaning": "您的房间还没准备好。",
+      "note": {
+        "split": "Your room|isn't ready yet.",
+        "pairs": [
+          "您的房间",
+          "还没准备好"
+        ],
+        "title": "not … yet",
+        "explanation": "否定句末的 yet 表示到现在还没有完成。"
+      },
+      "soundHint": "尤尔 鲁姆 伊曾特 雷迪 耶特"
+    },
+    {
+      "id": "en-phrase-hotel-13",
+      "scene": "hotel",
+      "order": 13,
+      "speaker": "住客",
+      "text": "Could you store my bags?",
+      "meaning": "能帮我保管行李吗？",
+      "note": {
+        "split": "Could you|store my bags?",
+        "pairs": [
+          [
+            "能帮我",
+            "吗"
+          ],
+          "保管行李"
+        ],
+        "title": "store",
+        "explanation": "作动词可以表示保管，my bags 指我的几件行李。"
+      },
+      "soundHint": "库德 优 斯托尔 麦 巴格兹"
+    },
+    {
+      "id": "en-phrase-hotel-14",
+      "scene": "hotel",
+      "order": 14,
+      "speaker": "前台",
+      "text": "Yes. Please keep this ticket safe.",
+      "meaning": "可以，请保管好这张凭条。",
+      "note": {
+        "split": "Yes.|Please keep this ticket safe.",
+        "pairs": [
+          "可以",
+          "请保管好这张凭条"
+        ],
+        "title": "keep + 名词 + 形容词",
+        "explanation": "要求某样东西保持某种状态，这里是把凭条保管好。"
+      },
+      "soundHint": "耶斯 普利兹 基普 迪斯 蒂基特 塞夫"
+    },
+    {
+      "id": "en-phrase-hotel-15",
+      "scene": "hotel",
+      "order": 15,
+      "speaker": "住客",
+      "text": "Do you have a quieter room?",
+      "meaning": "有安静一点的房间吗？",
+      "note": {
+        "split": "Do you have|a quieter room?",
+        "pairs": [
+          [
+            "有",
+            "吗"
+          ],
+          "安静一点的房间"
+        ],
+        "title": "quieter",
+        "explanation": "quiet 加 er 表示更安静，放在 room 前面。"
+      },
+      "soundHint": "杜 优 哈夫 阿 快厄德尔 鲁姆"
+    },
+    {
+      "id": "en-phrase-hotel-16",
+      "scene": "hotel",
+      "order": 16,
+      "speaker": "前台",
+      "text": "We have a room facing the courtyard.",
+      "meaning": "我们有一间朝院子的房间。",
+      "note": {
+        "split": "We have|a room facing the courtyard.",
+        "pairs": [
+          "我们有",
+          "一间朝院子的房间"
+        ],
+        "title": "facing",
+        "explanation": "放在 room 后面表示房间朝向哪里，可以理解成 that faces。"
+      },
+      "soundHint": "维 哈夫 阿 鲁姆 费星 泽 科尔特亚尔德"
+    },
+    {
+      "id": "en-phrase-hotel-17",
+      "scene": "hotel",
+      "order": 17,
+      "speaker": "住客",
+      "text": "Does the rate include breakfast?",
+      "meaning": "房价包含早餐吗？",
+      "note": {
+        "split": "Does the rate|include breakfast?",
+        "pairs": [
+          [
+            "房价",
+            "吗"
+          ],
+          "包含早餐"
+        ],
+        "title": "include",
+        "explanation": "房价用 rate，询问包括什么时用 include 加项目。"
+      },
+      "soundHint": "达兹 泽 雷特 英克卢德 布雷克弗斯特"
+    },
+    {
+      "id": "en-phrase-hotel-18",
+      "scene": "hotel",
+      "order": 18,
+      "speaker": "前台",
+      "text": "Breakfast costs extra.",
+      "meaning": "早餐需要另外付费。",
+      "note": {
+        "split": "Breakfast|costs extra.",
+        "pairs": [
+          "早餐",
+          "需要另外付费"
+        ],
+        "title": "costs",
+        "explanation": "breakfast 作单数看待，cost 要加 s，extra 表示另外收费。"
+      },
+      "soundHint": "布雷克弗斯特 科斯特斯 埃克斯特勒"
+    },
+    {
+      "id": "en-phrase-hotel-19",
+      "scene": "hotel",
+      "order": 19,
+      "speaker": "住客",
+      "text": "Could you call a taxi for me?",
+      "meaning": "能帮我叫辆出租车吗？",
+      "note": {
+        "split": "Could you|call a taxi for me?",
+        "pairs": [
+          [
+            "能帮我",
+            "吗"
+          ],
+          "叫辆出租车"
+        ],
+        "title": "for me",
+        "explanation": "放在请求的动作后，表示请对方替我办理。"
+      },
+      "soundHint": "库德 优 科尔 阿 塔克西 佛尔 米"
+    },
+    {
+      "id": "en-phrase-hotel-20",
+      "scene": "hotel",
+      "order": 20,
+      "speaker": "前台",
+      "text": "The driver will arrive in five minutes.",
+      "meaning": "司机五分钟后到。",
+      "note": {
+        "split": "The driver|will arrive|in five minutes.",
+        "pairs": [
+          "司机",
+          "到",
+          "五分钟后"
+        ],
+        "title": "in + 一段时间",
+        "explanation": "表示从现在算起再过多久，区别于表示持续时长的 for。"
+      },
+      "soundHint": "泽 德赖弗尔 维尔 阿尔赖夫 因 法伊夫 米尼特斯"
     },
     {
       "id": "en-phrase-airport-01",
@@ -305,6 +751,196 @@
       "soundHint": "艾姆 希尔 昂 维凯申。"
     },
     {
+      "id": "en-phrase-airport-11",
+      "scene": "airport",
+      "order": 11,
+      "speaker": "旅客",
+      "text": "Has my flight been delayed?",
+      "meaning": "我的航班延误了吗？",
+      "note": {
+        "split": "Has my flight|been delayed?",
+        "pairs": [
+          "我的航班",
+          "延误了吗"
+        ],
+        "title": "has been delayed",
+        "explanation": "delay 表示推迟，飞机被延误用被动形式，提问把 has 放在最前面。"
+      },
+      "soundHint": "哈兹 麦 弗赖特 宾 迪雷德"
+    },
+    {
+      "id": "en-phrase-airport-12",
+      "scene": "airport",
+      "order": 12,
+      "speaker": "工作人员",
+      "text": "Yes, it's an hour late.",
+      "meaning": "是的，要晚一个小时。",
+      "note": {
+        "split": "Yes,|it's an hour late.",
+        "pairs": [
+          "是的",
+          "要晚一个小时"
+        ],
+        "title": "an hour late",
+        "explanation": "把时长放在 late 前面，hour 的 h 不发音，所以用 an。"
+      },
+      "soundHint": "耶斯 伊特斯 安 奥尔 雷特"
+    },
+    {
+      "id": "en-phrase-airport-13",
+      "scene": "airport",
+      "order": 13,
+      "speaker": "旅客",
+      "text": "I'm afraid I'll miss my connecting flight.",
+      "meaning": "我担心赶不上转机航班。",
+      "note": {
+        "split": "I'm afraid|I'll miss|my connecting flight.",
+        "pairs": [
+          "我担心",
+          "赶不上",
+          "转机航班"
+        ],
+        "title": "I’m afraid",
+        "explanation": "接一句完整的话，表达自己的担心或顾虑。"
+      },
+      "soundHint": "艾姆 阿弗雷德 艾尔 米斯 麦 克内克廷 弗赖特"
+    },
+    {
+      "id": "en-phrase-airport-14",
+      "scene": "airport",
+      "order": 14,
+      "speaker": "工作人员",
+      "text": "Let me check the other flights.",
+      "meaning": "让我查一下其他航班。",
+      "note": {
+        "split": "Let me|check|the other flights.",
+        "pairs": [
+          "让我",
+          "查一下",
+          "其他航班"
+        ],
+        "title": "let me",
+        "explanation": "表示主动帮忙，后面直接用动词原形，other 修饰复数 flights。"
+      },
+      "soundHint": "莱特 米 切克 迪 阿德尔 弗赖特斯"
+    },
+    {
+      "id": "en-phrase-airport-15",
+      "scene": "airport",
+      "order": 15,
+      "speaker": "旅客",
+      "text": "Is there another flight tonight?",
+      "meaning": "今晚还有别的航班吗？",
+      "note": {
+        "split": "Is there|another flight|tonight?",
+        "pairs": [
+          "还有",
+          "别的航班吗",
+          "今晚"
+        ],
+        "title": "another flight",
+        "explanation": "another 可以指同一目的地的另一班飞机，后面用单数名词。"
+      },
+      "soundHint": "伊兹 戴尔 阿纳德尔 弗赖特 特奈特"
+    },
+    {
+      "id": "en-phrase-airport-16",
+      "scene": "airport",
+      "order": 16,
+      "speaker": "工作人员",
+      "text": "There's one at nine.",
+      "meaning": "九点有一班。",
+      "note": {
+        "split": "There's one|at nine.",
+        "pairs": [
+          "有一班",
+          "九点"
+        ],
+        "title": "one",
+        "explanation": "代替前文的 a flight，at 后面可以直接接钟点。"
+      },
+      "soundHint": "戴尔兹 万 艾特 奈恩"
+    },
+    {
+      "id": "en-phrase-airport-17",
+      "scene": "airport",
+      "order": 17,
+      "speaker": "旅客",
+      "text": "Could you put me on that flight?",
+      "meaning": "可以帮我改签到那一班吗？",
+      "note": {
+        "split": "Could you|put me on that flight?",
+        "pairs": [
+          [
+            "可以帮我",
+            "吗"
+          ],
+          "改签到那一班"
+        ],
+        "title": "put someone on a flight",
+        "explanation": "在机场用来请求把某人安排到指定航班上。"
+      },
+      "soundHint": "库德 优 普特 米 昂 赞特 弗赖特"
+    },
+    {
+      "id": "en-phrase-airport-18",
+      "scene": "airport",
+      "order": 18,
+      "speaker": "工作人员",
+      "text": "Yes, I've changed your booking.",
+      "meaning": "可以，我已经改好了。",
+      "note": {
+        "split": "Yes,|I've changed your booking.",
+        "pairs": [
+          "可以",
+          "我已经改好了"
+        ],
+        "title": "I’ve changed",
+        "explanation": "用现在完成时表示改签已经完成，现在可以用新预订。"
+      },
+      "soundHint": "耶斯 艾夫 切恩吉德 尤尔 布京"
+    },
+    {
+      "id": "en-phrase-airport-19",
+      "scene": "airport",
+      "order": 19,
+      "speaker": "旅客",
+      "text": "Do I need a new boarding pass?",
+      "meaning": "我需要新的登机牌吗？",
+      "note": {
+        "split": "Do I need|a new boarding pass?",
+        "pairs": [
+          [
+            "我需要",
+            "吗"
+          ],
+          "新的登机牌"
+        ],
+        "title": "boarding pass",
+        "explanation": "boarding 说明用途，新办一张登机牌用 a new boarding pass。"
+      },
+      "soundHint": "杜 艾 尼德 阿 努 博尔丁 帕斯"
+    },
+    {
+      "id": "en-phrase-airport-20",
+      "scene": "airport",
+      "order": 20,
+      "speaker": "工作人员",
+      "text": "You can print it here.",
+      "meaning": "您可以在这里打印。",
+      "note": {
+        "split": "You can|print it|here.",
+        "pairs": [
+          "您可以",
+          "打印",
+          "在这里"
+        ],
+        "title": "print it",
+        "explanation": "用 it 代替刚才那张登机牌，can 后接原形 print。"
+      },
+      "soundHint": "优 坎 普林特 伊特 希尔"
+    },
+    {
       "id": "en-phrase-shopping-01",
       "scene": "shopping",
       "order": 1,
@@ -393,6 +1029,193 @@
       "text": "Would you like a receipt?",
       "meaning": "您需要收据吗？",
       "soundHint": "伍德 优 莱克 额 瑞西特？"
+    },
+    {
+      "id": "en-phrase-shopping-11",
+      "scene": "shopping",
+      "order": 11,
+      "speaker": "顾客",
+      "text": "I'd like to return this jacket.",
+      "meaning": "我想退掉这件外套。",
+      "note": {
+        "split": "I'd like to|return|this jacket.",
+        "pairs": [
+          "我想",
+          "退掉",
+          "这件外套"
+        ],
+        "title": "return",
+        "explanation": "购物时指退货，后面直接接要退的商品。"
+      },
+      "soundHint": "艾德 赖克 特 里特尔恩 迪斯 加基特"
+    },
+    {
+      "id": "en-phrase-shopping-12",
+      "scene": "shopping",
+      "order": 12,
+      "speaker": "店员",
+      "text": "May I ask why?",
+      "meaning": "请问是什么原因？",
+      "note": {
+        "split": "May I ask|why?",
+        "pairs": [
+          "请问",
+          "是什么原因"
+        ],
+        "title": "May I ask",
+        "explanation": "先征求允许，再用 why 询问原因，语气较委婉。"
+      },
+      "soundHint": "梅 艾 艾斯克 外"
+    },
+    {
+      "id": "en-phrase-shopping-13",
+      "scene": "shopping",
+      "order": 13,
+      "speaker": "顾客",
+      "text": "The zipper won't close.",
+      "meaning": "拉链拉不上。",
+      "note": {
+        "split": "The zipper|won't close.",
+        "pairs": [
+          "拉链",
+          "拉不上"
+        ],
+        "title": "won’t",
+        "explanation": "物品无法正常工作时也能用 won’t，后面接原形 close。"
+      },
+      "soundHint": "泽 兹普尔 沃恩特 克罗兹"
+    },
+    {
+      "id": "en-phrase-shopping-14",
+      "scene": "shopping",
+      "order": 14,
+      "speaker": "店员",
+      "text": "Do you have the receipt with you?",
+      "meaning": "您带了购物小票吗？",
+      "note": {
+        "split": "Do you|have|the receipt with you?",
+        "pairs": [
+          [
+            "您",
+            "吗"
+          ],
+          "带了",
+          "购物小票"
+        ],
+        "title": "with you",
+        "explanation": "表示随身带着，the receipt 指这次购买的凭证。"
+      },
+      "soundHint": "杜 优 哈夫 泽 里西特 维兹 优"
+    },
+    {
+      "id": "en-phrase-shopping-15",
+      "scene": "shopping",
+      "order": 15,
+      "speaker": "顾客",
+      "text": "The receipt is on my phone.",
+      "meaning": "小票在我的手机里。",
+      "note": {
+        "split": "The receipt|is on my phone.",
+        "pairs": [
+          "小票",
+          "在我的手机里"
+        ],
+        "title": "on my phone",
+        "explanation": "电子信息保存在手机上，英语通常用 on。"
+      },
+      "soundHint": "泽 里西特 伊兹 昂 麦 佛恩"
+    },
+    {
+      "id": "en-phrase-shopping-16",
+      "scene": "shopping",
+      "order": 16,
+      "speaker": "店员",
+      "text": "Would you prefer an exchange or a refund?",
+      "meaning": "您想换货还是退款？",
+      "note": {
+        "split": "Would you prefer|an exchange|or a refund?",
+        "pairs": [
+          "您想",
+          "换货",
+          "还是退款"
+        ],
+        "title": "would prefer",
+        "explanation": "在两个选项中询问对方更倾向哪个，后接名词。"
+      },
+      "soundHint": "乌德 优 普里弗尔 安 埃克斯切恩吉 奥尔 阿 里范德"
+    },
+    {
+      "id": "en-phrase-shopping-17",
+      "scene": "shopping",
+      "order": 17,
+      "speaker": "顾客",
+      "text": "I'd like another one just like it.",
+      "meaning": "我想换一件同款的。",
+      "note": {
+        "split": "I'd like|another one just like it.",
+        "pairs": [
+          "我想",
+          "换一件同款的"
+        ],
+        "title": "another one",
+        "explanation": "one 代替前面提到的外套，just like it 表示一模一样。"
+      },
+      "soundHint": "艾德 赖克 阿纳德尔 万 扎斯特 赖克 伊特"
+    },
+    {
+      "id": "en-phrase-shopping-18",
+      "scene": "shopping",
+      "order": 18,
+      "speaker": "店员",
+      "text": "This color is sold out.",
+      "meaning": "这个颜色已经卖完了。",
+      "note": {
+        "split": "This color|is sold out.",
+        "pairs": [
+          "这个颜色",
+          "已经卖完了"
+        ],
+        "title": "be sold out",
+        "explanation": "表示货已经售完的状态，sold 是 sell 的过去分词。"
+      },
+      "soundHint": "迪斯 卡勒尔 伊兹 搜尔德 奥特"
+    },
+    {
+      "id": "en-phrase-shopping-19",
+      "scene": "shopping",
+      "order": 19,
+      "speaker": "顾客",
+      "text": "A refund, please, then.",
+      "meaning": "那就请退款吧。",
+      "note": {
+        "split": "A refund, please,|then.",
+        "pairs": [
+          "请退款吧",
+          "那就"
+        ],
+        "title": "then",
+        "explanation": "放在句尾表示根据对方刚说的情况作出决定。"
+      },
+      "soundHint": "阿 里范德 普利兹 登"
+    },
+    {
+      "id": "en-phrase-shopping-20",
+      "scene": "shopping",
+      "order": 20,
+      "speaker": "店员",
+      "text": "The money will go back to your card.",
+      "meaning": "钱会退回到您的卡上。",
+      "note": {
+        "split": "The money|will go back|to your card.",
+        "pairs": [
+          "钱",
+          "会退回到",
+          "您的卡上"
+        ],
+        "title": "go back to",
+        "explanation": "表示回到原处，will 后面用 go 的原形。"
+      },
+      "soundHint": "泽 马尼 维尔 够 巴克 特 尤尔 卡尔德"
     },
     {
       "id": "en-phrase-directions-01",
@@ -485,6 +1308,194 @@
       "soundHint": "三克斯 额 拉特 佛 优尔 海尔普！"
     },
     {
+      "id": "en-phrase-directions-11",
+      "scene": "directions",
+      "order": 11,
+      "speaker": "游客",
+      "text": "Excuse me, is there a restroom nearby?",
+      "meaning": "请问，附近有洗手间吗？",
+      "note": {
+        "split": "Excuse me,|is there a restroom|nearby?",
+        "pairs": [
+          "请问",
+          "有洗手间吗",
+          "附近"
+        ],
+        "title": "Is there",
+        "explanation": "询问某处有没有一样东西，把地点 nearby 放在最后。"
+      },
+      "soundHint": "埃克斯丘斯 米 伊兹 戴尔 阿 雷斯特鲁姆 尼尔拜"
+    },
+    {
+      "id": "en-phrase-directions-12",
+      "scene": "directions",
+      "order": 12,
+      "speaker": "路人",
+      "text": "There's one in the park.",
+      "meaning": "公园里有一个。",
+      "note": {
+        "split": "There's one|in the park.",
+        "pairs": [
+          "有一个",
+          "公园里"
+        ],
+        "title": "one",
+        "explanation": "指上句提到的洗手间，避免再重复说 restroom。"
+      },
+      "soundHint": "戴尔兹 万 因德 帕尔克"
+    },
+    {
+      "id": "en-phrase-directions-13",
+      "scene": "directions",
+      "order": 13,
+      "speaker": "游客",
+      "text": "Can you see the park from here?",
+      "meaning": "从这里能看到公园吗？",
+      "note": {
+        "split": "Can you see|the park|from here?",
+        "pairs": [
+          "能看到",
+          "公园吗",
+          "从这里"
+        ],
+        "title": "from here",
+        "explanation": "说明观察的位置，here 前用 from 表示从这里。"
+      },
+      "soundHint": "坎 优 西 泽 帕尔克 弗拉姆 希尔"
+    },
+    {
+      "id": "en-phrase-directions-14",
+      "scene": "directions",
+      "order": 14,
+      "speaker": "路人",
+      "text": "It's just past that bridge.",
+      "meaning": "就在那座桥后面。",
+      "note": {
+        "split": "It's just|past|that bridge.",
+        "pairs": [
+          "就在",
+          "后面",
+          "那座桥"
+        ],
+        "title": "past",
+        "explanation": "在这里作介词，表示走过某个地标之后的位置。"
+      },
+      "soundHint": "伊特斯 扎斯特 帕斯特 赞特 布里吉"
+    },
+    {
+      "id": "en-phrase-directions-15",
+      "scene": "directions",
+      "order": 15,
+      "speaker": "游客",
+      "text": "Do I need to cross the street?",
+      "meaning": "我需要过马路吗？",
+      "note": {
+        "split": "Do I need to|cross the street?",
+        "pairs": [
+          [
+            "我需要",
+            "吗"
+          ],
+          "过马路"
+        ],
+        "title": "need to",
+        "explanation": "表示有必要做某事，cross 本身就表示横穿。"
+      },
+      "soundHint": "杜 艾 尼德 特 克罗斯 泽 斯特里特"
+    },
+    {
+      "id": "en-phrase-directions-16",
+      "scene": "directions",
+      "order": 16,
+      "speaker": "路人",
+      "text": "No, just follow the river.",
+      "meaning": "不用，沿着河走就行。",
+      "note": {
+        "split": "No,|just follow the river.",
+        "pairs": [
+          "不用",
+          "沿着河走就行"
+        ],
+        "title": "follow",
+        "explanation": "跟着路线前进，直接说 follow the river 表示沿河走。"
+      },
+      "soundHint": "诺 扎斯特 法罗 泽 里弗尔"
+    },
+    {
+      "id": "en-phrase-directions-17",
+      "scene": "directions",
+      "order": 17,
+      "speaker": "游客",
+      "text": "Is the entrance to the park on the left?",
+      "meaning": "公园入口在左边吗？",
+      "note": {
+        "split": "Is the entrance to the park|on|the left?",
+        "pairs": [
+          "公园入口",
+          "在",
+          "左边吗"
+        ],
+        "title": "on the left",
+        "explanation": "左边用 on the left，右边可以换成 on the right。"
+      },
+      "soundHint": "伊兹 迪 恩特伦斯 特 泽 帕尔克 昂德 莱夫特"
+    },
+    {
+      "id": "en-phrase-directions-18",
+      "scene": "directions",
+      "order": 18,
+      "speaker": "路人",
+      "text": "Yes, right next to the post office.",
+      "meaning": "对，就在邮局旁边。",
+      "note": {
+        "split": "Yes,|right next to the post office.",
+        "pairs": [
+          "对",
+          "就在邮局旁边"
+        ],
+        "title": "next to",
+        "explanation": "表示紧挨着，right 在这里起强调作用。"
+      },
+      "soundHint": "耶斯 赖特 内克斯特 特 泽 珀斯特 阿菲斯"
+    },
+    {
+      "id": "en-phrase-directions-19",
+      "scene": "directions",
+      "order": 19,
+      "speaker": "游客",
+      "text": "Can I also take the bus on the way back?",
+      "meaning": "回来的路上也可以坐公交车吗？",
+      "note": {
+        "split": "Can I also|take the bus|on the way back?",
+        "pairs": [
+          "也可以",
+          "坐公交车吗",
+          "回来的路上"
+        ],
+        "title": "on the way back",
+        "explanation": "表示返回途中，这个时间短语可以放在句尾。"
+      },
+      "soundHint": "坎 艾 奥尔搜 泰克 泽 巴斯 昂德 维 巴克"
+    },
+    {
+      "id": "en-phrase-directions-20",
+      "scene": "directions",
+      "order": 20,
+      "speaker": "路人",
+      "text": "Yes, the stop is right by the entrance.",
+      "meaning": "可以，车站就在入口前。",
+      "note": {
+        "split": "Yes,|the stop is right by the entrance.",
+        "pairs": [
+          "可以",
+          "车站就在入口前"
+        ],
+        "title": "right by",
+        "explanation": "表示就在旁边，stop 在这里指公交站。"
+      },
+      "soundHint": "耶斯 泽 斯塔普 伊兹 赖特 拜 迪 恩特伦斯"
+    },
+    {
       "id": "en-phrase-smalltalk-01",
       "scene": "smalltalk",
       "order": 1,
@@ -573,6 +1584,2440 @@
       "text": "Great seeing you. Take care!",
       "meaning": "很高兴见到你。保重！",
       "soundHint": "格瑞特 西因 优。忒克 凯尔！"
+    },
+    {
+      "id": "en-phrase-smalltalk-11",
+      "scene": "smalltalk",
+      "order": 11,
+      "speaker": "你",
+      "text": "Did you just move here?",
+      "meaning": "你刚搬来这里吗？",
+      "note": {
+        "split": "Did you|just move here?",
+        "pairs": [
+          [
+            "你",
+            "吗"
+          ],
+          "刚搬来这里"
+        ],
+        "title": "just",
+        "explanation": "刚刚发生的事可以用 just 加过去时，did 后的 move 用原形。"
+      },
+      "soundHint": "迪德 优 扎斯特 穆夫 希尔"
+    },
+    {
+      "id": "en-phrase-smalltalk-12",
+      "scene": "smalltalk",
+      "order": 12,
+      "speaker": "朋友",
+      "text": "Yes, I moved here last month.",
+      "meaning": "是的，我上个月搬来的。",
+      "note": {
+        "split": "Yes,|I moved here last month.",
+        "pairs": [
+          "是的",
+          "我上个月搬来的"
+        ],
+        "title": "last month",
+        "explanation": "直接表示上个月，前面不用介词。move 的过去式只加 d。"
+      },
+      "soundHint": "耶斯 艾 穆夫德 希尔 拉斯特 曼斯"
+    },
+    {
+      "id": "en-phrase-smalltalk-13",
+      "scene": "smalltalk",
+      "order": 13,
+      "speaker": "你",
+      "text": "How do you like the neighborhood?",
+      "meaning": "你觉得这个街区怎么样？",
+      "note": {
+        "split": "How|do you like|the neighborhood?",
+        "pairs": [
+          "怎么样",
+          "你觉得",
+          "这个街区"
+        ],
+        "title": "How do you like",
+        "explanation": "询问对某地的印象，可以直接在后面接地名或事物。"
+      },
+      "soundHint": "豪 杜 优 赖克 泽 内伯尔胡德"
+    },
+    {
+      "id": "en-phrase-smalltalk-14",
+      "scene": "smalltalk",
+      "order": 14,
+      "speaker": "朋友",
+      "text": "I love the park nearby.",
+      "meaning": "我喜欢附近的公园。",
+      "note": {
+        "split": "I love|the park nearby.",
+        "pairs": [
+          "我喜欢",
+          "附近的公园"
+        ],
+        "title": "nearby",
+        "explanation": "放在名词后面可以表示就在附近，修饰前面的 park。"
+      },
+      "soundHint": "艾 拉夫 泽 帕尔克 尼尔拜"
+    },
+    {
+      "id": "en-phrase-smalltalk-15",
+      "scene": "smalltalk",
+      "order": 15,
+      "speaker": "你",
+      "text": "What do you usually do on weekends?",
+      "meaning": "你周末一般做什么？",
+      "note": {
+        "split": "What|do you|usually do|on weekends?",
+        "pairs": [
+          "什么",
+          "你",
+          "一般做",
+          "周末"
+        ],
+        "title": "on weekends",
+        "explanation": "表示一般周末都做什么，usually 是表示频率的副词。"
+      },
+      "soundHint": "瓦特 杜 优 尤如利 杜 昂 维肯德兹"
+    },
+    {
+      "id": "en-phrase-smalltalk-16",
+      "scene": "smalltalk",
+      "order": 16,
+      "speaker": "朋友",
+      "text": "I often walk my dog.",
+      "meaning": "我常常带狗散步。",
+      "note": {
+        "split": "I often|walk my dog.",
+        "pairs": [
+          "我常常",
+          "带狗散步"
+        ],
+        "title": "walk the dog",
+        "explanation": "walk 后面直接接狗，表示遛狗，often 表示常常。"
+      },
+      "soundHint": "艾 奥芬 沃克 麦 达格"
+    },
+    {
+      "id": "en-phrase-smalltalk-17",
+      "scene": "smalltalk",
+      "order": 17,
+      "speaker": "你",
+      "text": "How old is your dog?",
+      "meaning": "你的狗多大了？",
+      "note": {
+        "split": "How old is|your dog?",
+        "pairs": [
+          "多大了",
+          "你的狗"
+        ],
+        "title": "How old",
+        "explanation": "问年龄用 How old，主语是一只狗所以用 is。"
+      },
+      "soundHint": "豪 欧尔德 伊兹 尤尔 达格"
+    },
+    {
+      "id": "en-phrase-smalltalk-18",
+      "scene": "smalltalk",
+      "order": 18,
+      "speaker": "朋友",
+      "text": "She just turned two.",
+      "meaning": "她刚满两岁。",
+      "note": {
+        "split": "She|just turned|two.",
+        "pairs": [
+          "她",
+          "刚满",
+          "两岁"
+        ],
+        "title": "turn + 年龄",
+        "explanation": "表示年满多少岁，turned 说明生日刚过。"
+      },
+      "soundHint": "希 扎斯特 特尔恩德 图"
+    },
+    {
+      "id": "en-phrase-smalltalk-19",
+      "scene": "smalltalk",
+      "order": 19,
+      "speaker": "你",
+      "text": "We should go for a walk together next time.",
+      "meaning": "下次我们一起去散步吧。",
+      "note": {
+        "split": "We should|go for a walk|together|next time.",
+        "pairs": [
+          "我们",
+          "去散步吧",
+          "一起",
+          "下次"
+        ],
+        "title": "we should",
+        "explanation": "和朋友聊天时可以用来提议一起做某事，go for a walk 是散步。"
+      },
+      "soundHint": "维 舒德 够 弗尔勒 沃克 特盖德尔 内克斯特 泰姆"
+    },
+    {
+      "id": "en-phrase-smalltalk-20",
+      "scene": "smalltalk",
+      "order": 20,
+      "speaker": "朋友",
+      "text": "That sounds like a great idea.",
+      "meaning": "听起来是个好主意。",
+      "note": {
+        "split": "That sounds like|a great idea.",
+        "pairs": [
+          "听起来",
+          "是个好主意"
+        ],
+        "title": "sounds like",
+        "explanation": "like 后面接名词短语，主语 that 是单数，所以 sound 加 s。"
+      },
+      "soundHint": "赞特 索恩德兹 赖克 阿 格雷特 艾迪尔"
+    },
+    {
+      "id": "en-phrase-cafe-01",
+      "scene": "cafe",
+      "order": 1,
+      "speaker": "顾客",
+      "text": "I'd like a latte.",
+      "meaning": "我想要一杯拿铁。",
+      "note": {
+        "split": "I'd like|a latte.",
+        "pairs": [
+          "我想要",
+          "一杯拿铁"
+        ],
+        "title": "I'd like",
+        "explanation": "点单时用这个开头，后面直接接饮品。"
+      },
+      "soundHint": "艾德 赖克 阿 拉泰"
+    },
+    {
+      "id": "en-phrase-cafe-02",
+      "scene": "cafe",
+      "order": 2,
+      "speaker": "店员",
+      "text": "Would you like it hot or iced?",
+      "meaning": "您要热的还是冰的？",
+      "note": {
+        "split": "Would you like it|hot|or iced?",
+        "pairs": [
+          "您要",
+          "热的",
+          "还是冰的"
+        ],
+        "title": "or",
+        "explanation": "列出两种选择时，在后一项前加 or。"
+      },
+      "soundHint": "乌德 优 赖克 伊特 哈特 奥尔 艾斯特"
+    },
+    {
+      "id": "en-phrase-cafe-03",
+      "scene": "cafe",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "Iced, please, with less ice.",
+      "meaning": "请给我冰的，少放冰。",
+      "note": {
+        "split": "Iced,|please,|with less ice.",
+        "pairs": [
+          "冰的",
+          "请给我",
+          "少放冰"
+        ],
+        "title": "less",
+        "explanation": "ice 在这里不可数，所以说少放用 less。"
+      },
+      "soundHint": "艾斯特 普利兹 维兹 莱斯 艾斯"
+    },
+    {
+      "id": "en-phrase-cafe-04",
+      "scene": "cafe",
+      "order": 4,
+      "speaker": "店员",
+      "text": "What size would you like?",
+      "meaning": "您想要多大杯的？",
+      "note": {
+        "split": "What size|would you like?",
+        "pairs": [
+          "多大杯的",
+          "您想要"
+        ],
+        "title": "What size",
+        "explanation": "问尺寸时把 what 放在 size 前面。"
+      },
+      "soundHint": "瓦特 赛兹 乌德 优 赖克"
+    },
+    {
+      "id": "en-phrase-cafe-05",
+      "scene": "cafe",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "A medium, please.",
+      "meaning": "请给我中杯。",
+      "note": {
+        "split": "A medium,|please.",
+        "pairs": [
+          "中杯",
+          "请给我"
+        ],
+        "title": "a medium",
+        "explanation": "这里省去了饮品名，medium 单独指一杯中杯饮料。"
+      },
+      "soundHint": "阿 米迪厄姆 普利兹"
+    },
+    {
+      "id": "en-phrase-cafe-06",
+      "scene": "cafe",
+      "order": 6,
+      "speaker": "店员",
+      "text": "Is regular milk okay?",
+      "meaning": "普通牛奶可以吗？",
+      "note": {
+        "split": "Is|regular milk|okay?",
+        "pairs": [
+          "吗",
+          "普通牛奶",
+          "可以"
+        ],
+        "title": "Is … okay",
+        "explanation": "把要确认的东西放在 is 和 okay 之间。"
+      },
+      "soundHint": "伊兹 雷久勒尔 米尔克 欧凯"
+    },
+    {
+      "id": "en-phrase-cafe-07",
+      "scene": "cafe",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "Can I get soy milk instead?",
+      "meaning": "可以换成豆奶吗？",
+      "note": {
+        "split": "Can I get|soy milk instead?",
+        "pairs": [
+          [
+            "可以换成",
+            "吗"
+          ],
+          "豆奶"
+        ],
+        "title": "instead",
+        "explanation": "放在句尾表示改用另一种东西。"
+      },
+      "soundHint": "坎 艾 盖特 索伊 米尔克 因斯泰德"
+    },
+    {
+      "id": "en-phrase-cafe-08",
+      "scene": "cafe",
+      "order": 8,
+      "speaker": "店员",
+      "text": "Sure. Is that to go?",
+      "meaning": "可以，要带走吗？",
+      "note": {
+        "split": "Sure.|Is that to go?",
+        "pairs": [
+          "可以",
+          "要带走吗"
+        ],
+        "title": "to go",
+        "explanation": "在咖啡店用 to go 表示把食物或饮料带走。"
+      },
+      "soundHint": "舒尔 伊兹 赞特 特 够"
+    },
+    {
+      "id": "en-phrase-cafe-09",
+      "scene": "cafe",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "Yes, and a croissant too.",
+      "meaning": "是的，还要一个牛角包。",
+      "note": {
+        "split": "Yes,|and a croissant too.",
+        "pairs": [
+          "是的",
+          "还要一个牛角包"
+        ],
+        "title": "too",
+        "explanation": "表示也要时可把 too 放在句末。"
+      },
+      "soundHint": "耶斯 安德 阿 夸萨 图"
+    },
+    {
+      "id": "en-phrase-cafe-10",
+      "scene": "cafe",
+      "order": 10,
+      "speaker": "店员",
+      "text": "Please pick up your order over there.",
+      "meaning": "请在那边取餐。",
+      "note": {
+        "split": "Please|pick up your order|over there.",
+        "pairs": [
+          "请",
+          "取餐",
+          "在那边"
+        ],
+        "title": "pick up",
+        "explanation": "在这里表示取走已经点好的东西。"
+      },
+      "soundHint": "普利兹 皮克 阿普 尤尔 奥尔德尔 欧弗尔 戴尔"
+    },
+    {
+      "id": "en-phrase-taxi-01",
+      "scene": "taxi",
+      "order": 1,
+      "speaker": "乘客",
+      "text": "Please take me to Central Station.",
+      "meaning": "请送我去中央车站。",
+      "note": {
+        "split": "Please take me to|Central Station.",
+        "pairs": [
+          "请送我去",
+          "中央车站"
+        ],
+        "title": "take someone to",
+        "explanation": "先说载谁，再用 to 引出目的地。"
+      },
+      "soundHint": "普利兹 泰克 米 特 森特勒尔 斯泰申"
+    },
+    {
+      "id": "en-phrase-taxi-02",
+      "scene": "taxi",
+      "order": 2,
+      "speaker": "司机",
+      "text": "Which entrance do you need?",
+      "meaning": "您要去哪个入口？",
+      "note": {
+        "split": "Which entrance|do you need?",
+        "pairs": [
+          "哪个入口",
+          "您要去"
+        ],
+        "title": "which",
+        "explanation": "在有限的入口中选择，用 which 加单数名词。"
+      },
+      "soundHint": "维奇 恩特兰斯 杜 优 尼德"
+    },
+    {
+      "id": "en-phrase-taxi-03",
+      "scene": "taxi",
+      "order": 3,
+      "speaker": "乘客",
+      "text": "The east entrance, please.",
+      "meaning": "请去东入口。",
+      "note": {
+        "split": "The east entrance,|please.",
+        "pairs": [
+          "东入口",
+          "请去"
+        ],
+        "title": "the",
+        "explanation": "双方都知道是哪一站，所以用 the 指那个东入口。"
+      },
+      "soundHint": "迪 伊斯特 恩特伦斯 普利兹"
+    },
+    {
+      "id": "en-phrase-taxi-04",
+      "scene": "taxi",
+      "order": 4,
+      "speaker": "司机",
+      "text": "Traffic is heavy right now.",
+      "meaning": "现在路上很堵。",
+      "note": {
+        "split": "Traffic is heavy|right now.",
+        "pairs": [
+          "路上很堵",
+          "现在"
+        ],
+        "title": "heavy traffic",
+        "explanation": "交通繁忙可以用 heavy，traffic 作不可数名词。"
+      },
+      "soundHint": "特拉菲克 伊兹 海维 赖特 瑙"
+    },
+    {
+      "id": "en-phrase-taxi-05",
+      "scene": "taxi",
+      "order": 5,
+      "speaker": "乘客",
+      "text": "How long will it take?",
+      "meaning": "大概要多久？",
+      "note": {
+        "split": "How long|will it take?",
+        "pairs": [
+          "多久",
+          "大概要"
+        ],
+        "title": "How long",
+        "explanation": "问路上要花的时间，把 will 放在 it 前。"
+      },
+      "soundHint": "豪 朗 维尔 伊特 泰克"
+    },
+    {
+      "id": "en-phrase-taxi-06",
+      "scene": "taxi",
+      "order": 6,
+      "speaker": "司机",
+      "text": "About twenty minutes.",
+      "meaning": "大约二十分钟。",
+      "note": {
+        "split": "About|twenty minutes.",
+        "pairs": [
+          "大约",
+          "二十分钟"
+        ],
+        "title": "about",
+        "explanation": "放在数字前表示估计，minute 用复数。"
+      },
+      "soundHint": "阿鲍特 特温蒂 米尼特斯"
+    },
+    {
+      "id": "en-phrase-taxi-07",
+      "scene": "taxi",
+      "order": 7,
+      "speaker": "乘客",
+      "text": "Please take the highway.",
+      "meaning": "请走高速公路。",
+      "note": {
+        "split": "Please|take|the highway.",
+        "pairs": [
+          "请",
+          "走",
+          "高速公路"
+        ],
+        "title": "take + 路线",
+        "explanation": "这里 take 表示选择某条路行驶。"
+      },
+      "soundHint": "普利兹 泰克 泽 海维"
+    },
+    {
+      "id": "en-phrase-taxi-08",
+      "scene": "taxi",
+      "order": 8,
+      "speaker": "司机",
+      "text": "The station is just ahead.",
+      "meaning": "前面就是车站。",
+      "note": {
+        "split": "The station is|just ahead.",
+        "pairs": [
+          "就是车站",
+          "前面"
+        ],
+        "title": "ahead",
+        "explanation": "表示在前方，加 just 说明近在前面。"
+      },
+      "soundHint": "泽 斯泰申 伊兹 扎斯特 阿海德"
+    },
+    {
+      "id": "en-phrase-taxi-09",
+      "scene": "taxi",
+      "order": 9,
+      "speaker": "乘客",
+      "text": "Please stop here.",
+      "meaning": "请在这里停车。",
+      "note": {
+        "split": "Please|stop|here.",
+        "pairs": [
+          "请",
+          "停车",
+          "在这里"
+        ],
+        "title": "here",
+        "explanation": "here 本身表示地点，前面不用再加 at。"
+      },
+      "soundHint": "普利兹 斯塔普 希尔"
+    },
+    {
+      "id": "en-phrase-taxi-10",
+      "scene": "taxi",
+      "order": 10,
+      "speaker": "司机",
+      "text": "Please watch out for traffic.",
+      "meaning": "请小心来往车辆。",
+      "note": {
+        "split": "Please|watch out for|traffic.",
+        "pairs": [
+          "请",
+          "小心",
+          "来往车辆"
+        ],
+        "title": "watch out for",
+        "explanation": "提醒某人留意危险时，for 后接需要注意的事物。"
+      },
+      "soundHint": "普利兹 瓦奇 奥特 佛尔 特拉菲克"
+    },
+    {
+      "id": "en-phrase-clinic-01",
+      "scene": "clinic",
+      "order": 1,
+      "speaker": "患者",
+      "text": "I'd like to make an appointment.",
+      "meaning": "我想预约看诊。",
+      "note": {
+        "split": "I'd like to|make an appointment.",
+        "pairs": [
+          "我想",
+          "预约看诊"
+        ],
+        "title": "make an appointment",
+        "explanation": "英语里预约用 make，appointment 前用 an。"
+      },
+      "soundHint": "艾德 赖克 特 梅克 安 阿珀因特门特"
+    },
+    {
+      "id": "en-phrase-clinic-02",
+      "scene": "clinic",
+      "order": 2,
+      "speaker": "医生",
+      "text": "Are you free this afternoon?",
+      "meaning": "您今天下午有空吗？",
+      "note": {
+        "split": "Are you|free|this afternoon?",
+        "pairs": [
+          "您",
+          "有空吗",
+          "今天下午"
+        ],
+        "title": "this afternoon",
+        "explanation": "说今天下午可以直接用这个短语，前面不用 in。"
+      },
+      "soundHint": "阿尔 优 弗里 迪斯 艾夫特尔努恩"
+    },
+    {
+      "id": "en-phrase-clinic-03",
+      "scene": "clinic",
+      "order": 3,
+      "speaker": "患者",
+      "text": "Three o'clock works for me.",
+      "meaning": "三点可以。",
+      "note": {
+        "split": "Three o'clock|works for me.",
+        "pairs": [
+          "三点",
+          "可以"
+        ],
+        "title": "work",
+        "explanation": "约时间时 work 表示合适，单个时间点用 works。"
+      },
+      "soundHint": "斯里 阿克拉克 沃尔克斯 佛尔 米"
+    },
+    {
+      "id": "en-phrase-clinic-04",
+      "scene": "clinic",
+      "order": 4,
+      "speaker": "医生",
+      "text": "What's bothering you?",
+      "meaning": "哪里不舒服？",
+      "note": {
+        "split": "What's|bothering you?",
+        "pairs": [
+          "哪里",
+          "不舒服"
+        ],
+        "title": "What’s",
+        "explanation": "这里是 What is 的缩写，bothering 表示正在困扰。"
+      },
+      "soundHint": "瓦特斯 巴德尔灵 优"
+    },
+    {
+      "id": "en-phrase-clinic-05",
+      "scene": "clinic",
+      "order": 5,
+      "speaker": "患者",
+      "text": "I have a headache and a slight fever.",
+      "meaning": "我头疼，还有点发烧。",
+      "note": {
+        "split": "I have a headache|and a slight fever.",
+        "pairs": [
+          "我头疼",
+          "还有点发烧"
+        ],
+        "title": "have + 症状",
+        "explanation": "两种症状用 and 连接，fever 前用 slight 表示轻微。"
+      },
+      "soundHint": "艾 哈夫 阿 海戴克 安德 阿 斯赖特 菲弗尔"
+    },
+    {
+      "id": "en-phrase-clinic-06",
+      "scene": "clinic",
+      "order": 6,
+      "speaker": "医生",
+      "text": "When did it start?",
+      "meaning": "是什么时候开始的？",
+      "note": {
+        "split": "When|did it|start?",
+        "pairs": [
+          "什么时候",
+          "是",
+          "开始的"
+        ],
+        "title": "did",
+        "explanation": "问过去发生的事，用 did 帮助提问，start 保持原形。"
+      },
+      "soundHint": "温 迪德 伊特 斯塔尔特"
+    },
+    {
+      "id": "en-phrase-clinic-07",
+      "scene": "clinic",
+      "order": 7,
+      "speaker": "患者",
+      "text": "Since last night.",
+      "meaning": "从昨天晚上开始。",
+      "note": {
+        "split": "Since|last night.",
+        "pairs": [
+          [
+            "从",
+            "开始"
+          ],
+          "昨天晚上"
+        ],
+        "title": "since",
+        "explanation": "从过去某个时间一直到现在，since 后面接起点。"
+      },
+      "soundHint": "辛斯 拉斯特 奈特"
+    },
+    {
+      "id": "en-phrase-clinic-08",
+      "scene": "clinic",
+      "order": 8,
+      "speaker": "医生",
+      "text": "Please open your mouth.",
+      "meaning": "请张开嘴。",
+      "note": {
+        "split": "Please|open your mouth.",
+        "pairs": [
+          "请",
+          "张开嘴"
+        ],
+        "title": "your",
+        "explanation": "说身体部位时，英语常用 your 说明是谁的。"
+      },
+      "soundHint": "普利兹 欧彭 尤尔 茂斯"
+    },
+    {
+      "id": "en-phrase-clinic-09",
+      "scene": "clinic",
+      "order": 9,
+      "speaker": "患者",
+      "text": "Where can I get my medicine?",
+      "meaning": "我在哪里拿药？",
+      "note": {
+        "split": "Where|can I|get my medicine?",
+        "pairs": [
+          "在哪里",
+          "我",
+          "拿药"
+        ],
+        "title": "Where can I",
+        "explanation": "问自己能在哪里办某事，can 后接主语和动词原形。"
+      },
+      "soundHint": "韦尔 坎 艾 盖特 麦 梅德森"
+    },
+    {
+      "id": "en-phrase-clinic-10",
+      "scene": "clinic",
+      "order": 10,
+      "speaker": "医生",
+      "text": "The pharmacy is on the first floor.",
+      "meaning": "药房在一楼。",
+      "note": {
+        "split": "The pharmacy|is|on the first floor.",
+        "pairs": [
+          "药房",
+          "在",
+          "一楼"
+        ],
+        "title": "on + 楼层",
+        "explanation": "说在某一层用 on，first 表示第一。"
+      },
+      "soundHint": "泽 法尔默西 伊兹 昂德 弗尔斯特 弗洛尔"
+    },
+    {
+      "id": "en-phrase-phone-01",
+      "scene": "phone",
+      "order": 1,
+      "speaker": "来电人",
+      "text": "Hello, may I speak to Mr. Tanaka?",
+      "meaning": "您好，我想找田中先生。",
+      "note": {
+        "split": "Hello,|may I speak to|Mr. Tanaka?",
+        "pairs": [
+          "您好",
+          "我想找",
+          "田中先生"
+        ],
+        "title": "speak to",
+        "explanation": "电话里找某人可以用 May I speak to 加姓名。"
+      },
+      "soundHint": "赫罗 梅 艾 斯皮克 特 米斯特尔 塔纳克"
+    },
+    {
+      "id": "en-phrase-phone-02",
+      "scene": "phone",
+      "order": 2,
+      "speaker": "接听人",
+      "text": "May I ask who's calling?",
+      "meaning": "请问您是哪位？",
+      "note": {
+        "split": "May I ask|who's calling?",
+        "pairs": [
+          "请问",
+          "您是哪位"
+        ],
+        "title": "who’s calling",
+        "explanation": "字面是问谁打来的，前面加 May I ask 更委婉。"
+      },
+      "soundHint": "梅 艾 艾斯克 胡兹 科灵"
+    },
+    {
+      "id": "en-phrase-phone-03",
+      "scene": "phone",
+      "order": 3,
+      "speaker": "来电人",
+      "text": "This is Kobayashi from the Tokyo office.",
+      "meaning": "我是小林，来自东京分公司。",
+      "note": {
+        "split": "This is|Kobayashi|from the Tokyo office.",
+        "pairs": [
+          "我是",
+          "小林",
+          "来自东京分公司"
+        ],
+        "title": "This is",
+        "explanation": "打电话自报姓名时常用 This is，from 补充所在单位。"
+      },
+      "soundHint": "迪斯 伊兹 扣贝艾希 弗拉姆德 托基欧 阿菲斯"
+    },
+    {
+      "id": "en-phrase-phone-04",
+      "scene": "phone",
+      "order": 4,
+      "speaker": "接听人",
+      "text": "He's in a meeting.",
+      "meaning": "他正在开会。",
+      "note": {
+        "split": "He's|in a meeting.",
+        "pairs": [
+          "他",
+          "正在开会"
+        ],
+        "title": "be in a meeting",
+        "explanation": "用 be 加 in 表示正在参加会议。"
+      },
+      "soundHint": "希兹 因 阿 米丁"
+    },
+    {
+      "id": "en-phrase-phone-05",
+      "scene": "phone",
+      "order": 5,
+      "speaker": "来电人",
+      "text": "Can I leave a message?",
+      "meaning": "我能留个言吗？",
+      "note": {
+        "split": "Can I|leave a message?",
+        "pairs": [
+          [
+            "我能",
+            "吗"
+          ],
+          "留个言"
+        ],
+        "title": "leave a message",
+        "explanation": "留言用 leave，message 是可以数的，所以前面有 a。"
+      },
+      "soundHint": "坎 艾 利夫 阿 梅西吉"
+    },
+    {
+      "id": "en-phrase-phone-06",
+      "scene": "phone",
+      "order": 6,
+      "speaker": "接听人",
+      "text": "Of course. Go ahead.",
+      "meaning": "当然，请说。",
+      "note": {
+        "split": "Of course.|Go ahead.",
+        "pairs": [
+          "当然",
+          "请说"
+        ],
+        "title": "Go ahead",
+        "explanation": "口语中表示邀请对方继续说下去。"
+      },
+      "soundHint": "阿夫 科尔斯 够 阿海德"
+    },
+    {
+      "id": "en-phrase-phone-07",
+      "scene": "phone",
+      "order": 7,
+      "speaker": "来电人",
+      "text": "Please ask him to call me back.",
+      "meaning": "请让他给我回电话。",
+      "note": {
+        "split": "Please ask him|to call me back.",
+        "pairs": [
+          "请让他",
+          "给我回电话"
+        ],
+        "title": "call me back",
+        "explanation": "代词 me 放在 call 和 back 之间，表示给我回电。"
+      },
+      "soundHint": "普利兹 艾斯克 希姆 特 科尔 米 巴克"
+    },
+    {
+      "id": "en-phrase-phone-08",
+      "scene": "phone",
+      "order": 8,
+      "speaker": "接听人",
+      "text": "What is your phone number?",
+      "meaning": "您的电话号码是多少？",
+      "note": {
+        "split": "What is|your|phone number?",
+        "pairs": [
+          "是多少",
+          "您的",
+          "电话号码"
+        ],
+        "title": "your",
+        "explanation": "放在 phone number 前说明要问谁的号码。"
+      },
+      "soundHint": "瓦特 伊兹 尤尔 佛恩 南伯尔"
+    },
+    {
+      "id": "en-phrase-phone-09",
+      "scene": "phone",
+      "order": 9,
+      "speaker": "来电人",
+      "text": "I'll send you a text.",
+      "meaning": "我会发短信给您。",
+      "note": {
+        "split": "I'll|send you a text.",
+        "pairs": [
+          "我会",
+          "发短信给您"
+        ],
+        "title": "send someone something",
+        "explanation": "先说发给谁，再说发的东西，text 在这里是短信。"
+      },
+      "soundHint": "艾尔 森德 优 阿 泰克斯特"
+    },
+    {
+      "id": "en-phrase-phone-10",
+      "scene": "phone",
+      "order": 10,
+      "speaker": "接听人",
+      "text": "All right. I'll let him know.",
+      "meaning": "好的，我会转告他。",
+      "note": {
+        "split": "All right.|I'll let him know.",
+        "pairs": [
+          "好的",
+          "我会转告他"
+        ],
+        "title": "let someone know",
+        "explanation": "let 后接人和动词原形，合起来表示告知。"
+      },
+      "soundHint": "奥尔 赖特 艾尔 莱特 希姆 诺"
+    },
+    {
+      "id": "en-phrase-library-01",
+      "scene": "library",
+      "order": 1,
+      "speaker": "读者",
+      "text": "I'd like to get a library card.",
+      "meaning": "我想办张借书证。",
+      "note": {
+        "split": "I'd like to|get a library card.",
+        "pairs": [
+          "我想",
+          "办张借书证"
+        ],
+        "title": "get a card",
+        "explanation": "get 在这里表示办理，library 说明卡的用途。"
+      },
+      "soundHint": "艾德 赖克 特 盖特 阿 赖布雷里 卡尔德"
+    },
+    {
+      "id": "en-phrase-library-02",
+      "scene": "library",
+      "order": 2,
+      "speaker": "管理员",
+      "text": "Please show me your ID.",
+      "meaning": "请出示身份证件。",
+      "note": {
+        "split": "Please|show me|your ID.",
+        "pairs": [
+          "请",
+          "出示",
+          "身份证件"
+        ],
+        "title": "show me",
+        "explanation": "先说给谁看，再说出示的东西。"
+      },
+      "soundHint": "普利兹 秀 米 尤尔 艾迪"
+    },
+    {
+      "id": "en-phrase-library-03",
+      "scene": "library",
+      "order": 3,
+      "speaker": "读者",
+      "text": "Where are the children's books?",
+      "meaning": "儿童读物在哪里？",
+      "note": {
+        "split": "Where are|the children's books?",
+        "pairs": [
+          "在哪里",
+          "儿童读物"
+        ],
+        "title": "children’s",
+        "explanation": "children 已经是复数，表示所属时再加 ’s。"
+      },
+      "soundHint": "韦尔 阿尔 泽 奇尔德伦兹 布克斯"
+    },
+    {
+      "id": "en-phrase-library-04",
+      "scene": "library",
+      "order": 4,
+      "speaker": "管理员",
+      "text": "They're on the second floor.",
+      "meaning": "在二楼。",
+      "note": {
+        "split": "They're on|the second floor.",
+        "pairs": [
+          "在",
+          "二楼"
+        ],
+        "title": "They’re",
+        "explanation": "代替前面提到的多本书，是 They are 的缩写。"
+      },
+      "soundHint": "戴尔 昂德 塞肯德 弗洛尔"
+    },
+    {
+      "id": "en-phrase-library-05",
+      "scene": "library",
+      "order": 5,
+      "speaker": "读者",
+      "text": "How many books can I borrow at a time?",
+      "meaning": "我一次能借几本书？",
+      "note": {
+        "split": "How many books|can I|borrow|at a time?",
+        "pairs": [
+          "几本书",
+          "我",
+          "能借",
+          "一次"
+        ],
+        "title": "How many",
+        "explanation": "询问可数名词的数量，后面用复数 books。"
+      },
+      "soundHint": "豪 梅尼 布克斯 坎 艾 巴罗 艾德 泰姆"
+    },
+    {
+      "id": "en-phrase-library-06",
+      "scene": "library",
+      "order": 6,
+      "speaker": "管理员",
+      "text": "You can borrow up to five books.",
+      "meaning": "最多可以借五本。",
+      "note": {
+        "split": "You can borrow|up to|five books.",
+        "pairs": [
+          "可以借",
+          "最多",
+          "五本"
+        ],
+        "title": "up to",
+        "explanation": "放在数字前说明上限，可以少于这个数量。"
+      },
+      "soundHint": "优 坎 巴罗 阿普 特 法伊夫 布克斯"
+    },
+    {
+      "id": "en-phrase-library-07",
+      "scene": "library",
+      "order": 7,
+      "speaker": "读者",
+      "text": "When are these books due?",
+      "meaning": "这些书什么时候到期？",
+      "note": {
+        "split": "When|are these books|due?",
+        "pairs": [
+          "什么时候",
+          "这些书",
+          "到期"
+        ],
+        "title": "be due",
+        "explanation": "在图书馆表示到了归还的日期。"
+      },
+      "soundHint": "温 阿尔 迪兹 布克斯 杜"
+    },
+    {
+      "id": "en-phrase-library-08",
+      "scene": "library",
+      "order": 8,
+      "speaker": "管理员",
+      "text": "Please return them before next Wednesday.",
+      "meaning": "请在下周三之前还书。",
+      "note": {
+        "split": "Please|return them|before next Wednesday.",
+        "pairs": [
+          "请",
+          "还书",
+          "在下周三之前"
+        ],
+        "title": "return",
+        "explanation": "这里 return 表示归还东西，直接接代词 them。"
+      },
+      "soundHint": "普利兹 里特尔恩 戴姆 比佛尔 内克斯特 温兹戴"
+    },
+    {
+      "id": "en-phrase-library-09",
+      "scene": "library",
+      "order": 9,
+      "speaker": "读者",
+      "text": "Can I renew them online?",
+      "meaning": "我可以在线续借吗？",
+      "note": {
+        "split": "Can I|renew them online?",
+        "pairs": [
+          [
+            "我可以",
+            "吗"
+          ],
+          "在线续借"
+        ],
+        "title": "online",
+        "explanation": "作为副词放在动作后面，说明通过网络办理。"
+      },
+      "soundHint": "坎 艾 里努 戴姆 安赖恩"
+    },
+    {
+      "id": "en-phrase-library-10",
+      "scene": "library",
+      "order": 10,
+      "speaker": "管理员",
+      "text": "Yes, please log in to your account.",
+      "meaning": "可以，请登录您的账户。",
+      "note": {
+        "split": "Yes,|please log in to|your account.",
+        "pairs": [
+          "可以",
+          "请登录",
+          "您的账户"
+        ],
+        "title": "log in to",
+        "explanation": "说登录哪个账户时，用 to 接账户名称。"
+      },
+      "soundHint": "耶斯 普利兹 洛格 因 特 尤尔 阿考恩特"
+    },
+    {
+      "id": "en-phrase-weather-01",
+      "scene": "weather",
+      "order": 1,
+      "speaker": "你",
+      "text": "What will the weather be like tomorrow?",
+      "meaning": "明天天气怎么样？",
+      "note": {
+        "split": "What will|the weather be like|tomorrow?",
+        "pairs": [
+          "怎么样",
+          "天气",
+          "明天"
+        ],
+        "title": "What will … be like",
+        "explanation": "这是询问未来情况的句式，weather 前通常加 the。"
+      },
+      "soundHint": "瓦特 维尔 泽 韦德尔 比 赖克 特马罗"
+    },
+    {
+      "id": "en-phrase-weather-02",
+      "scene": "weather",
+      "order": 2,
+      "speaker": "朋友",
+      "text": "It might rain in the morning.",
+      "meaning": "早上可能会下雨。",
+      "note": {
+        "split": "It might rain|in the morning.",
+        "pairs": [
+          "可能会下雨",
+          "早上"
+        ],
+        "title": "might",
+        "explanation": "表示不确定，后面的 rain 是动词原形。"
+      },
+      "soundHint": "伊特 麦特 雷恩 因德 莫尔宁"
+    },
+    {
+      "id": "en-phrase-weather-03",
+      "scene": "weather",
+      "order": 3,
+      "speaker": "你",
+      "text": "Should I bring an umbrella?",
+      "meaning": "我应该带伞吗？",
+      "note": {
+        "split": "Should I|bring an umbrella?",
+        "pairs": [
+          [
+            "我应该",
+            "吗"
+          ],
+          "带伞"
+        ],
+        "title": "Should I",
+        "explanation": "问对方建议，umbrella 以元音开头所以前面用 an。"
+      },
+      "soundHint": "舒德 艾 布灵 安 安布雷勒"
+    },
+    {
+      "id": "en-phrase-weather-04",
+      "scene": "weather",
+      "order": 4,
+      "speaker": "朋友",
+      "text": "Yes, it'll be windy too.",
+      "meaning": "带上吧，风也会很大。",
+      "note": {
+        "split": "Yes,|it'll be windy too.",
+        "pairs": [
+          "带上吧",
+          "风也会很大"
+        ],
+        "title": "it’ll",
+        "explanation": "说天气时用 it 作主语，加 will 缩写成 it’ll。"
+      },
+      "soundHint": "耶斯 伊德尔 比 温迪 图"
+    },
+    {
+      "id": "en-phrase-weather-05",
+      "scene": "weather",
+      "order": 5,
+      "speaker": "你",
+      "text": "What's the temperature now?",
+      "meaning": "现在几度？",
+      "note": {
+        "split": "What's the temperature|now?",
+        "pairs": [
+          "几度",
+          "现在"
+        ],
+        "title": "temperature",
+        "explanation": "询问温度可以直接用 What’s the temperature。"
+      },
+      "soundHint": "瓦特斯 泽 滕普里彻尔 瑙"
+    },
+    {
+      "id": "en-phrase-weather-06",
+      "scene": "weather",
+      "order": 6,
+      "speaker": "朋友",
+      "text": "It's only eight degrees.",
+      "meaning": "只有八度。",
+      "note": {
+        "split": "It's only|eight degrees.",
+        "pairs": [
+          "只有",
+          "八度"
+        ],
+        "title": "degrees",
+        "explanation": "八度要用复数，only 强调温度低。"
+      },
+      "soundHint": "伊特斯 欧恩利 诶特 迪格里兹"
+    },
+    {
+      "id": "en-phrase-weather-07",
+      "scene": "weather",
+      "order": 7,
+      "speaker": "你",
+      "text": "I'll put on a warm coat.",
+      "meaning": "我会穿上厚外套。",
+      "note": {
+        "split": "I'll|put on|a warm coat.",
+        "pairs": [
+          "我会",
+          "穿上",
+          "厚外套"
+        ],
+        "title": "put on",
+        "explanation": "强调穿上这个动作，已经穿着的状态用 wear。"
+      },
+      "soundHint": "艾尔 普特 昂 阿 沃尔姆 扣特"
+    },
+    {
+      "id": "en-phrase-weather-08",
+      "scene": "weather",
+      "order": 8,
+      "speaker": "朋友",
+      "text": "It should clear up in the afternoon.",
+      "meaning": "下午应该会放晴。",
+      "note": {
+        "split": "It should clear up|in the afternoon.",
+        "pairs": [
+          "应该会放晴",
+          "下午"
+        ],
+        "title": "clear up",
+        "explanation": "说天气时表示转晴，should 在这里表示推测。"
+      },
+      "soundHint": "伊特 舒德 克利尔 阿普 因迪 艾夫特尔努恩"
+    },
+    {
+      "id": "en-phrase-weather-09",
+      "scene": "weather",
+      "order": 9,
+      "speaker": "你",
+      "text": "Then let's go out a little later.",
+      "meaning": "那我们晚点出门吧。",
+      "note": {
+        "split": "Then let's|go out|a little later.",
+        "pairs": [
+          "那我们",
+          "出门吧",
+          "晚点"
+        ],
+        "title": "later",
+        "explanation": "表示更晚，前面加 a little 就是晚一点。"
+      },
+      "soundHint": "登 莱特斯 够 奥特 阿 利德尔 雷德尔"
+    },
+    {
+      "id": "en-phrase-weather-10",
+      "scene": "weather",
+      "order": 10,
+      "speaker": "朋友",
+      "text": "Okay, see you after lunch.",
+      "meaning": "好，午饭后见。",
+      "note": {
+        "split": "Okay,|see you|after lunch.",
+        "pairs": [
+          "好",
+          "见",
+          "午饭后"
+        ],
+        "title": "after lunch",
+        "explanation": "表示午饭之后，三餐名称前通常不必加冠词。"
+      },
+      "soundHint": "欧凯 西 优 艾夫特尔 兰奇"
+    },
+    {
+      "id": "en-phrase-office-01",
+      "scene": "office",
+      "order": 1,
+      "speaker": "你",
+      "text": "What time does the meeting start?",
+      "meaning": "会议几点开始？",
+      "note": {
+        "split": "What time|does the meeting|start?",
+        "pairs": [
+          "几点",
+          "会议",
+          "开始"
+        ],
+        "title": "does",
+        "explanation": "the meeting 是单数，用 does 构成问句，start 用原形。"
+      },
+      "soundHint": "瓦特 泰姆 达兹 泽 米丁 斯塔尔特"
+    },
+    {
+      "id": "en-phrase-office-02",
+      "scene": "office",
+      "order": 2,
+      "speaker": "同事",
+      "text": "It was scheduled to start at ten.",
+      "meaning": "原定十点开始。",
+      "note": {
+        "split": "It was scheduled|to start|at ten.",
+        "pairs": [
+          "原定",
+          "开始",
+          "十点"
+        ],
+        "title": "be scheduled to",
+        "explanation": "表示安排在某时做某事，用 was 说原先的安排。"
+      },
+      "soundHint": "伊特 瓦兹 斯凯朱尔德 特 斯塔尔特 艾特 滕"
+    },
+    {
+      "id": "en-phrase-office-03",
+      "scene": "office",
+      "order": 3,
+      "speaker": "你",
+      "text": "Can we move it to eleven?",
+      "meaning": "能改到十一点吗？",
+      "note": {
+        "split": "Can we move it to|eleven?",
+        "pairs": [
+          [
+            "能改到",
+            "吗"
+          ],
+          "十一点"
+        ],
+        "title": "move … to",
+        "explanation": "把会议改到某个时间，to 后接新时间。"
+      },
+      "soundHint": "坎 维 穆夫 伊特 图 伊莱文"
+    },
+    {
+      "id": "en-phrase-office-04",
+      "scene": "office",
+      "order": 4,
+      "speaker": "同事",
+      "text": "I'm free at eleven.",
+      "meaning": "我十一点有空。",
+      "note": {
+        "split": "I'm|free|at eleven.",
+        "pairs": [
+          "我",
+          "有空",
+          "十一点"
+        ],
+        "title": "be free",
+        "explanation": "形容人有空，at 后面直接加时刻。"
+      },
+      "soundHint": "艾姆 弗里 艾德 伊莱文"
+    },
+    {
+      "id": "en-phrase-office-05",
+      "scene": "office",
+      "order": 5,
+      "speaker": "你",
+      "text": "Could you send me the link?",
+      "meaning": "你能把链接发给我吗？",
+      "note": {
+        "split": "Could you|send me the link?",
+        "pairs": [
+          [
+            "你能",
+            "吗"
+          ],
+          "把链接发给我"
+        ],
+        "title": "send me",
+        "explanation": "me 是接收的人，the link 是双方知道的会议链接。"
+      },
+      "soundHint": "库德 优 森德 米 泽 灵克"
+    },
+    {
+      "id": "en-phrase-office-06",
+      "scene": "office",
+      "order": 6,
+      "speaker": "同事",
+      "text": "I just sent it to the group.",
+      "meaning": "我刚刚发到群里了。",
+      "note": {
+        "split": "I|just|sent it to the group.",
+        "pairs": [
+          "我",
+          "刚刚",
+          "发到群里了"
+        ],
+        "title": "just + 过去式",
+        "explanation": "just 表示刚刚，send 的过去式是不规则的 sent。"
+      },
+      "soundHint": "艾 扎斯特 森特 伊特 特 泽 格鲁普"
+    },
+    {
+      "id": "en-phrase-office-07",
+      "scene": "office",
+      "order": 7,
+      "speaker": "你",
+      "text": "Can everyone see my screen?",
+      "meaning": "大家能看到我的屏幕吗？",
+      "note": {
+        "split": "Can everyone|see|my screen?",
+        "pairs": [
+          "大家",
+          "能看到",
+          "我的屏幕吗"
+        ],
+        "title": "everyone",
+        "explanation": "表示所有人，问能不能时把 can 放到 everyone 前面。"
+      },
+      "soundHint": "坎 埃夫里万 西 麦 斯克林"
+    },
+    {
+      "id": "en-phrase-office-08",
+      "scene": "office",
+      "order": 8,
+      "speaker": "同事",
+      "text": "Yes, but the text is too small.",
+      "meaning": "可以，但字太小了。",
+      "note": {
+        "split": "Yes,|but the text|is too small.",
+        "pairs": [
+          "可以",
+          "但字",
+          "太小了"
+        ],
+        "title": "too + 形容词",
+        "explanation": "too 表示程度过头，这里是小到看不清。"
+      },
+      "soundHint": "耶斯 巴特 泽 泰克斯特 伊兹 图 斯莫尔"
+    },
+    {
+      "id": "en-phrase-office-09",
+      "scene": "office",
+      "order": 9,
+      "speaker": "你",
+      "text": "I'll zoom in a little.",
+      "meaning": "我来放大一点。",
+      "note": {
+        "split": "I'll|zoom in a little.",
+        "pairs": [
+          "我来",
+          "放大一点"
+        ],
+        "title": "zoom in",
+        "explanation": "表示把画面拉近或放大，缩小是 zoom out。"
+      },
+      "soundHint": "艾尔 祖姆 因 阿 利德尔"
+    },
+    {
+      "id": "en-phrase-office-10",
+      "scene": "office",
+      "order": 10,
+      "speaker": "同事",
+      "text": "I'll take notes.",
+      "meaning": "我来记会议记录。",
+      "note": {
+        "split": "I'll|take notes.",
+        "pairs": [
+          "我来",
+          "记会议记录"
+        ],
+        "title": "take notes",
+        "explanation": "记笔记是固定搭配，notes 通常用复数。"
+      },
+      "soundHint": "艾尔 泰克 诺特斯"
+    },
+    {
+      "id": "en-phrase-lost-01",
+      "scene": "lost",
+      "order": 1,
+      "speaker": "失主",
+      "text": "I lost my wallet.",
+      "meaning": "我弄丢了钱包。",
+      "note": {
+        "split": "I lost|my wallet.",
+        "pairs": [
+          "我弄丢了",
+          "钱包"
+        ],
+        "title": "lost",
+        "explanation": "这里是 lose 的过去式，表示已经发生的事情。"
+      },
+      "soundHint": "艾 洛斯特 麦 沃利特"
+    },
+    {
+      "id": "en-phrase-lost-02",
+      "scene": "lost",
+      "order": 2,
+      "speaker": "工作人员",
+      "text": "Where did you see it last?",
+      "meaning": "您最后一次在哪里见过它？",
+      "note": {
+        "split": "Where|did you|see it|last?",
+        "pairs": [
+          "在哪里",
+          "您",
+          "见过它",
+          "最后一次"
+        ],
+        "title": "last",
+        "explanation": "这里是副词，放在句尾表示最后一次。"
+      },
+      "soundHint": "韦尔 迪德 优 西 伊特 拉斯特"
+    },
+    {
+      "id": "en-phrase-lost-03",
+      "scene": "lost",
+      "order": 3,
+      "speaker": "失主",
+      "text": "I think it was on the bus.",
+      "meaning": "我想是在公交车上。",
+      "note": {
+        "split": "I think|it was on the bus.",
+        "pairs": [
+          "我想",
+          "是在公交车上"
+        ],
+        "title": "I think",
+        "explanation": "用这个开头可以表达推测，乘坐公交用 on the bus。"
+      },
+      "soundHint": "艾 星克 伊特 瓦兹 昂德 巴斯"
+    },
+    {
+      "id": "en-phrase-lost-04",
+      "scene": "lost",
+      "order": 4,
+      "speaker": "工作人员",
+      "text": "What color is it?",
+      "meaning": "它是什么颜色的？",
+      "note": {
+        "split": "What color|is it?",
+        "pairs": [
+          "什么颜色的",
+          "它是"
+        ],
+        "title": "What color",
+        "explanation": "询问颜色时在 what 后面加 color，再接 is 和物品。"
+      },
+      "soundHint": "瓦特 卡勒尔 伊兹 伊特"
+    },
+    {
+      "id": "en-phrase-lost-05",
+      "scene": "lost",
+      "order": 5,
+      "speaker": "失主",
+      "text": "It's black, with a red strap.",
+      "meaning": "是黑色的，有一条红色的带子。",
+      "note": {
+        "split": "It's black,|with a red strap.",
+        "pairs": [
+          "是黑色的",
+          "有一条红色的带子"
+        ],
+        "title": "with",
+        "explanation": "这里表示带有某种特征，用来补充物品的外观。"
+      },
+      "soundHint": "伊特斯 布拉克 维兹 阿 雷德 斯特拉普"
+    },
+    {
+      "id": "en-phrase-lost-06",
+      "scene": "lost",
+      "order": 6,
+      "speaker": "工作人员",
+      "text": "What's inside?",
+      "meaning": "里面有什么？",
+      "note": {
+        "split": "What's|inside?",
+        "pairs": [
+          "有什么",
+          "里面"
+        ],
+        "title": "inside",
+        "explanation": "表示在里面，可以单独用，省略已知的容器。"
+      },
+      "soundHint": "瓦特斯 因赛德"
+    },
+    {
+      "id": "en-phrase-lost-07",
+      "scene": "lost",
+      "order": 7,
+      "speaker": "失主",
+      "text": "There are two cards and a photo.",
+      "meaning": "有两张卡和一张照片。",
+      "note": {
+        "split": "There are|two cards|and a photo.",
+        "pairs": [
+          "有",
+          "两张卡",
+          "和一张照片"
+        ],
+        "title": "There are",
+        "explanation": "紧跟在后面的 two cards 是复数，所以用 are。"
+      },
+      "soundHint": "戴拉尔 图 卡尔德兹 安德 阿 佛多"
+    },
+    {
+      "id": "en-phrase-lost-08",
+      "scene": "lost",
+      "order": 8,
+      "speaker": "工作人员",
+      "text": "Is this your wallet?",
+      "meaning": "这是您的钱包吗？",
+      "note": {
+        "split": "Is this|your wallet?",
+        "pairs": [
+          "这是",
+          "您的钱包吗"
+        ],
+        "title": "Is this",
+        "explanation": "把 is 放到 this 前面，向对方确认眼前的物品。"
+      },
+      "soundHint": "伊兹 迪斯 尤尔 沃利特"
+    },
+    {
+      "id": "en-phrase-lost-09",
+      "scene": "lost",
+      "order": 9,
+      "speaker": "失主",
+      "text": "Yes, that's mine!",
+      "meaning": "是的，就是我的！",
+      "note": {
+        "split": "Yes,|that's mine!",
+        "pairs": [
+          "是的",
+          "就是我的"
+        ],
+        "title": "mine",
+        "explanation": "相当于 my wallet，后面不用重复说 wallet。"
+      },
+      "soundHint": "耶斯 达特斯 麦恩"
+    },
+    {
+      "id": "en-phrase-lost-10",
+      "scene": "lost",
+      "order": 10,
+      "speaker": "工作人员",
+      "text": "Please sign here.",
+      "meaning": "请在这里签名。",
+      "note": {
+        "split": "Please|sign|here.",
+        "pairs": [
+          "请",
+          "签名",
+          "在这里"
+        ],
+        "title": "sign",
+        "explanation": "这里是动词签名，祈使句直接用原形。"
+      },
+      "soundHint": "普利兹 赛恩 希尔"
+    },
+    {
+      "id": "en-phrase-friends-01",
+      "scene": "friends",
+      "order": 1,
+      "speaker": "你",
+      "text": "Are you free on Saturday?",
+      "meaning": "你周六有空吗？",
+      "note": {
+        "split": "Are you|free|on Saturday?",
+        "pairs": [
+          "你",
+          "有空吗",
+          "周六"
+        ],
+        "title": "on + 星期",
+        "explanation": "在具体某一天用 on，星期的首字母要大写。"
+      },
+      "soundHint": "阿尔 优 弗里 昂 萨德尔戴"
+    },
+    {
+      "id": "en-phrase-friends-02",
+      "scene": "friends",
+      "order": 2,
+      "speaker": "朋友",
+      "text": "I have to work in the morning.",
+      "meaning": "上午我得上班。",
+      "note": {
+        "split": "I have to work|in the morning.",
+        "pairs": [
+          "我得上班",
+          "上午"
+        ],
+        "title": "have to",
+        "explanation": "表示有事情必须做，后面接原形 work。"
+      },
+      "soundHint": "艾 哈夫 特 沃尔克 因德 莫尔宁"
+    },
+    {
+      "id": "en-phrase-friends-03",
+      "scene": "friends",
+      "order": 3,
+      "speaker": "你",
+      "text": "How about seeing a movie in the afternoon?",
+      "meaning": "下午一起去看电影怎么样？",
+      "note": {
+        "split": "How about|seeing a movie|in the afternoon?",
+        "pairs": [
+          "怎么样",
+          "一起去看电影",
+          "下午"
+        ],
+        "title": "How about",
+        "explanation": "用来提议一起做什么，about 后面接动词的 ing 形式。"
+      },
+      "soundHint": "豪 阿鲍特 西英 阿 穆维 因迪 艾夫特尔努恩"
+    },
+    {
+      "id": "en-phrase-friends-04",
+      "scene": "friends",
+      "order": 4,
+      "speaker": "朋友",
+      "text": "Sounds good. I want to see that new movie.",
+      "meaning": "好啊，我正想看那部新片。",
+      "note": {
+        "split": "Sounds good.|I want to see that new movie.",
+        "pairs": [
+          "好啊",
+          "我正想看那部新片"
+        ],
+        "title": "Sounds good",
+        "explanation": "口语中省略主语 that，表示赞成刚才的提议。"
+      },
+      "soundHint": "索恩德兹 古德 艾 旺特 特 西 赞特 努 穆维"
+    },
+    {
+      "id": "en-phrase-friends-05",
+      "scene": "friends",
+      "order": 5,
+      "speaker": "你",
+      "text": "Where should we meet?",
+      "meaning": "我们在哪儿见面？",
+      "note": {
+        "split": "Where|should we|meet?",
+        "pairs": [
+          "在哪儿",
+          "我们",
+          "见面"
+        ],
+        "title": "should we",
+        "explanation": "用 should 来商量双方还没确定的安排。"
+      },
+      "soundHint": "韦尔 舒德 维 米特"
+    },
+    {
+      "id": "en-phrase-friends-06",
+      "scene": "friends",
+      "order": 6,
+      "speaker": "朋友",
+      "text": "Let's meet in front of the movie theater.",
+      "meaning": "在电影院门口见吧。",
+      "note": {
+        "split": "Let's meet|in front of|the movie theater.",
+        "pairs": [
+          "见吧",
+          "门口",
+          "在电影院"
+        ],
+        "title": "in front of",
+        "explanation": "放在地点前，表示在某建筑物的前面。"
+      },
+      "soundHint": "莱特斯 米特 因 弗兰特 阿夫德 穆维 西厄德尔"
+    },
+    {
+      "id": "en-phrase-friends-07",
+      "scene": "friends",
+      "order": 7,
+      "speaker": "你",
+      "text": "Does two work for you?",
+      "meaning": "两点方便吗？",
+      "note": {
+        "split": "Does two|work for you?",
+        "pairs": [
+          "两点",
+          "方便吗"
+        ],
+        "title": "Does … work",
+        "explanation": "把建议的时间放到 does 和 work 中间，问是否合适。"
+      },
+      "soundHint": "达兹 图 沃尔克 佛尔 优"
+    },
+    {
+      "id": "en-phrase-friends-08",
+      "scene": "friends",
+      "order": 8,
+      "speaker": "朋友",
+      "text": "Could we meet half an hour later?",
+      "meaning": "能晚半小时吗？",
+      "note": {
+        "split": "Could we meet|half an hour later?",
+        "pairs": [
+          [
+            "能",
+            "吗"
+          ],
+          "晚半小时"
+        ],
+        "title": "时长 + later",
+        "explanation": "把推迟的时长放在 later 前面，half an hour 表示半小时。"
+      },
+      "soundHint": "库德 维 米特 哈夫 安 奥尔 雷德尔"
+    },
+    {
+      "id": "en-phrase-friends-09",
+      "scene": "friends",
+      "order": 9,
+      "speaker": "你",
+      "text": "No problem. See you at two thirty.",
+      "meaning": "没问题，两点半见。",
+      "note": {
+        "split": "No problem.|See you|at two thirty.",
+        "pairs": [
+          "没问题",
+          "见",
+          "两点半"
+        ],
+        "title": "时间读法",
+        "explanation": "读两点半可以先说小时 two，再说分钟 thirty。"
+      },
+      "soundHint": "诺 普拉布勒姆 西 优 艾特 图 瑟尔迪"
+    },
+    {
+      "id": "en-phrase-friends-10",
+      "scene": "friends",
+      "order": 10,
+      "speaker": "朋友",
+      "text": "I'm really looking forward to Saturday.",
+      "meaning": "我很期待周六。",
+      "note": {
+        "split": "I'm really|looking forward to|Saturday.",
+        "pairs": [
+          "我很",
+          "期待",
+          "周六"
+        ],
+        "title": "look forward to",
+        "explanation": "表示期待，to 是介词，后面可以直接接日期。"
+      },
+      "soundHint": "艾姆 里利 卢京 佛尔沃尔德 特 萨德尔戴"
+    },
+    {
+      "id": "en-phrase-post-01",
+      "scene": "post",
+      "order": 1,
+      "speaker": "顾客",
+      "text": "I'd like to send this package.",
+      "meaning": "我想寄这个包裹。",
+      "note": {
+        "split": "I'd like to send|this package.",
+        "pairs": [
+          "我想寄",
+          "这个包裹"
+        ],
+        "title": "this",
+        "explanation": "指手边的一个包裹，用 this 加单数名词。"
+      },
+      "soundHint": "艾德 赖克 特 森德 迪斯 帕基吉"
+    },
+    {
+      "id": "en-phrase-post-02",
+      "scene": "post",
+      "order": 2,
+      "speaker": "职员",
+      "text": "Where is it going?",
+      "meaning": "要寄到哪里？",
+      "note": {
+        "split": "Where|is it going?",
+        "pairs": [
+          "哪里",
+          "要寄到"
+        ],
+        "title": "be going",
+        "explanation": "现在进行时可以用来问已经安排好的去向。"
+      },
+      "soundHint": "韦尔 伊兹 伊特 够英"
+    },
+    {
+      "id": "en-phrase-post-03",
+      "scene": "post",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "Please send it to Osaka.",
+      "meaning": "请寄到大阪。",
+      "note": {
+        "split": "Please send it to|Osaka.",
+        "pairs": [
+          "请寄到",
+          "大阪"
+        ],
+        "title": "to + 地名",
+        "explanation": "寄送的目的地用 to 引出，地名前通常不用 the。"
+      },
+      "soundHint": "普利兹 森德 伊特 图 阿萨克"
+    },
+    {
+      "id": "en-phrase-post-04",
+      "scene": "post",
+      "order": 4,
+      "speaker": "职员",
+      "text": "What is in the box?",
+      "meaning": "里面装的是什么？",
+      "note": {
+        "split": "What is|in the box?",
+        "pairs": [
+          "是什么",
+          "里面装的"
+        ],
+        "title": "in the box",
+        "explanation": "表示在盒子里面，what 在这里作主语。"
+      },
+      "soundHint": "瓦特 伊兹 因德 巴克斯"
+    },
+    {
+      "id": "en-phrase-post-05",
+      "scene": "post",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "Just some clothes.",
+      "meaning": "只有几件衣服。",
+      "note": {
+        "split": "Just|some clothes.",
+        "pairs": [
+          "只有",
+          "几件衣服"
+        ],
+        "title": "clothes",
+        "explanation": "衣服的统称，通常用复数形式，搭配 some。"
+      },
+      "soundHint": "扎斯特 萨姆 克罗兹"
+    },
+    {
+      "id": "en-phrase-post-06",
+      "scene": "post",
+      "order": 6,
+      "speaker": "职员",
+      "text": "Would you like express delivery?",
+      "meaning": "您需要加急服务吗？",
+      "note": {
+        "split": "Would you like|express delivery?",
+        "pairs": [
+          [
+            "您需要",
+            "吗"
+          ],
+          "加急服务"
+        ],
+        "title": "express",
+        "explanation": "这里用作形容词，放在 delivery 前面表示加急。"
+      },
+      "soundHint": "乌德 优 赖克 埃克斯普雷斯 迪利弗尔里"
+    },
+    {
+      "id": "en-phrase-post-07",
+      "scene": "post",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "How many days does standard delivery take?",
+      "meaning": "普通邮寄要几天？",
+      "note": {
+        "split": "How many days|does standard delivery|take?",
+        "pairs": [
+          "几天",
+          "普通邮寄",
+          "要"
+        ],
+        "title": "take",
+        "explanation": "表示花费时间，how many days 整体放在句首。"
+      },
+      "soundHint": "豪 梅尼 戴兹 达兹 斯坦德尔德 迪利弗尔里 泰克"
+    },
+    {
+      "id": "en-phrase-post-08",
+      "scene": "post",
+      "order": 8,
+      "speaker": "职员",
+      "text": "It usually takes two days.",
+      "meaning": "一般需要两天。",
+      "note": {
+        "split": "It usually|takes|two days.",
+        "pairs": [
+          "一般",
+          "需要",
+          "两天"
+        ],
+        "title": "usually",
+        "explanation": "通常放在 takes 前，表示这是一般情况下的用时。"
+      },
+      "soundHint": "伊特 尤如利 泰克斯 图 戴兹"
+    },
+    {
+      "id": "en-phrase-post-09",
+      "scene": "post",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "Then I'll use standard delivery.",
+      "meaning": "那就普通邮寄吧。",
+      "note": {
+        "split": "Then I'll use|standard delivery.",
+        "pairs": [
+          [
+            "那就",
+            "吧"
+          ],
+          "普通邮寄"
+        ],
+        "title": "then",
+        "explanation": "承接对方的回答表示那么，will 表示当场做决定。"
+      },
+      "soundHint": "登 艾尔 尤兹 斯坦德尔德 迪利弗尔里"
+    },
+    {
+      "id": "en-phrase-post-10",
+      "scene": "post",
+      "order": 10,
+      "speaker": "职员",
+      "text": "Here is your tracking number.",
+      "meaning": "这是您的查询号码。",
+      "note": {
+        "split": "Here is|your tracking number.",
+        "pairs": [
+          "这是",
+          "您的查询号码"
+        ],
+        "title": "tracking number",
+        "explanation": "tracking 说明这个号码的用途，指跟踪包裹的号码。"
+      },
+      "soundHint": "希尔 伊兹 尤尔 特拉京 南伯尔"
+    },
+    {
+      "id": "en-phrase-rent-01",
+      "scene": "rent",
+      "order": 1,
+      "speaker": "租客",
+      "text": "Is this apartment still available?",
+      "meaning": "这套公寓还空着吗？",
+      "note": {
+        "split": "Is this apartment|still available?",
+        "pairs": [
+          "这套公寓",
+          "还空着吗"
+        ],
+        "title": "still available",
+        "explanation": "still 表示仍然，available 在这里说房子还能租。"
+      },
+      "soundHint": "伊兹 迪斯 阿帕尔特门特 斯蒂尔 阿维勒伯尔"
+    },
+    {
+      "id": "en-phrase-rent-02",
+      "scene": "rent",
+      "order": 2,
+      "speaker": "房东",
+      "text": "Yes. Would you like a tour?",
+      "meaning": "是的，您想看房吗？",
+      "note": {
+        "split": "Yes.|Would you like a tour?",
+        "pairs": [
+          "是的",
+          "您想看房吗"
+        ],
+        "title": "a tour",
+        "explanation": "这里指带着看看房间，would you like 后面接名词。"
+      },
+      "soundHint": "耶斯 乌德 优 赖克 阿 图尔"
+    },
+    {
+      "id": "en-phrase-rent-03",
+      "scene": "rent",
+      "order": 3,
+      "speaker": "租客",
+      "text": "How much is the rent per month?",
+      "meaning": "每月租金是多少？",
+      "note": {
+        "split": "How much is|the rent|per month?",
+        "pairs": [
+          "是多少",
+          "租金",
+          "每月"
+        ],
+        "title": "per month",
+        "explanation": "per 加单数时间单位，表示每一单位的金额。"
+      },
+      "soundHint": "豪 马奇 伊兹 泽 伦特 珀尔 曼斯"
+    },
+    {
+      "id": "en-phrase-rent-04",
+      "scene": "rent",
+      "order": 4,
+      "speaker": "房东",
+      "text": "It's eighty thousand yen a month.",
+      "meaning": "每月八万日元。",
+      "note": {
+        "split": "It's eighty thousand yen|a month.",
+        "pairs": [
+          "八万日元",
+          "每月"
+        ],
+        "title": "yen",
+        "explanation": "日元的英文 yen 在金额后面通常不加 s。"
+      },
+      "soundHint": "伊特斯 诶迪 扫曾德 延 阿 曼斯"
+    },
+    {
+      "id": "en-phrase-rent-05",
+      "scene": "rent",
+      "order": 5,
+      "speaker": "租客",
+      "text": "Is water included in the rent?",
+      "meaning": "房租里包含水费吗？",
+      "note": {
+        "split": "Is water included|in the rent?",
+        "pairs": [
+          [
+            "包含水费",
+            "吗"
+          ],
+          "房租里"
+        ],
+        "title": "be included in",
+        "explanation": "表示包含在某项费用中，被包含的东西放在主语位置。"
+      },
+      "soundHint": "伊兹 沃德尔 英克卢迪德 因德 伦特"
+    },
+    {
+      "id": "en-phrase-rent-06",
+      "scene": "rent",
+      "order": 6,
+      "speaker": "房东",
+      "text": "Water and electricity cost extra.",
+      "meaning": "水费和电费另付。",
+      "note": {
+        "split": "Water|and electricity|cost extra.",
+        "pairs": [
+          "水费",
+          "和电费",
+          "另付"
+        ],
+        "title": "cost extra",
+        "explanation": "表示要额外付费，两项并列所以用 cost 原形。"
+      },
+      "soundHint": "沃德尔 安德 伊莱克特里西迪 科斯特 埃克斯特勒"
+    },
+    {
+      "id": "en-phrase-rent-07",
+      "scene": "rent",
+      "order": 7,
+      "speaker": "租客",
+      "text": "Can I keep a cat?",
+      "meaning": "可以养猫吗？",
+      "note": {
+        "split": "Can I|keep a cat?",
+        "pairs": [
+          [
+            "可以",
+            "吗"
+          ],
+          "养猫"
+        ],
+        "title": "keep a cat",
+        "explanation": "这里的 keep 表示饲养，问是否允许可以用 Can I。"
+      },
+      "soundHint": "坎 艾 基普 阿 凯特"
+    },
+    {
+      "id": "en-phrase-rent-08",
+      "scene": "rent",
+      "order": 8,
+      "speaker": "房东",
+      "text": "Yes, but only one.",
+      "meaning": "可以，但只能养一只。",
+      "note": {
+        "split": "Yes,|but only one.",
+        "pairs": [
+          "可以",
+          "但只能养一只"
+        ],
+        "title": "only one",
+        "explanation": "用 one 代替重复的可数名词 cat，only 限定数量。"
+      },
+      "soundHint": "耶斯 巴特 欧恩利 万"
+    },
+    {
+      "id": "en-phrase-rent-09",
+      "scene": "rent",
+      "order": 9,
+      "speaker": "租客",
+      "text": "How soon can I move in?",
+      "meaning": "最早什么时候能搬进来？",
+      "note": {
+        "split": "How soon|can I move in?",
+        "pairs": [
+          [
+            "最早",
+            "什么时候"
+          ],
+          "能搬进来"
+        ],
+        "title": "How soon",
+        "explanation": "询问最快过多久能实现某事，move in 表示搬入。"
+      },
+      "soundHint": "豪 苏恩 坎 艾 穆夫 因"
+    },
+    {
+      "id": "en-phrase-rent-10",
+      "scene": "rent",
+      "order": 10,
+      "speaker": "房东",
+      "text": "You can move in next month.",
+      "meaning": "下个月就可以入住。",
+      "note": {
+        "split": "You can move in|next month.",
+        "pairs": [
+          "就可以入住",
+          "下个月"
+        ],
+        "title": "next month",
+        "explanation": "表示下个月，前面省去介词，直接用作时间状语。"
+      },
+      "soundHint": "优 坎 穆夫 因 内克斯特 曼斯"
+    },
+    {
+      "id": "en-phrase-market-01",
+      "scene": "market",
+      "order": 1,
+      "speaker": "顾客",
+      "text": "How much are these apples?",
+      "meaning": "这些苹果怎么卖？",
+      "note": {
+        "split": "How much are|these apples?",
+        "pairs": [
+          "怎么卖",
+          "这些苹果"
+        ],
+        "title": "these",
+        "explanation": "指眼前多个东西，名词用复数，提问用 are。"
+      },
+      "soundHint": "豪 马奇 阿尔 迪兹 艾普尔兹"
+    },
+    {
+      "id": "en-phrase-market-02",
+      "scene": "market",
+      "order": 2,
+      "speaker": "摊主",
+      "text": "Two hundred yen each.",
+      "meaning": "一个两百日元。",
+      "note": {
+        "split": "Two hundred yen|each.",
+        "pairs": [
+          "两百日元",
+          "一个"
+        ],
+        "title": "each",
+        "explanation": "放在价格后面表示每一个，hundred 前有具体数字时不用复数。"
+      },
+      "soundHint": "图 汉德里德 延 伊奇"
+    },
+    {
+      "id": "en-phrase-market-03",
+      "scene": "market",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "Which kind is sweeter?",
+      "meaning": "哪种更甜？",
+      "note": {
+        "split": "Which kind|is sweeter?",
+        "pairs": [
+          "哪种",
+          "更甜"
+        ],
+        "title": "sweeter",
+        "explanation": "比较两种水果的甜度，在 sweet 后加 er。"
+      },
+      "soundHint": "维奇 凯恩德 伊兹 斯维德尔"
+    },
+    {
+      "id": "en-phrase-market-04",
+      "scene": "market",
+      "order": 4,
+      "speaker": "摊主",
+      "text": "The red ones are sweeter.",
+      "meaning": "红色的更甜。",
+      "note": {
+        "split": "The red ones|are sweeter.",
+        "pairs": [
+          "红色的",
+          "更甜"
+        ],
+        "title": "ones",
+        "explanation": "代替前面说过的复数名词 apples，避免重复。"
+      },
+      "soundHint": "泽 雷德 万兹 阿尔 斯维德尔"
+    },
+    {
+      "id": "en-phrase-market-05",
+      "scene": "market",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "Three red apples, please.",
+      "meaning": "请给我三个红苹果。",
+      "note": {
+        "split": "Three red apples,|please.",
+        "pairs": [
+          "三个红苹果",
+          "请给我"
+        ],
+        "title": "数量 + 颜色",
+        "explanation": "先说数量，再说颜色，最后是复数名词。"
+      },
+      "soundHint": "斯里 雷德 艾普尔兹 普利兹"
+    },
+    {
+      "id": "en-phrase-market-06",
+      "scene": "market",
+      "order": 6,
+      "speaker": "摊主",
+      "text": "Would you like anything else?",
+      "meaning": "还要别的吗？",
+      "note": {
+        "split": "Would you like|anything else?",
+        "pairs": [
+          "还要",
+          "别的吗"
+        ],
+        "title": "anything else",
+        "explanation": "else 放在 anything 后面，表示还有什么别的。"
+      },
+      "soundHint": "乌德 优 赖克 埃尼星 埃尔斯"
+    },
+    {
+      "id": "en-phrase-market-07",
+      "scene": "market",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "Are these peaches ripe?",
+      "meaning": "这些桃子熟了吗？",
+      "note": {
+        "split": "Are|these peaches|ripe?",
+        "pairs": [
+          "吗",
+          "这些桃子",
+          "熟了"
+        ],
+        "title": "peaches",
+        "explanation": "peach 以 ch 结尾，复数形式要加 es。"
+      },
+      "soundHint": "阿尔 迪兹 皮奇兹 赖普"
+    },
+    {
+      "id": "en-phrase-market-08",
+      "scene": "market",
+      "order": 8,
+      "speaker": "摊主",
+      "text": "They'll be just right tomorrow.",
+      "meaning": "明天吃正好。",
+      "note": {
+        "split": "They'll be just right|tomorrow.",
+        "pairs": [
+          "吃正好",
+          "明天"
+        ],
+        "title": "just right",
+        "explanation": "表示恰到好处，they’ll 是 they will 的缩写。"
+      },
+      "soundHint": "戴尔 比 扎斯特 赖特 特马罗"
+    },
+    {
+      "id": "en-phrase-market-09",
+      "scene": "market",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "I'll also take a bunch of bananas.",
+      "meaning": "我还要一串香蕉。",
+      "note": {
+        "split": "I'll also take|a bunch of bananas.",
+        "pairs": [
+          "我还要",
+          "一串香蕉"
+        ],
+        "title": "a bunch of",
+        "explanation": "表示一串或一束，后面接复数 bananas。"
+      },
+      "soundHint": "艾尔 奥尔搜 泰克 阿 班奇 阿夫 巴纳纳兹"
+    },
+    {
+      "id": "en-phrase-market-10",
+      "scene": "market",
+      "order": 10,
+      "speaker": "摊主",
+      "text": "That's nine hundred yen in total.",
+      "meaning": "一共九百日元。",
+      "note": {
+        "split": "That's nine hundred yen|in total.",
+        "pairs": [
+          "九百日元",
+          "一共"
+        ],
+        "title": "in total",
+        "explanation": "用在金额后表示合计，that 指这次购买的所有东西。"
+      },
+      "soundHint": "达特斯 奈恩 汉德里德 延 因 托德尔"
     }
   ]
 }

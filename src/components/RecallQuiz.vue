@@ -1,7 +1,8 @@
 <script setup>
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { makeQuestion, matchesAnswer, mixChoices } from '@/utils/recall'
-import { speak, speakingId, speechError, speechSupported, stopSpeaking } from '@/utils/speech'
+import { speak, speakingId, speechSupported, stopSpeaking } from '@/utils/speech'
+import SpeechNotice from './SpeechNotice.vue'
 
 // 换题时整题重建，重试时保留本题的首次作答记录。
 const props = defineProps({
@@ -10,6 +11,8 @@ const props = defineProps({
   number: { type: Number, required: true },
   total: { type: Number, required: true },
   showSoundHint: Boolean,
+  topic: String,
+  exitTo: { type: [String, Object], default: '/' },
 })
 const emit = defineEmits(['solved'])
 const question = makeQuestion(props.word, props.words)
@@ -72,7 +75,7 @@ onBeforeUnmount(stopSpeaking)
   <main class="container recall">
     <section class="panel" aria-labelledby="quiz-title">
       <div class="quiz-top">
-        <h1 id="quiz-title" ref="heading" tabindex="-1">{{ sentence ? '听音拼句' : '再认一次' }}</h1>
+        <h1 id="quiz-title" ref="heading" tabindex="-1">{{ sentence ? '听音拼句' : '再认一次' }}<small v-if="topic">{{ topic }}</small></h1>
         <strong>第 {{ number }} / {{ total }} 题</strong>
       </div>
       <div class="track" aria-hidden="true">
@@ -93,7 +96,7 @@ onBeforeUnmount(stopSpeaking)
           </button>
           <button type="button" class="button secondary" @click="play(0.65)">慢速</button>
         </div>
-        <p v-if="speechError" class="error" role="alert">{{ speechError }}</p>
+        <SpeechNotice />
       </div>
 
       <template v-if="step === 'answer'">
@@ -141,7 +144,7 @@ onBeforeUnmount(stopSpeaking)
         </div>
       </template>
     </section>
-    <RouterLink class="text-button exit" to="/">退出本局</RouterLink>
+    <RouterLink class="text-button exit" :to="exitTo">{{ topic ? '返回点读卡片' : '退出本局' }}</RouterLink>
   </main>
 </template>
 
@@ -156,6 +159,8 @@ onBeforeUnmount(stopSpeaking)
 }
 .quiz-top { justify-content: space-between; color: #285fc2; font-size: 14px; }
 h1 { color: var(--text); font-size: clamp(21px, 4vw, 26px); outline: none; }
+h1 small { display: inline-block; margin-left: 8px; color: var(--muted); font-size: 13px; vertical-align: middle; }
+.quiz-top > strong { flex: none; }
 .track { gap: 5px; margin: 10px 0 20px; }
 .track span { flex: 1; height: 9px; background: #deeafb; border-radius: 10px; }
 .track .current { background: var(--gold); }

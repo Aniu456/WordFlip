@@ -1,10 +1,11 @@
+import extraExamples from './talkExamples.json' with { type: 'json' }
+
 // 演讲仅链接到 TED 官方页面。下方练习均为独立编写的例句，不使用演讲字幕。
 export const talks = [
   {
     id: 'habits', topic: '培养习惯', speaker: 'Matt Cutts',
     title: 'Try something new for 30 days',
     slug: 'matt_cutts_try_something_new_for_30_days',
-    prompt: '选一件想坚持的小事，用英语说说你的计划。',
     examples: [
       ['I want to|try|something new.', '我想试试新事物。', ['我想', '试试', '新事物'],
         'something new', '形容词修饰 something 时放在它后面。想说“一件有趣的事”，可以说 something interesting。', '艾 旺特 图 特赖 桑辛 纽。'],
@@ -20,7 +21,6 @@ export const talks = [
     id: 'focus', topic: '告别拖延', speaker: 'Tim Urban',
     title: 'Inside the mind of a master procrastinator',
     slug: 'tim_urban_inside_the_mind_of_a_master_procrastinator',
-    prompt: '想想最近推迟的一件事，说说怎么迈出第一步。',
     examples: [
       ['I keep|putting off|my homework.', '我总是拖着不做作业。', ['我总是', '拖着不做', '作业'],
         'keep doing', 'keep 后接动词的 -ing 形式，表示反复做某事。put off 是“推迟”，put 要双写 t 再加 ing。', '艾 基普 普听 奥夫 麦 厚姆沃克。'],
@@ -36,7 +36,6 @@ export const talks = [
     id: 'voice', topic: '表达与倾听', speaker: 'Julian Treasure',
     title: 'How to speak so that people want to listen',
     slug: 'julian_treasure_how_to_speak_so_that_people_want_to_listen',
-    prompt: '练习请对方放慢语速，再确认自己听懂了什么。',
     examples: [
       ['Could you|speak|a little slower?', '您能说慢一点吗？', [['您能', '吗'], '说', '慢一点'],
         'a little + 比较级', 'a little 放在比较级前表示“一点”。a little louder 就是“大声一点”。', '库德 优 斯皮克 额 利特尔 斯楼尔？'],
@@ -52,7 +51,6 @@ export const talks = [
     id: 'grit', topic: '坚持练习', speaker: 'Angela Lee Duckworth',
     title: 'Grit: The power of passion and perseverance',
     slug: 'angela_lee_duckworth_grit_the_power_of_passion_and_perseverance',
-    prompt: '用几句简单的英语谈一次遇到困难后继续练习的经历。',
     examples: [
       ['I made|a mistake|today.', '我今天犯了一个错误。', [['我', '犯了'], '一个错误', '今天'],
         'make a mistake', '英语里“犯错”用 make a mistake。说今天已经发生的事，make 变成过去式 made。', '艾 梅德 额 米斯泰克 特戴。'],
@@ -68,7 +66,6 @@ export const talks = [
     id: 'ideas', topic: '发挥创意', speaker: 'Sir Ken Robinson',
     title: 'Do schools kill creativity?',
     slug: 'sir_ken_robinson_do_schools_kill_creativity',
-    prompt: '带着一个新点子，试试怎样提建议、鼓励别人。',
     examples: [
       ['What if|we draw|a map?', '我们画一张地图怎么样？', ['怎么样', '我们画', '一张地图'],
         'What if …?', '提出设想时，可以用 What if 加一个陈述句。中文的“怎么样”放在句尾，英文把 What if 放在句首。', '沃特 伊夫 威 卓 额 麦普？'],
@@ -84,7 +81,6 @@ export const talks = [
     id: 'stories', topic: '不同视角', speaker: 'Chimamanda Ngozi Adichie',
     title: 'The danger of a single story',
     slug: 'chimamanda_ngozi_adichie_the_danger_of_a_single_story',
-    prompt: '试着邀请别人分享经历，再说说自己看法的变化。',
     examples: [
       ['Tell me|about|your hometown.', '跟我聊聊你的家乡吧。', [['跟我聊聊', '吧'], null, '你的家乡'],
         'tell someone about …', 'tell 后面先说听的人 me，再用 about 引出话题。中文说“聊聊你的家乡”就够了。', '泰尔 米 额鲍特 尤尔 厚姆汤。'],
@@ -99,6 +95,7 @@ export const talks = [
 ]
 
 for (const talk of talks) {
+  talk.examples.push(...extraExamples[talk.id])
   talk.words = talk.examples.map(([split, meaning, pairs, title, explanation, soundHint], index) => ({
     id: `en-talk-${talk.id}-${index + 1}`,
     kind: 'phrase',

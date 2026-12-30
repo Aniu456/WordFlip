@@ -32,13 +32,21 @@ const lesson = computed(() => {
               <rect x="9" y="5" width="12" height="16" rx="2.5" />
               <path d="M5 18 2.5 6.5A2.5 2.5 0 0 1 4.4 3.6L12 2" />
             </svg>
-            翻牌游戏
+            <span>翻牌<span class="nav-tail">游戏</span></span>
           </RouterLink>
           <RouterLink :to="lesson" :class="{ active: $route.name === 'phrases' }">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 19H6.5A3.5 3.5 0 0 1 3 15.5v-8A3.5 3.5 0 0 1 6.5 4h11A3.5 3.5 0 0 1 21 7.5v8a3.5 3.5 0 0 1-3.5 3.5H13l-5 3zM8 10v3m4-5v7m4-5v3" />
             </svg>
-            点读卡片
+            <span>点读<span class="nav-tail">卡片</span></span>
+          </RouterLink>
+          <RouterLink :to="{ name: 'sentences', params: lesson.params }" :class="{ active: $route.name === 'sentences' }">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="4" width="8" height="6" rx="2"/>
+              <rect x="14" y="4" width="8" height="6" rx="2"/>
+              <path d="M2 17h18m-5-4 5 4-5 4"/>
+            </svg>
+            <span><span class="nav-tail">听音</span>拼句</span>
           </RouterLink>
         </nav>
       </div>
@@ -140,7 +148,11 @@ const lesson = computed(() => {
   .main-nav a { padding: 8px; gap: 4px; font-size: 13px; }
   .main-nav svg { width: 16px; }
 }
-@media (max-width: 385px) {
+@media (max-width: 500px) {
   .main-nav svg { display: none; }
+}
+@media (max-width: 410px) {
+  .nav-tail { display: none; }
+  .main-nav a { padding-inline: 10px; }
 }
 </style>

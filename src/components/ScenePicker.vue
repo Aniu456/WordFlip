@@ -9,20 +9,18 @@ const props = defineProps({
 const emit = defineEmits(['select'])
 const dialog = ref(null)
 const search = ref('')
-const filter = ref('all')
-const hasTalks = computed(() => props.books.some(book => book.talk))
+const category = computed(() => props.current.talk ? 'TED 演讲' : '场景会话')
 const matches = computed(() => {
   const query = search.value.toLowerCase().trim()
   return props.books.filter(book => {
-    if (filter.value !== 'all' && Boolean(book.talk) !== (filter.value === 'ted')) return false
+    if (!!book.talk !== !!props.current.talk) return false
     return [book.title, book.description, book.talk?.speaker, book.talk?.title, book.talk && 'TED 演讲']
       .filter(Boolean).join(' ').toLowerCase().includes(query)
   })
 })
 
-async function open(type = 'all') {
+async function open() {
   search.value = ''
-  filter.value = type
   await nextTick()
   dialog.value.showModal()
   dialog.value.querySelector('.results').scrollTop = 0
@@ -32,14 +30,14 @@ function choose(book) {
   dialog.value.close()
   emit('select', book)
 }
-defineExpose({ open })
 </script>
 
 <template>
   <div class="picker">
-    <button type="button" class="trigger" aria-haspopup="dialog" :disabled="disabled" @click="open()">
+    <button type="button" class="trigger" aria-haspopup="dialog" :aria-label="`选择${category}：${current.title}，${current.count} 句`" :disabled="disabled" @click="open">
       <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 6h18M3 12h18M3 18h12" />
+        <path v-if="current.talk" d="M8 6a4 4 0 1 1 8 0v5a4 4 0 1 1-8 0zM4 11a8 8 0 1 0 16 0M12 19v3" />
+        <path v-else d="M6 4h12q3 0 3 3v7q0 3-3 3h-7l-5 4v-4q-3 0-3-3V7q0-3 3-3ZM8 9h8m-8 4h4" />
       </svg>
       <strong>{{ current.title }}</strong>
       <span>{{ current.count }} 句</span>
@@ -48,22 +46,17 @@ defineExpose({ open })
     <dialog ref="dialog" class="panel" aria-labelledby="pick-title" @click.self="dialog.close()">
       <div class="picker-body">
         <div class="heading">
-          <h2 id="pick-title">选择主题</h2>
+          <h2 id="pick-title">{{ category }}</h2>
           <button type="button" class="close" autofocus aria-label="关闭主题选择" @click="dialog.close()">×</button>
         </div>
-        <input v-model="search" type="search" aria-label="搜索主题" :placeholder="hasTalks ? '搜索场景、演讲或讲者' : '搜索场景'" />
-        <div v-if="hasTalks" role="group" aria-label="筛选类型" class="switch-group">
-          <button type="button" :aria-pressed="filter === 'all'" @click="filter = 'all'">全部</button>
-          <button type="button" :aria-pressed="filter === 'daily'" @click="filter = 'daily'">场景会话</button>
-          <button type="button" :aria-pressed="filter === 'ted'" @click="filter = 'ted'">TED 演讲</button>
-        </div>
+        <input v-model="search" type="search" :aria-label="'搜索' + category" :placeholder="current.talk ? '搜索主题、演讲标题或讲者' : '搜索场景'" />
         <div class="results">
           <button
             v-for="book in matches" :key="book.id" type="button" class="item"
             :aria-current="book.id === current.id" @click="choose(book)"
           >
             <span>
-              <strong><small v-if="book.talk">TED </small>{{ book.title }}</strong>
+              <strong>{{ book.title }}</strong>
               <span class="subtitle">{{ book.talk?.speaker || book.description }}</span>
             </span>
             <span>{{ book.count }} 句</span>
@@ -104,7 +97,6 @@ input { width: 100%; border: 2px solid var(--line); color: var(--text); border-r
 .item:hover, .item[aria-current="true"] { background: var(--soft); color: #1c54bc; }
 .item[aria-current="true"] { border-color: var(--accent); }
 .subtitle { display: block; font-size: 13px; color: var(--muted); }
-small { font-size: 12px; margin-right: 7px; color: #a0363d; }
 .results p { padding: 22px 4px; text-align: center; color: var(--muted); }
 @media (max-width: 480px) {
   .trigger { padding-inline: 9px; font-size: 14px; gap: 6px; min-height: 43px; }

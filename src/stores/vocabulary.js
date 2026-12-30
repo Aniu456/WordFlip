@@ -42,6 +42,7 @@ export function normalizePhrases(data, language) {
       romaji: p.romaji || '',
       soundHint: p.soundHint,
       speaker: p.speaker,
+      note: p.note,
       order: p.order,
       category: p.scene,
       speech: language === 'ja' ? p.kana : p.text,
@@ -141,6 +142,21 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
     en: saved.phraseSelections?.en || 'scene-restaurant',
     ja: saved.phraseSelections?.ja || 'scene-restaurant',
   })
+  // 兼容旧版只保存最后一个主题的偏好。
+  const lessonHistory = ref({
+    daily: saved.lessonHistory?.daily || 'scene-restaurant',
+    ted: saved.lessonHistory?.ted || 'scene-ted-' + talks[0].id,
+  })
+  watch(() => phraseSelections.value.en, id => {
+    lessonHistory.value[id.startsWith('scene-ted-') ? 'ted' : 'daily'] = id
+  }, { immediate: true, flush: 'sync' })
+
+  function lastLesson(type) {
+    const id = lessonHistory.value[type]
+    const books = data['en-phrases']?.books
+    if (!books || books.some(b => b.id === id && !!b.talk === (type === 'ted'))) return id
+    return books.find(b => !!b.talk === (type === 'ted')).id
+  }
   const hints = ref({
     soundHint: saved.hints?.soundHint !== false,
     romaji: saved.hints?.romaji !== false,
@@ -168,7 +184,6 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   const currentBook = computed(() => books.value.find((b) => b.id === bookId.value))
 
   function roundSize(book, requested = pairs.value) {
-    if (book?.talk && book.count === 4) return requested === 6 ? 2 : requested === 8 ? 3 : 4
     return book?.kind === 'phrase' ? Math.min(requested, book.count) : requested
   }
   const activePairs = computed(() => roundSize(currentBook.value))
@@ -219,7 +234,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   }
 
   watch(
-    [language, selections, pairs, faceUp, sources, phraseSelections, hints],
+    [language, selections, pairs, faceUp, sources, phraseSelections, lessonHistory, hints],
     () => writeStorage('word-flip-preferences', {
       language: language.value,
       selections: selections.value,
@@ -227,6 +242,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
       faceUp: faceUp.value,
       sources: sources.value,
       phraseSelections: phraseSelections.value,
+      lessonHistory: lessonHistory.value,
       hints: hints.value,
     }),
     { deep: true },
@@ -236,6 +252,6 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
     language, selections, pairs, faceUp, data, loading, errors,
     books, bookId, currentBook, modeKey,
     sources, phraseSelections, hints, isPhrases, activeKey, activePairs, roundSize,
-    load, bookWords, selectBook,
+    load, bookWords, selectBook, lastLesson,
   }
 })

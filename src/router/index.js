@@ -13,6 +13,7 @@ const router = createRouter({
   routes: [
     { path: '/', name: 'home', component: HomeView },
     { path: '/phrases/:language(en|ja)?/:scene?', name: 'phrases', component: () => import('../views/PhrasesView.vue') },
+    { path: '/sentences/:language(en|ja)?/:scene?', name: 'sentences', component: () => import('../views/PhrasesView.vue') },
     { path: '/game', name: 'game', component: () => import('../views/GameView.vue') },
     { path: '/result', name: 'result', component: () => import('../views/ResultView.vue') },
     { path: '/:pathMatch(.*)*', redirect: '/' },
@@ -35,13 +36,14 @@ router.beforeEach((to) => {
 
 router.afterEach((to, from, failure) => {
   if (failure) return
-  if (to.name === 'home' || to.name === 'phrases') {
+  if (to.name === 'home' || to.name === 'phrases' || to.name === 'sentences') {
     useGameStore().quit()
     stopSpeaking()
   }
   document.title =
     to.name === 'game' ? '翻牌游戏 · WordFlip' :
     to.name === 'result' ? '本局复习 · WordFlip' :
+    to.name === 'sentences' ? '听音拼句 · WordFlip' :
     to.name === 'phrases' ? '点读卡片 · WordFlip' :
     'WordFlip · 英语与日语学习'
 })

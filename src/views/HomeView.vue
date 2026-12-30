@@ -3,7 +3,6 @@ import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import ModeSwitch from '@/components/ModeSwitch.vue'
 import ScenePicker from '@/components/ScenePicker.vue'
-import { talks } from '@/data/talks'
 import { difficulties, useVocabularyStore } from '@/stores/vocabulary'
 import { useGameStore } from '@/stores/game'
 import { formatTime } from '@/utils/vocabulary'
@@ -26,9 +25,9 @@ function load() {
 }
 watch(() => vocab.activeKey, load, { immediate: true })
 
-function selectPhrases(ted) {
+function selectPhrases(type) {
   vocab.sources[vocab.language] = 'phrases'
-  if (ted !== isTalk.value) vocab.selectBook(ted ? 'scene-ted-' + talks[0].id : 'scene-restaurant')
+  if (vocab.language === 'en') vocab.selectBook(vocab.lastLesson(type))
 }
 
 async function start() {
@@ -77,8 +76,8 @@ async function start() {
             <h2 id="content-title">练习内容</h2>
             <div class="switch-group source-tabs" role="group" aria-label="内容类型">
               <button type="button" :aria-pressed="!vocab.isPhrases" :disabled="starting" @click="vocab.sources[vocab.language] = 'words'">单词词库</button>
-              <button type="button" :aria-pressed="vocab.isPhrases && !isTalk" :disabled="starting" @click="selectPhrases(false)">场景会话</button>
-              <button v-if="vocab.language === 'en'" type="button" :aria-pressed="isTalk" :disabled="starting" @click="selectPhrases(true)">TED 演讲</button>
+              <button type="button" :aria-pressed="vocab.isPhrases && !isTalk" :disabled="starting" @click="selectPhrases('daily')">场景会话</button>
+              <button v-if="vocab.language === 'en'" type="button" :aria-pressed="isTalk" :disabled="starting" @click="selectPhrases('ted')">TED 演讲</button>
             </div>
           </div>
           <div v-if="vocab.loading[vocab.activeKey]" class="load-state" role="status">正在加载词库…</div>
@@ -88,7 +87,8 @@ async function start() {
           </div>
           <div v-else-if="vocab.isPhrases && vocab.currentBook" class="scene-row">
             <ScenePicker :books="vocab.books" :current="vocab.currentBook" :disabled="starting" @select="vocab.selectBook($event.id)" />
-            <RouterLink class="scene-link" :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.currentBook.scene } }">点读卡片 →</RouterLink>
+            <RouterLink class="scene-link" :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.currentBook.scene } }">点读卡片</RouterLink>
+            <RouterLink class="scene-link" :to="{ name: 'sentences', params: { language: vocab.language, scene: vocab.currentBook.scene } }">直接拼句</RouterLink>
           </div>
           <div v-else class="book-grid" :class="{ categories: vocab.language === 'ja' }">
             <button
@@ -289,8 +289,17 @@ legend, .content-heading { margin-bottom: 11px; }
 .categories .book-option { font-size: 14px; padding: 11px 4px; text-align: center; }
 .categories small { display: inline; margin-left: 4px; font-size: 12px; white-space: nowrap; }
 .scene-row { display: flex; gap: var(--gap); align-items: center; }
-.scene-link { display: grid; place-items: center; font-size: 14px; font-weight: 650; color: #245ac4; text-decoration: none; }
-.scene-link:hover { text-decoration: underline; }
+.scene-link { display: grid; place-items: center; font-size: 14px; font-weight: 650; color: #245ac4; text-decoration: none; min-height: 46px; background: var(--soft); border-radius: 12px; padding-inline: 13px; }
+.scene-link:hover { background: #d6eaff; }
+@media (max-width: 440px) {
+  .scene-row :deep(.trigger svg:first-child) { display: none; }
+  .scene-link { font-size: 13px; padding-inline: 6px; min-height: 42px; }
+  .content-heading:has(.source-tabs) h2 { position: absolute; clip-path: inset(50%); }
+  .source-tabs { width: 100%; }
+}
+@media (max-width: 365px) {
+  .scene-row :deep(.trigger span) { display: none; }
+}
 .difficulty-option { gap: 9px; min-height: 56px; }
 .level { width: 26px; }
 .launch { display: flex; gap: var(--gap); align-items: center; }

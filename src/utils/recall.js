@@ -21,12 +21,17 @@ export function mixChoices(choices, answer, previous = []) {
   return mixed
 }
 
-function reviewParts(word) {
+export function reviewParts(word) {
   if (word.kind !== 'phrase') return []
   if (!word.note) return phraseParts(word.word)
   return word.note.split.split('|').map((text, i) => ({
     text, gloss: [word.note.pairs[i]].flat().join('…') || '中文常省略',
   }))
+}
+
+export function sentenceRound(words, count) {
+  // 独立拼句只出能拆成两段以上的题，不穿插选释义。
+  return shuffle(words.filter(word => reviewParts(word).length > 1)).slice(0, count)
 }
 
 export function makeQuestion(word, words) {

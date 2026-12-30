@@ -125,3 +125,66 @@ test('播放请求被拒绝时回退，已取消的请求即使稍后被拒绝�
   assert.deepEqual(utterances.map(u => u.text), ['queue'])
   speech.stopSpeaking()
 })
+
+test('点读和拼句始终播放同一条角色语音，慢速、超时、加载失败和自动播放受限均不切到设备朗读', async t => {
+  t.mock.timers.enable({ apis: ['setTimeout'] })
+  const { clips, utterances } = mockAudio(t, true)
+  const speech = await import('../src/utils/speech.js?phrases')
+  for (const word of [
+    { ...enPhrases.phrases[0], kind: 'phrase' },
+    { ...jaPhrases.phrases[90], kind: 'phrase' },
+    talks[0].words[15],
+  ]) {
+    const src = `/audio/clips/${word.id}.mp3`
+    speech.speak(word)
+    assert.equal(clips.at(-1).src, src)
+    t.mock.timers.tick(10000)
+    assert.match(speech.speechError.value, /加载失败/)
+    speech.speak(word, 0.65)
+    assert.equal(clips.at(-1).src, src)
+    assert.equal(clips.at(-1).playbackRate, 0.65)
+    assert.equal(clips.at(-1).preservesPitch, true)
+    clips.at(-1).onerror()
+    assert.match(speech.speechError.value, /加载失败/)
+    speech.retryPlayback.value()
+    assert.equal(clips.at(-1).src, src)
+    assert.equal(clips.at(-1).playbackRate, 0.65)
+    assert.equal(speech.retryPlayback.value, null)
+    assert.equal(speech.speechError.value, '')
+    clips.at(-1).onplaying()
+    clips.at(-1).onended()
+    assert.equal(speech.speakingId.value, null)
+  }
+  window.Audio.prototype.play = () => Promise.reject(new DOMException('blocked', 'NotAllowedError'))
+  speech.speak(talks[0].words[0])
+  await Promise.resolve()
+  assert.match(speech.speechError.value, /自动播放/)
+  assert.equal(typeof speech.retryPlayback.value, 'function')
+  speech.stopSpeaking()
+  assert.equal(speech.retryPlayback.value, null)
+  assert.deepEqual(utterances, [])
+})
+
+test('换题复用手机已经允许的播放器，上一句的延迟拒绝不能中断新句子', async t => {
+  const { clips, utterances } = mockAudio(t, true)
+  const speech = await import('../src/utils/speech.js?reuse')
+  const [first, second] = talks[0].words
+  speech.speak(first)
+  const audio = clips[0]
+  audio.onplaying()
+  audio.onended()
+  let rejectPrevious
+  audio.play = () => new Promise((_, reject) => { rejectPrevious = reject })
+  speech.speak(first, 0.65)
+  audio.play = () => Promise.resolve()
+  speech.speak(second)
+  rejectPrevious(new DOMException('blocked', 'NotAllowedError'))
+  await Promise.resolve()
+  assert.equal(clips.length, 1)
+  assert.equal(audio.src, `/audio/clips/${second.id}.mp3`)
+  assert.equal(audio.playbackRate, 1)
+  assert.equal(speech.speakingId.value, second.id)
+  assert.equal(speech.retryPlayback.value, null)
+  assert.deepEqual(utterances, [])
+  speech.stopSpeaking()
+})

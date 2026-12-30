@@ -31,6 +31,66 @@
       "id": "shopping",
       "title": "购物",
       "description": "挑选服装、试穿并付款"
+    },
+    {
+      "id": "cafe",
+      "title": "咖啡店",
+      "description": "选饮品、换牛奶、打包取餐"
+    },
+    {
+      "id": "taxi",
+      "title": "打车",
+      "description": "确认目的地、路线和下车位置"
+    },
+    {
+      "id": "clinic",
+      "title": "预约看诊",
+      "description": "预约时间、说明症状和拿药"
+    },
+    {
+      "id": "phone",
+      "title": "打电话",
+      "description": "接听电话、留言和回电"
+    },
+    {
+      "id": "library",
+      "title": "图书馆",
+      "description": "办理借书证、借阅和续借"
+    },
+    {
+      "id": "weather",
+      "title": "天气与出行",
+      "description": "看预报、讨论穿着和调整计划"
+    },
+    {
+      "id": "office",
+      "title": "公司开会",
+      "description": "修改会议时间、分享资料和确认分工"
+    },
+    {
+      "id": "lost",
+      "title": "失物招领",
+      "description": "说明遗失物品、描述外观和认领"
+    },
+    {
+      "id": "friends",
+      "title": "约朋友",
+      "description": "约周末、改时间和确认见面地点"
+    },
+    {
+      "id": "post",
+      "title": "邮局寄件",
+      "description": "选寄送方式、确认运费和查询物流"
+    },
+    {
+      "id": "rent",
+      "title": "看房租房",
+      "description": "询问租金、家具和入住条件"
+    },
+    {
+      "id": "market",
+      "title": "生鲜市场",
+      "description": "挑水果、称重和询问新鲜程度"
     }
   ],
   "phrases": [
@@ -145,6 +205,216 @@
       "soundHint": "马塔 哦阔西库达赛马塞"
     },
     {
+      "id": "ja-phrase-restaurant-11",
+      "scene": "restaurant",
+      "order": 11,
+      "speaker": "顾客",
+      "text": "今日のおすすめは何ですか。",
+      "meaning": "今天有什么推荐的吗？",
+      "note": {
+        "split": "今日の|おすすめは|何ですか。",
+        "pairs": [
+          "今天",
+          "推荐的吗",
+          "有什么"
+        ],
+        "title": "おすすめ",
+        "explanation": "把 すすめる 变成名词 おすすめ，就可以询问推荐的菜。"
+      },
+      "kana": "きょうのおすすめはなんですか。",
+      "romaji": "Kyou no osusume wa nan desu ka?",
+      "soundHint": "巧— 诺 哦苏苏梅 瓦 纳嗯 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-restaurant-12",
+      "scene": "restaurant",
+      "order": 12,
+      "speaker": "店员",
+      "text": "焼き魚が人気です。",
+      "meaning": "烤鱼很受欢迎。",
+      "note": {
+        "split": "焼き魚が|人気です。",
+        "pairs": [
+          "烤鱼",
+          "很受欢迎"
+        ],
+        "title": "が人気です",
+        "explanation": "用 が 标出受欢迎的菜，人気 读 にんき。"
+      },
+      "kana": "やきざかながにんきです。",
+      "romaji": "Yakizakana ga ninki desu.",
+      "soundHint": "呀基杂卡纳 嘎 尼嗯基 德斯"
+    },
+    {
+      "id": "ja-phrase-restaurant-13",
+      "scene": "restaurant",
+      "order": 13,
+      "speaker": "顾客",
+      "text": "この中にピーナッツは入っていますか。",
+      "meaning": "里面有花生吗？",
+      "note": {
+        "split": "この中に|ピーナッツは入っていますか。",
+        "pairs": [
+          "里面",
+          [
+            "有花生",
+            "吗"
+          ]
+        ],
+        "title": "入っていますか",
+        "explanation": "问菜里有没有某种食材时，把食材放在 は 前。"
+      },
+      "kana": "このなかにぴーなっつははいっていますか。",
+      "romaji": "Kono naka ni piinattsu wa haitte imasu ka?",
+      "soundHint": "阔诺 纳卡 尼 皮—纳·次 瓦 海·泰 伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-restaurant-14",
+      "scene": "restaurant",
+      "order": 14,
+      "speaker": "店员",
+      "text": "いいえ、でもソースには牛乳が入っています。",
+      "meaning": "没有，但酱汁里有牛奶。",
+      "note": {
+        "split": "いいえ、|でもソースには牛乳が入っています。",
+        "pairs": [
+          "没有",
+          "但酱汁里有牛奶"
+        ],
+        "title": "には",
+        "explanation": "先用 に 说牛奶在哪里，再加 は 突出酱汁这一部分。"
+      },
+      "kana": "いいえ、でもそーすにはぎゅうにゅうがはいっています。",
+      "romaji": "Iie, demo soosu ni wa gyuunyuu ga haitte imasu.",
+      "soundHint": "伊—诶 德莫 索—斯 尼 瓦 久—纽— 嘎 海·泰 伊马斯"
+    },
+    {
+      "id": "ja-phrase-restaurant-15",
+      "scene": "restaurant",
+      "order": 15,
+      "speaker": "顾客",
+      "text": "ソースは別にしてください。",
+      "meaning": "请把酱汁分开放。",
+      "note": {
+        "split": "ソースは|別にして|ください。",
+        "pairs": [
+          "酱汁",
+          "分开放",
+          "请把"
+        ],
+        "title": "別にする",
+        "explanation": "表示分开处理，接 ください 时 する 变成 して。"
+      },
+      "kana": "そーすはべつにしてください。",
+      "romaji": "Soosu wa betsu ni shite kudasai.",
+      "soundHint": "索—斯 瓦 贝次 尼 西泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-restaurant-16",
+      "scene": "restaurant",
+      "order": 16,
+      "speaker": "店员",
+      "text": "ご飯とパン、どちらがよろしいですか。",
+      "meaning": "您想要米饭还是面包？",
+      "note": {
+        "split": "ご飯と|パン、|どちらがよろしいですか。",
+        "pairs": [
+          "米饭",
+          "还是面包",
+          "您想要"
+        ],
+        "title": "どちらが",
+        "explanation": "先列出两个选项，再用 どちらがよろしいですか 询问偏好。"
+      },
+      "kana": "ごはんとぱん、どちらがよろしいですか。",
+      "romaji": "Gohan to pan, dochira ga yoroshii desu ka?",
+      "soundHint": "锅汉 托 潘 多奇拉 嘎 哟罗西— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-restaurant-17",
+      "scene": "restaurant",
+      "order": 17,
+      "speaker": "顾客",
+      "text": "ご飯でお願いします。少なめでいいです。",
+      "meaning": "我要米饭，小份就好。",
+      "note": {
+        "split": "ご飯で|お願いします。|少なめでいいです。",
+        "pairs": [
+          "米饭",
+          "我要",
+          "小份就好"
+        ],
+        "title": "～でいい",
+        "explanation": "表示这样就合适了，少なめでいいです 就是少一点就好。"
+      },
+      "kana": "ごはんでおねがいします。すくなめでいいです。",
+      "romaji": "Gohan de onegai shimasu. Sukuname de ii desu.",
+      "soundHint": "锅汉 德 哦内盖 西马斯 斯库纳梅 德 伊— 德斯"
+    },
+    {
+      "id": "ja-phrase-restaurant-18",
+      "scene": "restaurant",
+      "order": 18,
+      "speaker": "店员",
+      "text": "お茶のおかわりはいかがですか。",
+      "meaning": "还要再来一杯茶吗？",
+      "note": {
+        "split": "お茶のおかわりは|いかがですか。",
+        "pairs": [
+          "再来一杯茶",
+          [
+            "还要",
+            "吗"
+          ]
+        ],
+        "title": "おかわり",
+        "explanation": "表示续杯或再来一份，いかがですか 用来征询意见。"
+      },
+      "kana": "おちゃのおかわりはいかがですか。",
+      "romaji": "Ocha no o kawari wa ikaga desu ka?",
+      "soundHint": "哦恰 诺 哦 卡瓦里 瓦 伊卡嘎 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-restaurant-19",
+      "scene": "restaurant",
+      "order": 19,
+      "speaker": "顾客",
+      "text": "結構です。別々に払えますか。",
+      "meaning": "不用了，可以分开结账吗？",
+      "note": {
+        "split": "結構です。|別々に払えますか。",
+        "pairs": [
+          "不用了",
+          "可以分开结账吗"
+        ],
+        "title": "別々に",
+        "explanation": "に 把 別々 变成修饰付款动作的说法，表示分别付。"
+      },
+      "kana": "けっこうです。べつべつにはらえますか。",
+      "romaji": "Kekkou desu. Betsubetsu ni haraemasu ka?",
+      "soundHint": "凯·阔— 德斯 贝次贝次 尼 哈拉诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-restaurant-20",
+      "scene": "restaurant",
+      "order": 20,
+      "speaker": "店员",
+      "text": "もちろんです。レジでお支払いください。",
+      "meaning": "当然可以，请到收银台付款。",
+      "note": {
+        "split": "もちろんです。|レジでお支払いください。",
+        "pairs": [
+          "当然可以",
+          "请到收银台付款"
+        ],
+        "title": "お支払いください",
+        "explanation": "お 加 支払い 再接 ください，礼貌地请客人付款。"
+      },
+      "kana": "もちろんです。れじでおしはらいください。",
+      "romaji": "Mochiron desu. Reji de o shiharai kudasai.",
+      "soundHint": "莫奇罗嗯 德斯 雷吉 德 哦 西哈来 库达赛"
+    },
+    {
       "id": "ja-phrase-convenience-01",
       "scene": "convenience",
       "order": 1,
@@ -253,6 +523,210 @@
       "romaji": "Arigatou gozaimashita.",
       "meaning": "谢谢您。",
       "soundHint": "阿里嘎托 锅匝伊马锡塔"
+    },
+    {
+      "id": "ja-phrase-convenience-11",
+      "scene": "convenience",
+      "order": 11,
+      "speaker": "顾客",
+      "text": "すみません、コピーはできますか。",
+      "meaning": "请问，可以复印吗？",
+      "note": {
+        "split": "すみません、|コピーはできますか。",
+        "pairs": [
+          "请问",
+          "可以复印吗"
+        ],
+        "title": "できますか",
+        "explanation": "询问店里是否提供某项服务，可以把服务名称放在 は 前面。"
+      },
+      "kana": "すみません、こぴーはできますか。",
+      "romaji": "Sumimasen, kopii wa dekimasu ka?",
+      "soundHint": "斯密马森 阔皮— 瓦 德基马斯 卡"
+    },
+    {
+      "id": "ja-phrase-convenience-12",
+      "scene": "convenience",
+      "order": 12,
+      "speaker": "店员",
+      "text": "コピー機は入口の横にあります。",
+      "meaning": "复印机在门口旁边。",
+      "note": {
+        "split": "コピー機は|入口の横にあります。",
+        "pairs": [
+          "复印机",
+          "在门口旁边"
+        ],
+        "title": "横に",
+        "explanation": "用 名词加の横 表示旁边，再接 に 说明所在位置。"
+      },
+      "kana": "こぴーきはいりぐちのよこにあります。",
+      "romaji": "Kopii ki wa iriguchi no yoko ni arimasu.",
+      "soundHint": "阔皮— 基 瓦 伊里古奇 诺 哟阔 尼 阿里马斯"
+    },
+    {
+      "id": "ja-phrase-convenience-13",
+      "scene": "convenience",
+      "order": 13,
+      "speaker": "顾客",
+      "text": "白黒コピーは一枚いくらですか。",
+      "meaning": "黑白复印一张多少钱？",
+      "note": {
+        "split": "白黒コピーは|一枚|いくらですか。",
+        "pairs": [
+          "黑白复印",
+          "一张",
+          "多少钱"
+        ],
+        "title": "一枚いくら",
+        "explanation": "在价格疑问词前面加数量，就能询问单价。"
+      },
+      "kana": "しろくろこぴーはいちまいいくらですか。",
+      "romaji": "Shirokuro kopii wa ichimai ikura desu ka?",
+      "soundHint": "西罗库罗 阔皮— 瓦 伊奇迈 伊库拉 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-convenience-14",
+      "scene": "convenience",
+      "order": 14,
+      "speaker": "店员",
+      "text": "一枚十円です。",
+      "meaning": "一张十日元。",
+      "note": {
+        "split": "一枚|十円です。",
+        "pairs": [
+          "一张",
+          "十日元"
+        ],
+        "title": "十円",
+        "explanation": "日元的单位 円 放在金额后，十円 读 じゅうえん。"
+      },
+      "kana": "いちまいじゅうえんです。",
+      "romaji": "Ichimai juuen desu.",
+      "soundHint": "伊奇迈啾—恩 德斯"
+    },
+    {
+      "id": "ja-phrase-convenience-15",
+      "scene": "convenience",
+      "order": 15,
+      "speaker": "顾客",
+      "text": "切手も一枚買いたいです。",
+      "meaning": "我还想买一张邮票。",
+      "note": {
+        "split": "切手も一枚|買いたいです。",
+        "pairs": [
+          "一张邮票",
+          "我还想买"
+        ],
+        "title": "切手も",
+        "explanation": "も 表示还要别的东西，切手 中间的促音要停一拍。"
+      },
+      "kana": "きってもいちまいかいたいです。",
+      "romaji": "Kitte mo ichimai kaitai desu.",
+      "soundHint": "基·泰 莫 伊奇迈 凯泰 德斯"
+    },
+    {
+      "id": "ja-phrase-convenience-16",
+      "scene": "convenience",
+      "order": 16,
+      "speaker": "店员",
+      "text": "いくらの切手が必要ですか。",
+      "meaning": "您要多少钱的邮票？",
+      "note": {
+        "split": "いくらの切手が|必要ですか。",
+        "pairs": [
+          "多少钱的邮票",
+          "您要"
+        ],
+        "title": "いくらの",
+        "explanation": "放在名词前面询问物品的金额，这里指邮票面值。"
+      },
+      "kana": "いくらのきってがひつようですか。",
+      "romaji": "Ikura no kitte ga hitsuyou desu ka?",
+      "soundHint": "伊库拉 诺 基·泰 嘎 希次哟— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-convenience-17",
+      "scene": "convenience",
+      "order": 17,
+      "speaker": "顾客",
+      "text": "百十円のを一枚ください。",
+      "meaning": "请给我一张一百一十日元的。",
+      "note": {
+        "split": "百十円のを一枚|ください。",
+        "pairs": [
+          "一张一百一十日元的",
+          "请给我"
+        ],
+        "title": "の 代替名词",
+        "explanation": "双方知道是邮票，用 の 代替重复的 切手。"
+      },
+      "kana": "ひゃくじゅうえんのをいちまいください。",
+      "romaji": "Hyakujuuen no o ichimai kudasai.",
+      "soundHint": "夏库啾—恩 诺 哦 伊奇迈 库达赛"
+    },
+    {
+      "id": "ja-phrase-convenience-18",
+      "scene": "convenience",
+      "order": 18,
+      "speaker": "店员",
+      "text": "封筒はお付けしますか。",
+      "meaning": "需要信封吗？",
+      "note": {
+        "split": "封筒は|お付けしますか。",
+        "pairs": [
+          "信封",
+          [
+            "需要",
+            "吗"
+          ]
+        ],
+        "title": "お付けしますか",
+        "explanation": "店员用谦逊的说法问是否需要附送某物，封筒 读 ふうとう。"
+      },
+      "kana": "ふうとうはおつけしますか。",
+      "romaji": "Fuutou wa o tsuke shimasu ka?",
+      "soundHint": "夫—托— 瓦 哦 次凯 西马斯 卡"
+    },
+    {
+      "id": "ja-phrase-convenience-19",
+      "scene": "convenience",
+      "order": 19,
+      "speaker": "顾客",
+      "text": "封筒を一枚お願いします。",
+      "meaning": "请给我一个信封。",
+      "note": {
+        "split": "封筒を一枚|お願いします。",
+        "pairs": [
+          "一个信封",
+          "请给我"
+        ],
+        "title": "一枚",
+        "explanation": "日语数纸质信封用 枚，数量可以放在 を 后面。"
+      },
+      "kana": "ふうとうをいちまいおねがいします。",
+      "romaji": "Fuutou o ichimai onegai shimasu.",
+      "soundHint": "夫—托— 哦 伊奇迈 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-convenience-20",
+      "scene": "convenience",
+      "order": 20,
+      "speaker": "店员",
+      "text": "またお越しください。",
+      "meaning": "请再来光顾。",
+      "note": {
+        "split": "またお越し|ください。",
+        "pairs": [
+          "再来光顾",
+          "请"
+        ],
+        "title": "また",
+        "explanation": "表示再一次，店员用 お越しください 礼貌地请客人再来。"
+      },
+      "kana": "またおこしください。",
+      "romaji": "Mata o koshi kudasai.",
+      "soundHint": "马塔 哦 阔西 库达赛"
     },
     {
       "id": "ja-phrase-directions-01",
@@ -365,6 +839,214 @@
       "soundHint": "塔斯卡利马锡塔 多莫 阿里嘎托"
     },
     {
+      "id": "ja-phrase-directions-11",
+      "scene": "directions",
+      "order": 11,
+      "speaker": "游客",
+      "text": "すみません、近くにトイレはありますか。",
+      "meaning": "请问，附近有洗手间吗？",
+      "note": {
+        "split": "すみません、|近くに|トイレはありますか。",
+        "pairs": [
+          "请问",
+          "附近",
+          "有洗手间吗"
+        ],
+        "title": "近くに",
+        "explanation": "近く 表示附近，に 标出要寻找的范围。"
+      },
+      "kana": "すみません、ちかくにといれはありますか。",
+      "romaji": "Sumimasen, chikaku ni toire wa arimasu ka?",
+      "soundHint": "斯密马森 奇卡库 尼 托伊雷 瓦 阿里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-directions-12",
+      "scene": "directions",
+      "order": 12,
+      "speaker": "路人",
+      "text": "公園の中に一つあります。",
+      "meaning": "公园里有一个。",
+      "note": {
+        "split": "公園の中に|一つあります。",
+        "pairs": [
+          "公园里",
+          "有一个"
+        ],
+        "title": "中に",
+        "explanation": "用 地点加の中 表示内部，再加 に 说明东西所在的位置。"
+      },
+      "kana": "こうえんのなかにひとつあります。",
+      "romaji": "Kouen no naka ni hitotsu arimasu.",
+      "soundHint": "阔—恩 诺 纳卡 尼 希托次 阿里马斯"
+    },
+    {
+      "id": "ja-phrase-directions-13",
+      "scene": "directions",
+      "order": 13,
+      "speaker": "游客",
+      "text": "ここから公園が見えますか。",
+      "meaning": "从这里能看到公园吗？",
+      "note": {
+        "split": "ここから|公園が|見えますか。",
+        "pairs": [
+          "从这里",
+          "公园吗",
+          "能看到"
+        ],
+        "title": "から",
+        "explanation": "标明视线的起点，见得到的东西用 が 引出。"
+      },
+      "kana": "ここからこうえんがみえますか。",
+      "romaji": "Koko kara kouen ga miemasu ka?",
+      "soundHint": "阔阔 卡拉 阔—恩 嘎 米诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-directions-14",
+      "scene": "directions",
+      "order": 14,
+      "speaker": "路人",
+      "text": "あの橋を渡った先です。",
+      "meaning": "就在那座桥后面。",
+      "note": {
+        "split": "あの橋を|渡った先|です。",
+        "pairs": [
+          "那座桥",
+          "后面",
+          "就在"
+        ],
+        "title": "渡った先",
+        "explanation": "用动词的过去形式修饰 先，表示过桥之后的地方。"
+      },
+      "kana": "あのはしをわたったさきです。",
+      "romaji": "Ano hashi o watatta saki desu.",
+      "soundHint": "阿诺 哈西 哦 瓦塔·塔 萨基 德斯"
+    },
+    {
+      "id": "ja-phrase-directions-15",
+      "scene": "directions",
+      "order": 15,
+      "speaker": "游客",
+      "text": "道路を渡る必要がありますか。",
+      "meaning": "我需要过马路吗？",
+      "note": {
+        "split": "道路を渡る|必要がありますか。",
+        "pairs": [
+          "过马路",
+          [
+            "我需要",
+            "吗"
+          ]
+        ],
+        "title": "必要がある",
+        "explanation": "动词原形加 必要がある，表示有必要做那件事。"
+      },
+      "kana": "どうろをわたるひつようがありますか。",
+      "romaji": "Douro o wataru hitsuyou ga arimasu ka?",
+      "soundHint": "多—罗 哦 瓦塔鲁 希次哟— 嘎 阿里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-directions-16",
+      "scene": "directions",
+      "order": 16,
+      "speaker": "路人",
+      "text": "いいえ、川沿いに歩けばいいです。",
+      "meaning": "不用，沿着河走就行。",
+      "note": {
+        "split": "いいえ、|川沿いに歩けばいいです。",
+        "pairs": [
+          "不用",
+          "沿着河走就行"
+        ],
+        "title": "～ばいい",
+        "explanation": "歩く 变成 歩けば 再接 いい，表示这样做就可以。"
+      },
+      "kana": "いいえ、かわぞいにあるけばいいです。",
+      "romaji": "Iie, kawa zoi ni aruke ba ii desu.",
+      "soundHint": "伊—诶 卡瓦 佐伊 尼 阿鲁凯 巴 伊— 德斯"
+    },
+    {
+      "id": "ja-phrase-directions-17",
+      "scene": "directions",
+      "order": 17,
+      "speaker": "游客",
+      "text": "公園の入口は左側ですか。",
+      "meaning": "公园入口在左边吗？",
+      "note": {
+        "split": "公園の入口は|左側|ですか。",
+        "pairs": [
+          "公园入口",
+          "左边吗",
+          "在"
+        ],
+        "title": "左側",
+        "explanation": "側 在这里表示一边，问是不是左边用 左側ですか。"
+      },
+      "kana": "こうえんのいりぐちはひだりがわですか。",
+      "romaji": "Kouen no iriguchi wa hidarigawa desu ka?",
+      "soundHint": "阔—恩 诺 伊里古奇 瓦 希达里嘎瓦 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-directions-18",
+      "scene": "directions",
+      "order": 18,
+      "speaker": "路人",
+      "text": "はい、郵便局のすぐ隣です。",
+      "meaning": "对，就在邮局旁边。",
+      "note": {
+        "split": "はい、|郵便局のすぐ隣です。",
+        "pairs": [
+          "对",
+          "就在邮局旁边"
+        ],
+        "title": "すぐ隣",
+        "explanation": "隣 表示旁边，すぐ 强调紧挨着。"
+      },
+      "kana": "はい、ゆうびんきょくのすぐとなりです。",
+      "romaji": "Hai, yuubinkyoku no sugu tonari desu.",
+      "soundHint": "哈伊 优—宾 巧库 诺 苏古 托纳里 德斯"
+    },
+    {
+      "id": "ja-phrase-directions-19",
+      "scene": "directions",
+      "order": 19,
+      "speaker": "游客",
+      "text": "帰りはバスも使えますか。",
+      "meaning": "回来的路上也可以坐公交车吗？",
+      "note": {
+        "split": "帰りは|バスも|使えますか。",
+        "pairs": [
+          "回来的路上",
+          "坐公交车吗",
+          "也可以"
+        ],
+        "title": "も",
+        "explanation": "放在 バス 后面，表示在步行之外也可以选公交车。"
+      },
+      "kana": "かえりはばすもつかえますか。",
+      "romaji": "Kaeri wa basu mo tsukaemasu ka?",
+      "soundHint": "卡诶里 瓦 巴斯 莫 次卡诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-directions-20",
+      "scene": "directions",
+      "order": 20,
+      "speaker": "路人",
+      "text": "はい、停留所は入口のすぐ前です。",
+      "meaning": "可以，车站就在入口前。",
+      "note": {
+        "split": "はい、|停留所は入口のすぐ前です。",
+        "pairs": [
+          "可以",
+          "车站就在入口前"
+        ],
+        "title": "すぐ前",
+        "explanation": "表示就在正前方，入口の 指出以哪里作为参照。"
+      },
+      "kana": "はい、ていりゅうじょはいりぐちのすぐまえです。",
+      "romaji": "Hai, teiryuujo wa iriguchi no sugu mae desu.",
+      "soundHint": "哈伊 泰—流—乔 瓦 伊里古奇 诺 苏古 马诶 德斯"
+    },
+    {
       "id": "ja-phrase-hotel-01",
       "scene": "hotel",
       "order": 1,
@@ -473,6 +1155,222 @@
       "romaji": "Mata no goriyou o omachi shite orimasu.",
       "meaning": "期待您再次光临。",
       "soundHint": "马塔诺 锅利约 哦 哦马奇西泰奥利马斯"
+    },
+    {
+      "id": "ja-phrase-hotel-11",
+      "scene": "hotel",
+      "order": 11,
+      "speaker": "住客",
+      "text": "早めにチェックインできますか。",
+      "meaning": "我可以提前入住吗？",
+      "note": {
+        "split": "早めにチェックイン|できますか。",
+        "pairs": [
+          "提前入住",
+          [
+            "我可以",
+            "吗"
+          ]
+        ],
+        "title": "早めに",
+        "explanation": "比预定时间稍早一些，放在动作前使用。"
+      },
+      "kana": "はやめにちぇっくいんできますか。",
+      "romaji": "Hayame ni chekkuin dekimasu ka?",
+      "soundHint": "哈呀梅 尼 切·库因 德基马斯 卡"
+    },
+    {
+      "id": "ja-phrase-hotel-12",
+      "scene": "hotel",
+      "order": 12,
+      "speaker": "前台",
+      "text": "お部屋の準備がまだできていません。",
+      "meaning": "您的房间还没准备好。",
+      "note": {
+        "split": "お部屋の準備が|まだできていません。",
+        "pairs": [
+          "您的房间",
+          "还没准备好"
+        ],
+        "title": "まだ～ていません",
+        "explanation": "表示某事到现在还没有完成，準備 是准备工作。"
+      },
+      "kana": "おへやのじゅんびがまだできていません。",
+      "romaji": "O heya no junbi ga mada dekite imasen.",
+      "soundHint": "哦 黑呀 诺 啾嗯比 嘎 马达 德基泰 伊马森"
+    },
+    {
+      "id": "ja-phrase-hotel-13",
+      "scene": "hotel",
+      "order": 13,
+      "speaker": "住客",
+      "text": "荷物を預かってもらえますか。",
+      "meaning": "能帮我保管行李吗？",
+      "note": {
+        "split": "荷物を預かって|もらえますか。",
+        "pairs": [
+          "保管行李",
+          [
+            "能帮我",
+            "吗"
+          ]
+        ],
+        "title": "預かる",
+        "explanation": "指替别人保管物品，預ける 则是把东西交给别人保管。"
+      },
+      "kana": "にもつをあずかってもらえますか。",
+      "romaji": "Nimotsu o azukatte moraemasu ka?",
+      "soundHint": "尼莫次 哦 阿兹卡·泰 莫拉诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-hotel-14",
+      "scene": "hotel",
+      "order": 14,
+      "speaker": "前台",
+      "text": "はい、この引換券を大切に保管してください。",
+      "meaning": "可以，请保管好这张凭条。",
+      "note": {
+        "split": "はい、|この引換券を大切に保管してください。",
+        "pairs": [
+          "可以",
+          "请保管好这张凭条"
+        ],
+        "title": "大切に",
+        "explanation": "接在保管动作前面说明要妥善保管，に 用来修饰动词。"
+      },
+      "kana": "はい、このひきかえけんをたいせつにほかんしてください。",
+      "romaji": "Hai, kono hikikae ken o taisetsu ni hokan shite kudasai.",
+      "soundHint": "哈伊 阔诺 希基卡诶 肯 哦 泰赛次 尼 霍坎 西泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-hotel-15",
+      "scene": "hotel",
+      "order": 15,
+      "speaker": "住客",
+      "text": "もう少し静かな部屋はありますか。",
+      "meaning": "有安静一点的房间吗？",
+      "note": {
+        "split": "もう少し静かな部屋は|ありますか。",
+        "pairs": [
+          "安静一点的房间",
+          [
+            "有",
+            "吗"
+          ]
+        ],
+        "title": "静かな",
+        "explanation": "静か 修饰名词时加 な，前面加 もう少し 表示再稍微一点。"
+      },
+      "kana": "もうすこししずかなへやはありますか。",
+      "romaji": "Mousukoshi shizuka na heya wa arimasu ka?",
+      "soundHint": "莫—斯阔西 西兹卡 纳 黑呀 瓦 阿里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-hotel-16",
+      "scene": "hotel",
+      "order": 16,
+      "speaker": "前台",
+      "text": "中庭に面した部屋があります。",
+      "meaning": "我们有一间朝院子的房间。",
+      "note": {
+        "split": "中庭に面した部屋が|あります。",
+        "pairs": [
+          "一间朝院子的房间",
+          "我们有"
+        ],
+        "title": "に面した",
+        "explanation": "放在名词 部屋 前，に 标明房间所朝的方向。"
+      },
+      "kana": "なかにわにめんしたへやがあります。",
+      "romaji": "Nakaniwa ni menshita heya ga arimasu.",
+      "soundHint": "纳卡尼瓦 尼 面西塔 黑呀 嘎 阿里马斯"
+    },
+    {
+      "id": "ja-phrase-hotel-17",
+      "scene": "hotel",
+      "order": 17,
+      "speaker": "住客",
+      "text": "料金に朝食は含まれていますか。",
+      "meaning": "房价包含早餐吗？",
+      "note": {
+        "split": "料金に|朝食は含まれていますか。",
+        "pairs": [
+          "房价",
+          [
+            "包含早餐",
+            "吗"
+          ]
+        ],
+        "title": "に含まれる",
+        "explanation": "费用放在 に 前面，想确认的项目用 は 提出。"
+      },
+      "kana": "りょうきんにちょうしょくはふくまれていますか。",
+      "romaji": "Ryoukin ni choushoku wa fukumarete imasu ka?",
+      "soundHint": "辽—金 尼 巧—肖库 瓦 夫库马雷泰 伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-hotel-18",
+      "scene": "hotel",
+      "order": 18,
+      "speaker": "前台",
+      "text": "朝食は別料金です。",
+      "meaning": "早餐需要另外付费。",
+      "note": {
+        "split": "朝食は|別料金です。",
+        "pairs": [
+          "早餐",
+          "需要另外付费"
+        ],
+        "title": "別料金",
+        "explanation": "指需要另外支付的费用，です 用来作礼貌说明。"
+      },
+      "kana": "ちょうしょくはべつりょうきんです。",
+      "romaji": "Choushoku wa betsu ryoukin desu.",
+      "soundHint": "巧—肖库 瓦 贝次 辽—金 德斯"
+    },
+    {
+      "id": "ja-phrase-hotel-19",
+      "scene": "hotel",
+      "order": 19,
+      "speaker": "住客",
+      "text": "タクシーを呼んでいただけますか。",
+      "meaning": "能帮我叫辆出租车吗？",
+      "note": {
+        "split": "タクシーを呼んで|いただけますか。",
+        "pairs": [
+          "叫辆出租车",
+          [
+            "能帮我",
+            "吗"
+          ]
+        ],
+        "title": "～ていただけますか",
+        "explanation": "接在 呼んで 后，表示客气地请求对方帮忙。"
+      },
+      "kana": "たくしーをよんでいただけますか。",
+      "romaji": "Takushii o yonde itadakemasu ka?",
+      "soundHint": "塔库西— 哦 永德 伊塔达凯马斯 卡"
+    },
+    {
+      "id": "ja-phrase-hotel-20",
+      "scene": "hotel",
+      "order": 20,
+      "speaker": "前台",
+      "text": "運転手は五分後に到着します。",
+      "meaning": "司机五分钟后到。",
+      "note": {
+        "split": "運転手は|五分後に|到着します。",
+        "pairs": [
+          "司机",
+          "五分钟后",
+          "到"
+        ],
+        "title": "～後に",
+        "explanation": "时间长度后接 後に 表示过多久，五分 读 ごふん。"
+      },
+      "kana": "うんてんしゅはごふんごにとうちゃくします。",
+      "romaji": "Unten shu wa gofun go ni touchaku shimasu.",
+      "soundHint": "温天 咻 瓦 锅夫嗯 锅 尼 托—恰库 西马斯"
     },
     {
       "id": "ja-phrase-transport-01",
@@ -585,6 +1483,210 @@
       "soundHint": "尼西古其瓦 多其拉德斯卡"
     },
     {
+      "id": "ja-phrase-transport-11",
+      "scene": "transport",
+      "order": 11,
+      "speaker": "乘客",
+      "text": "次の電車は何時に出ますか。",
+      "meaning": "下一班车几点发车？",
+      "note": {
+        "split": "次の電車は|何時に出ますか。",
+        "pairs": [
+          "下一班车",
+          "几点发车"
+        ],
+        "title": "出ます",
+        "explanation": "说列车从车站开出时用 出ます，に 标记发车时刻。"
+      },
+      "kana": "つぎのでんしゃはなんじにでますか。",
+      "romaji": "Tsugi no densha wa nanji ni demasu ka?",
+      "soundHint": "次吉 诺 电夏 瓦 纳嗯吉 尼 德马斯 卡"
+    },
+    {
+      "id": "ja-phrase-transport-12",
+      "scene": "transport",
+      "order": 12,
+      "speaker": "站务员",
+      "text": "あと三分で出発します。",
+      "meaning": "还有三分钟就发车了。",
+      "note": {
+        "split": "あと|三分で|出発します。",
+        "pairs": [
+          "还有",
+          "三分钟",
+          "就发车了"
+        ],
+        "title": "あと～で",
+        "explanation": "表示再过多长时间就发生一件事，三分 读 さんぷん。"
+      },
+      "kana": "あとさんぷんでしゅっぱつします。",
+      "romaji": "Ato sanpun de shuppatsu shimasu.",
+      "soundHint": "阿托 桑普嗯 德 咻·帕次 西马斯"
+    },
+    {
+      "id": "ja-phrase-transport-13",
+      "scene": "transport",
+      "order": 13,
+      "speaker": "乘客",
+      "text": "この電車は渋谷に止まりますか。",
+      "meaning": "这趟车在涩谷停吗？",
+      "note": {
+        "split": "この電車は|渋谷に|止まりますか。",
+        "pairs": [
+          "这趟车",
+          "在涩谷",
+          "停吗"
+        ],
+        "title": "に止まる",
+        "explanation": "用 に 标明列车停靠的车站，渋谷 读 しぶや。"
+      },
+      "kana": "このでんしゃはしぶやにとまりますか。",
+      "romaji": "Kono densha wa Shibuya ni tomarimasu ka?",
+      "soundHint": "阔诺 电夏 瓦 西布呀 尼 托马里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-transport-14",
+      "scene": "transport",
+      "order": 14,
+      "speaker": "站务员",
+      "text": "この急行は止まりません。",
+      "meaning": "这趟快车不停。",
+      "note": {
+        "split": "この急行は|止まりません。",
+        "pairs": [
+          "这趟快车",
+          "不停"
+        ],
+        "title": "～ません",
+        "explanation": "用 ません 替换 ます，变成礼貌的否定说法。"
+      },
+      "kana": "このきゅうこうはとまりません。",
+      "romaji": "Kono kyuukou wa tomarimasen.",
+      "soundHint": "阔诺 丘—阔— 瓦 托马里马森"
+    },
+    {
+      "id": "ja-phrase-transport-15",
+      "scene": "transport",
+      "order": 15,
+      "speaker": "乘客",
+      "text": "では、どれに乗ればいいですか。",
+      "meaning": "那我应该坐哪趟车？",
+      "note": {
+        "split": "では、|どれに乗ればいいですか。",
+        "pairs": [
+          "那",
+          "我应该坐哪趟车"
+        ],
+        "title": "～ばいいですか",
+        "explanation": "乗る 变成条件形 乗れば，询问怎么做才好。"
+      },
+      "kana": "では、どれにのればいいですか。",
+      "romaji": "Dewa, dore ni nore ba ii desu ka?",
+      "soundHint": "德瓦 多雷 尼 诺雷 巴 伊— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-transport-16",
+      "scene": "transport",
+      "order": 16,
+      "speaker": "站务员",
+      "text": "各駅停車に乗ってください。",
+      "meaning": "请坐普通列车。",
+      "note": {
+        "split": "各駅停車に|乗って|ください。",
+        "pairs": [
+          "普通列车",
+          "坐",
+          "请"
+        ],
+        "title": "各駅停車",
+        "explanation": "指每站都停的车，用 に 接要乘坐的交通工具。"
+      },
+      "kana": "かくえきていしゃにのってください。",
+      "romaji": "Kakueki teisha ni notte kudasai.",
+      "soundHint": "卡库诶基 泰—夏 尼 诺·泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-transport-17",
+      "scene": "transport",
+      "order": 17,
+      "speaker": "乘客",
+      "text": "切符はここでも買えますか。",
+      "meaning": "车票在这里也能买吗？",
+      "note": {
+        "split": "切符は|ここでも|買えますか。",
+        "pairs": [
+          "车票",
+          "在这里",
+          "也能买吗"
+        ],
+        "title": "でも",
+        "explanation": "这里是地点助词 で 加上表示也的 も。"
+      },
+      "kana": "きっぷはここでもかえますか。",
+      "romaji": "Kippu wa koko demo kaemasu ka?",
+      "soundHint": "基·普 瓦 阔阔 德莫 卡诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-transport-18",
+      "scene": "transport",
+      "order": 18,
+      "speaker": "站务员",
+      "text": "あの券売機をお使いください。",
+      "meaning": "请使用那台售票机。",
+      "note": {
+        "split": "あの券売機を|お使いください。",
+        "pairs": [
+          "那台售票机",
+          "请使用"
+        ],
+        "title": "お使いください",
+        "explanation": "使う 的ます形去掉ます，加 お 和 ください 表示礼貌请求。"
+      },
+      "kana": "あのけんばいきをおつかいください。",
+      "romaji": "Ano kenbai ki o o tsukai kudasai.",
+      "soundHint": "阿诺 肯巴伊 基 哦 哦 次凯 库达赛"
+    },
+    {
+      "id": "ja-phrase-transport-19",
+      "scene": "transport",
+      "order": 19,
+      "speaker": "乘客",
+      "text": "子どもの切符はいくらですか。",
+      "meaning": "小孩的车票多少钱？",
+      "note": {
+        "split": "子どもの切符は|いくらですか。",
+        "pairs": [
+          "小孩的车票",
+          "多少钱"
+        ],
+        "title": "の",
+        "explanation": "这里用 の 说明车票是给孩子用的。"
+      },
+      "kana": "こどものきっぷはいくらですか。",
+      "romaji": "Kodomo no kippu wa ikura desu ka?",
+      "soundHint": "阔多莫 诺 基·普 瓦 伊库拉 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-transport-20",
+      "scene": "transport",
+      "order": 20,
+      "speaker": "站务员",
+      "text": "大人料金の半額です。",
+      "meaning": "是成人票价的一半。",
+      "note": {
+        "split": "大人料金の半額|です。",
+        "pairs": [
+          "成人票价的一半",
+          "是"
+        ],
+        "title": "半額",
+        "explanation": "指一半的金额，用 の 表示是哪项费用的一半。"
+      },
+      "kana": "おとなりょうきんのはんがくです。",
+      "romaji": "Otona ryoukin no hangaku desu.",
+      "soundHint": "哦托纳 辽—金 诺 汉嘎库 德斯"
+    },
+    {
       "id": "ja-phrase-shopping-01",
       "scene": "shopping",
       "order": 1,
@@ -693,6 +1795,2716 @@
       "romaji": "Gifuto housou mo dekimasu.",
       "meaning": "也可以做礼品包装。",
       "soundHint": "吉夫托 霍索莫 德基马斯"
+    },
+    {
+      "id": "ja-phrase-shopping-11",
+      "scene": "shopping",
+      "order": 11,
+      "speaker": "顾客",
+      "text": "この上着を返品したいです。",
+      "meaning": "我想退掉这件外套。",
+      "note": {
+        "split": "この上着を|返品|したいです。",
+        "pairs": [
+          "这件外套",
+          "退掉",
+          "我想"
+        ],
+        "title": "返品する",
+        "explanation": "名词 返品 加 する 变成退货这个动作，したい 表示想做。"
+      },
+      "kana": "このうわぎをへんぴんしたいです。",
+      "romaji": "Kono uwagi o henpin shitai desu.",
+      "soundHint": "阔诺 乌瓦吉 哦 黑嗯皮嗯 西泰 德斯"
+    },
+    {
+      "id": "ja-phrase-shopping-12",
+      "scene": "shopping",
+      "order": 12,
+      "speaker": "店员",
+      "text": "失礼ですが、理由を伺えますか。",
+      "meaning": "请问是什么原因？",
+      "note": {
+        "split": "失礼ですが、|理由を伺えますか。",
+        "pairs": [
+          "请问",
+          "是什么原因"
+        ],
+        "title": "伺う",
+        "explanation": "这是 聞く 的谦逊说法，用可能形式来礼貌地询问。"
+      },
+      "kana": "しつれいですが、りゆうをうかがえますか。",
+      "romaji": "Shitsurei desu ga, riyuu o ukagaemasu ka?",
+      "soundHint": "西次雷— 德斯 嘎 里优— 哦 乌卡嘎诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-shopping-13",
+      "scene": "shopping",
+      "order": 13,
+      "speaker": "顾客",
+      "text": "ファスナーが閉まりません。",
+      "meaning": "拉链拉不上。",
+      "note": {
+        "split": "ファスナーが|閉まりません。",
+        "pairs": [
+          "拉链",
+          "拉不上"
+        ],
+        "title": "閉まる",
+        "explanation": "说拉链本身合不上时用自动词，否定形式是 閉まりません。"
+      },
+      "kana": "ふぁすなーがしまりません。",
+      "romaji": "Fasunaa ga shimarimasen.",
+      "soundHint": "法斯纳— 嘎 西马里马森"
+    },
+    {
+      "id": "ja-phrase-shopping-14",
+      "scene": "shopping",
+      "order": 14,
+      "speaker": "店员",
+      "text": "レシートをお持ちですか。",
+      "meaning": "您带了购物小票吗？",
+      "note": {
+        "split": "レシートを|お持ち|ですか。",
+        "pairs": [
+          "购物小票",
+          [
+            "您",
+            "带了"
+          ],
+          "吗"
+        ],
+        "title": "お持ちですか",
+        "explanation": "这是询问客人是否持有某样物品的礼貌表达。"
+      },
+      "kana": "れしーとをおもちですか。",
+      "romaji": "Reshiito o o mochi desu ka?",
+      "soundHint": "雷西—托 哦 哦 莫奇 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-shopping-15",
+      "scene": "shopping",
+      "order": 15,
+      "speaker": "顾客",
+      "text": "レシートはスマホに入っています。",
+      "meaning": "小票在我的手机里。",
+      "note": {
+        "split": "レシートは|スマホに入っています。",
+        "pairs": [
+          "小票",
+          "在我的手机里"
+        ],
+        "title": "スマホに",
+        "explanation": "に 标记保存信息的位置，スマホ 是智能手机的简称。"
+      },
+      "kana": "れしーとはすまほにはいっています。",
+      "romaji": "Reshiito wa sumaho ni haitte imasu.",
+      "soundHint": "雷西—托 瓦 苏马霍 尼 海·泰 伊马斯"
+    },
+    {
+      "id": "ja-phrase-shopping-16",
+      "scene": "shopping",
+      "order": 16,
+      "speaker": "店员",
+      "text": "交換と返金、どちらをご希望ですか。",
+      "meaning": "您想换货还是退款？",
+      "note": {
+        "split": "交換と|返金、|どちらをご希望ですか。",
+        "pairs": [
+          "换货",
+          "还是退款",
+          "您想"
+        ],
+        "title": "どちらを",
+        "explanation": "どちら 表示哪一个，を 标出希望选择的项目。"
+      },
+      "kana": "こうかんとへんきん、どちらをごきぼうですか。",
+      "romaji": "Koukan to henkin, dochira o go kibou desu ka?",
+      "soundHint": "阔—坎 托 黑嗯金 多奇拉 哦 锅 基波— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-shopping-17",
+      "scene": "shopping",
+      "order": 17,
+      "speaker": "顾客",
+      "text": "同じ商品と交換したいです。",
+      "meaning": "我想换一件同款的。",
+      "note": {
+        "split": "同じ商品と交換|したいです。",
+        "pairs": [
+          "换一件同款的",
+          "我想"
+        ],
+        "title": "～と交換する",
+        "explanation": "用 と 标记想换到的那件商品，商品 读 しょうひん。"
+      },
+      "kana": "おなじしょうひんとこうかんしたいです。",
+      "romaji": "Onaji shouhin to koukan shitai desu.",
+      "soundHint": "哦纳吉 肖—希嗯 托 阔—坎 西泰 德斯"
+    },
+    {
+      "id": "ja-phrase-shopping-18",
+      "scene": "shopping",
+      "order": 18,
+      "speaker": "店员",
+      "text": "この色はもう売り切れです。",
+      "meaning": "这个颜色已经卖完了。",
+      "note": {
+        "split": "この色は|もう売り切れです。",
+        "pairs": [
+          "这个颜色",
+          "已经卖完了"
+        ],
+        "title": "もう",
+        "explanation": "与表示售罄的 売り切れ 一起使用，说明商品已经卖完。"
+      },
+      "kana": "このいろはもううりきれです。",
+      "romaji": "Kono iro wa mou urikire desu.",
+      "soundHint": "阔诺 伊罗 瓦 莫— 乌里基雷 德斯"
+    },
+    {
+      "id": "ja-phrase-shopping-19",
+      "scene": "shopping",
+      "order": 19,
+      "speaker": "顾客",
+      "text": "では、返金をお願いします。",
+      "meaning": "那就请退款吧。",
+      "note": {
+        "split": "では、|返金をお願いします。",
+        "pairs": [
+          "那就",
+          "请退款吧"
+        ],
+        "title": "返金をお願いします",
+        "explanation": "把希望办理的事项放在 を 前面，请店员处理。"
+      },
+      "kana": "では、へんきんをおねがいします。",
+      "romaji": "Dewa, henkin o onegai shimasu.",
+      "soundHint": "德瓦 黑嗯金 哦 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-shopping-20",
+      "scene": "shopping",
+      "order": 20,
+      "speaker": "店员",
+      "text": "代金はお客様のカードに返金されます。",
+      "meaning": "钱会退回到您的卡上。",
+      "note": {
+        "split": "代金は|お客様のカードに|返金されます。",
+        "pairs": [
+          "钱",
+          "您的卡上",
+          "会退回到"
+        ],
+        "title": "返金されます",
+        "explanation": "被动形式说明钱将被退回，に 标出退款去向。"
+      },
+      "kana": "だいきんはおきゃくさまのかーどにへんきんされます。",
+      "romaji": "Daikin wa okyakusama no kaado ni henkin saremasu.",
+      "soundHint": "戴金 瓦 哦恰库萨马 诺 卡—多 尼 黑嗯金 萨雷马斯"
+    },
+    {
+      "id": "ja-phrase-cafe-01",
+      "scene": "cafe",
+      "order": 1,
+      "speaker": "顾客",
+      "text": "ラテを一杯お願いします。",
+      "meaning": "我想要一杯拿铁。",
+      "note": {
+        "split": "ラテを一杯|お願いします。",
+        "pairs": [
+          "一杯拿铁",
+          "我想要"
+        ],
+        "title": "一杯",
+        "explanation": "杯用来数饮料，一杯要读作 いっぱい。"
+      },
+      "kana": "らてをいっぱいおねがいします。",
+      "romaji": "Rate o ippai onegai shimasu.",
+      "soundHint": "拉泰 哦 伊·帕伊 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-cafe-02",
+      "scene": "cafe",
+      "order": 2,
+      "speaker": "店员",
+      "text": "ホットとアイス、どちらになさいますか。",
+      "meaning": "您要热的还是冰的？",
+      "note": {
+        "split": "ホットと|アイス、|どちらになさいますか。",
+        "pairs": [
+          "热的",
+          "还是冰的",
+          "您要"
+        ],
+        "title": "どちら",
+        "explanation": "在两个选项中问对方要哪一个，用 どちら 更礼貌。"
+      },
+      "kana": "ほっととあいす、どちらになさいますか。",
+      "romaji": "Hotto to aisu, dochira ni nasaimasu ka?",
+      "soundHint": "霍·托 托 爱斯 多奇拉 尼 纳赛马斯 卡"
+    },
+    {
+      "id": "ja-phrase-cafe-03",
+      "scene": "cafe",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "アイスでお願いします。氷は少なめで。",
+      "meaning": "请给我冰的，少放冰。",
+      "note": {
+        "split": "アイスで|お願いします。|氷は少なめで。",
+        "pairs": [
+          "冰的",
+          "请给我",
+          "少放冰"
+        ],
+        "title": "少なめ",
+        "explanation": "少ない 变成 少なめ 表示比一般的量稍少。"
+      },
+      "kana": "あいすでおねがいします。こおりはすくなめで。",
+      "romaji": "Aisu de onegai shimasu. Koori wa sukuname de.",
+      "soundHint": "爱斯 德 哦内盖 西马斯 阔—里 瓦 斯库纳梅 德"
+    },
+    {
+      "id": "ja-phrase-cafe-04",
+      "scene": "cafe",
+      "order": 4,
+      "speaker": "店员",
+      "text": "サイズはどうなさいますか。",
+      "meaning": "您想要多大杯的？",
+      "note": {
+        "split": "サイズは|どうなさいますか。",
+        "pairs": [
+          "多大杯的",
+          "您想要"
+        ],
+        "title": "どうなさいますか",
+        "explanation": "这是问顾客如何选择的敬语，サイズは 提出杯型这个话题。"
+      },
+      "kana": "さいずはどうなさいますか。",
+      "romaji": "Saizu wa dou nasaimasu ka?",
+      "soundHint": "赛兹 瓦 多— 纳赛马斯 卡"
+    },
+    {
+      "id": "ja-phrase-cafe-05",
+      "scene": "cafe",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "中くらいのサイズでお願いします。",
+      "meaning": "请给我中杯。",
+      "note": {
+        "split": "中くらいのサイズで|お願いします。",
+        "pairs": [
+          "中杯",
+          "请给我"
+        ],
+        "title": "～でお願いします",
+        "explanation": "用 で 指明选中的尺寸，再用 お願いします 提出要求。"
+      },
+      "kana": "なかくらいのさいずでおねがいします。",
+      "romaji": "Naka kurai no saizu de onegai shimasu.",
+      "soundHint": "纳卡 库来 诺 赛兹 德 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-cafe-06",
+      "scene": "cafe",
+      "order": 6,
+      "speaker": "店员",
+      "text": "普通の牛乳でよろしいですか。",
+      "meaning": "普通牛奶可以吗？",
+      "note": {
+        "split": "普通の牛乳で|よろしいですか。",
+        "pairs": [
+          "普通牛奶",
+          [
+            "可以",
+            "吗"
+          ]
+        ],
+        "title": "よろしいですか",
+        "explanation": "这是 いいですか 的礼貌说法，用来确认能否接受。"
+      },
+      "kana": "ふつうのぎゅうにゅうでよろしいですか。",
+      "romaji": "Futsuu no gyuunyuu de yoroshii desu ka?",
+      "soundHint": "夫次— 诺 久—纽— 德 哟罗西— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-cafe-07",
+      "scene": "cafe",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "豆乳に替えられますか。",
+      "meaning": "可以换成豆奶吗？",
+      "note": {
+        "split": "豆乳に|替えられますか。",
+        "pairs": [
+          "豆奶",
+          [
+            "可以换成",
+            "吗"
+          ]
+        ],
+        "title": "に替える",
+        "explanation": "に 标出要换成的东西，替えられますか 询问能否更换。"
+      },
+      "kana": "とうにゅうにかえられますか。",
+      "romaji": "Tounyuu ni kaeraremasu ka?",
+      "soundHint": "托—纽— 尼 卡诶拉雷马斯 卡"
+    },
+    {
+      "id": "ja-phrase-cafe-08",
+      "scene": "cafe",
+      "order": 8,
+      "speaker": "店员",
+      "text": "はい、お持ち帰りですか。",
+      "meaning": "可以，要带走吗？",
+      "note": {
+        "split": "はい、|お持ち帰りですか。",
+        "pairs": [
+          "可以",
+          "要带走吗"
+        ],
+        "title": "お持ち帰り",
+        "explanation": "持ち帰る 表示带回去，店员用名词形式询问是否打包。"
+      },
+      "kana": "はい、おもちかえりですか。",
+      "romaji": "Hai, o mochikaeri desu ka?",
+      "soundHint": "哈伊 哦 莫奇卡诶里 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-cafe-09",
+      "scene": "cafe",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "はい、クロワッサンも一つください。",
+      "meaning": "是的，还要一个牛角包。",
+      "note": {
+        "split": "はい、|クロワッサンも一つください。",
+        "pairs": [
+          "是的",
+          "还要一个牛角包"
+        ],
+        "title": "も",
+        "explanation": "も 表示在刚才点的饮品之外还要一样东西。"
+      },
+      "kana": "はい、くろわっさんもひとつください。",
+      "romaji": "Hai, kurowassan mo hitotsu kudasai.",
+      "soundHint": "哈伊 库罗瓦·桑 莫 希托次 库达赛"
+    },
+    {
+      "id": "ja-phrase-cafe-10",
+      "scene": "cafe",
+      "order": 10,
+      "speaker": "店员",
+      "text": "あちらでお受け取りください。",
+      "meaning": "请在那边取餐。",
+      "note": {
+        "split": "あちらで|お受け取り|ください。",
+        "pairs": [
+          "在那边",
+          "取餐",
+          "请"
+        ],
+        "title": "お受け取りください",
+        "explanation": "お 加动词ます形去掉ます，再接ください，礼貌地请客人领取。"
+      },
+      "kana": "あちらでおうけとりください。",
+      "romaji": "Achira de ouketori kudasai.",
+      "soundHint": "阿奇拉 德 哦—凯托里 库达赛"
+    },
+    {
+      "id": "ja-phrase-taxi-01",
+      "scene": "taxi",
+      "order": 1,
+      "speaker": "乘客",
+      "text": "中央駅までお願いします。",
+      "meaning": "请送我去中央车站。",
+      "note": {
+        "split": "中央駅まで|お願いします。",
+        "pairs": [
+          "中央车站",
+          "请送我去"
+        ],
+        "title": "まで",
+        "explanation": "放在车站名后面表示行程终点，出租车里常省略行く。"
+      },
+      "kana": "ちゅうおうえきまでおねがいします。",
+      "romaji": "Chuuou eki made onegai shimasu.",
+      "soundHint": "秋—哦— 诶基 马德 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-taxi-02",
+      "scene": "taxi",
+      "order": 2,
+      "speaker": "司机",
+      "text": "どの入口まで行きますか。",
+      "meaning": "您要去哪个入口？",
+      "note": {
+        "split": "どの入口まで|行きますか。",
+        "pairs": [
+          "哪个入口",
+          "您要去"
+        ],
+        "title": "どの",
+        "explanation": "后面一定要接名词，这里问哪一个入口。"
+      },
+      "kana": "どのいりぐちまでいきますか。",
+      "romaji": "Dono iriguchi made ikimasu ka?",
+      "soundHint": "多诺 伊里古奇 马德 伊基马斯 卡"
+    },
+    {
+      "id": "ja-phrase-taxi-03",
+      "scene": "taxi",
+      "order": 3,
+      "speaker": "乘客",
+      "text": "東口までお願いします。",
+      "meaning": "请去东入口。",
+      "note": {
+        "split": "東口まで|お願いします。",
+        "pairs": [
+          "东入口",
+          "请去"
+        ],
+        "title": "東口",
+        "explanation": "東 表示东，口 在这个词里发生浊化，读作 ぐち。"
+      },
+      "kana": "ひがしぐちまでおねがいします。",
+      "romaji": "Higashiguchi made onegai shimasu.",
+      "soundHint": "希嘎西古奇 马德 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-taxi-04",
+      "scene": "taxi",
+      "order": 4,
+      "speaker": "司机",
+      "text": "今は道が混んでいます。",
+      "meaning": "现在路上很堵。",
+      "note": {
+        "split": "今は|道が混んでいます。",
+        "pairs": [
+          "现在",
+          "路上很堵"
+        ],
+        "title": "混んでいます",
+        "explanation": "混む 变成 混んで 接います，表示目前拥堵的状态。"
+      },
+      "kana": "いまはみちがこんでいます。",
+      "romaji": "Ima wa michi ga konde imasu.",
+      "soundHint": "伊马 瓦 米奇 嘎 空德 伊马斯"
+    },
+    {
+      "id": "ja-phrase-taxi-05",
+      "scene": "taxi",
+      "order": 5,
+      "speaker": "乘客",
+      "text": "どのくらいかかりますか。",
+      "meaning": "大概要多久？",
+      "note": {
+        "split": "どのくらい|かかりますか。",
+        "pairs": [
+          "多久",
+          "大概要"
+        ],
+        "title": "かかる",
+        "explanation": "表示花费时间，问多久可以在前面加 どのくらい。"
+      },
+      "kana": "どのくらいかかりますか。",
+      "romaji": "Dono kurai kakarimasu ka?",
+      "soundHint": "多诺 库来 卡卡里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-taxi-06",
+      "scene": "taxi",
+      "order": 6,
+      "speaker": "司机",
+      "text": "二十分くらいです。",
+      "meaning": "大约二十分钟。",
+      "note": {
+        "split": "二十分|くらいです。",
+        "pairs": [
+          "二十分钟",
+          "大约"
+        ],
+        "title": "くらい",
+        "explanation": "放在表示时长的数量后面，表示大概。"
+      },
+      "kana": "にじゅっぷんくらいです。",
+      "romaji": "Nijuppun kurai desu.",
+      "soundHint": "尼啾·普嗯 库来 德斯"
+    },
+    {
+      "id": "ja-phrase-taxi-07",
+      "scene": "taxi",
+      "order": 7,
+      "speaker": "乘客",
+      "text": "高速道路を使ってください。",
+      "meaning": "请走高速公路。",
+      "note": {
+        "split": "高速道路を|使って|ください。",
+        "pairs": [
+          "高速公路",
+          "走",
+          "请"
+        ],
+        "title": "を使う",
+        "explanation": "用 を 标出所用的道路，接 ください 时用 て 形。"
+      },
+      "kana": "こうそくどうろをつかってください。",
+      "romaji": "Kousoku douro o tsukatte kudasai.",
+      "soundHint": "阔—索库 多—罗 哦 次卡·泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-taxi-08",
+      "scene": "taxi",
+      "order": 8,
+      "speaker": "司机",
+      "text": "この先が駅です。",
+      "meaning": "前面就是车站。",
+      "note": {
+        "split": "この先が|駅です。",
+        "pairs": [
+          "前面",
+          "就是车站"
+        ],
+        "title": "この先",
+        "explanation": "指前方，が 标出接下来要介绍的地点。"
+      },
+      "kana": "このさきがえきです。",
+      "romaji": "Kono saki ga eki desu.",
+      "soundHint": "阔诺 萨基 嘎 诶基 德斯"
+    },
+    {
+      "id": "ja-phrase-taxi-09",
+      "scene": "taxi",
+      "order": 9,
+      "speaker": "乘客",
+      "text": "ここで止めてください。",
+      "meaning": "请在这里停车。",
+      "note": {
+        "split": "ここで|止めて|ください。",
+        "pairs": [
+          "在这里",
+          "停车",
+          "请"
+        ],
+        "title": "で",
+        "explanation": "指出停车这个动作发生的地点。"
+      },
+      "kana": "ここでとめてください。",
+      "romaji": "Koko de tomete kudasai.",
+      "soundHint": "阔阔 德 托梅泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-taxi-10",
+      "scene": "taxi",
+      "order": 10,
+      "speaker": "司机",
+      "text": "車に気をつけてください。",
+      "meaning": "请小心来往车辆。",
+      "note": {
+        "split": "車に|気をつけて|ください。",
+        "pairs": [
+          "来往车辆",
+          "小心",
+          "请"
+        ],
+        "title": "に気をつける",
+        "explanation": "に 前面说要注意的对象，句尾加 ください 表示提醒。"
+      },
+      "kana": "くるまにきをつけてください。",
+      "romaji": "Kuruma ni ki o tsukete kudasai.",
+      "soundHint": "库鲁马 尼 基 哦 次凯泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-clinic-01",
+      "scene": "clinic",
+      "order": 1,
+      "speaker": "患者",
+      "text": "診察の予約をしたいです。",
+      "meaning": "我想预约看诊。",
+      "note": {
+        "split": "診察の予約を|したいです。",
+        "pairs": [
+          "预约看诊",
+          "我想"
+        ],
+        "title": "～たい",
+        "explanation": "する 变成 したい，表示自己想做某事。"
+      },
+      "kana": "しんさつのよやくをしたいです。",
+      "romaji": "Shinsatsu no yoyaku o shitai desu.",
+      "soundHint": "新萨次 诺 哟呀库 哦 西泰 德斯"
+    },
+    {
+      "id": "ja-phrase-clinic-02",
+      "scene": "clinic",
+      "order": 2,
+      "speaker": "医生",
+      "text": "今日の午後は空いていますか。",
+      "meaning": "您今天下午有空吗？",
+      "note": {
+        "split": "今日の午後は|空いていますか。",
+        "pairs": [
+          "今天下午",
+          [
+            "您",
+            "有空吗"
+          ]
+        ],
+        "title": "空いています",
+        "explanation": "读作 あいています，表示时间有空或位置空着。"
+      },
+      "kana": "きょうのごごはあいていますか。",
+      "romaji": "Kyou no gogo wa aite imasu ka?",
+      "soundHint": "巧— 诺 锅锅 瓦 爱泰 伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-clinic-03",
+      "scene": "clinic",
+      "order": 3,
+      "speaker": "患者",
+      "text": "三時なら大丈夫です。",
+      "meaning": "三点可以。",
+      "note": {
+        "split": "三時なら|大丈夫です。",
+        "pairs": [
+          "三点",
+          "可以"
+        ],
+        "title": "なら",
+        "explanation": "在三点这个条件下就可以，用 なら 接在时间之后。"
+      },
+      "kana": "さんじならだいじょうぶです。",
+      "romaji": "Sanji nara daijoubu desu.",
+      "soundHint": "桑吉 纳拉 戴乔—布 德斯"
+    },
+    {
+      "id": "ja-phrase-clinic-04",
+      "scene": "clinic",
+      "order": 4,
+      "speaker": "医生",
+      "text": "どこか具合が悪いですか。",
+      "meaning": "哪里不舒服？",
+      "note": {
+        "split": "どこか|具合が悪いですか。",
+        "pairs": [
+          "哪里",
+          "不舒服"
+        ],
+        "title": "具合が悪い",
+        "explanation": "表示身体不适，どこか 询问是否有某处不舒服。"
+      },
+      "kana": "どこかぐあいがわるいですか。",
+      "romaji": "Doko ka guai ga warui desu ka?",
+      "soundHint": "多阔 卡 古爱 嘎 瓦鲁伊 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-clinic-05",
+      "scene": "clinic",
+      "order": 5,
+      "speaker": "患者",
+      "text": "頭が痛くて、少し熱があります。",
+      "meaning": "我头疼，还有点发烧。",
+      "note": {
+        "split": "頭が痛くて、|少し熱があります。",
+        "pairs": [
+          "我头疼",
+          "还有点发烧"
+        ],
+        "title": "痛くて",
+        "explanation": "い形容词去掉い加くて，用来连接后面的另一个症状。"
+      },
+      "kana": "あたまがいたくて、すこしねつがあります。",
+      "romaji": "Atama ga itakute, sukoshi netsu ga arimasu.",
+      "soundHint": "阿塔马 嘎 伊塔库泰 斯阔西 内次 嘎 阿里马斯"
+    },
+    {
+      "id": "ja-phrase-clinic-06",
+      "scene": "clinic",
+      "order": 6,
+      "speaker": "医生",
+      "text": "いつからですか。",
+      "meaning": "是什么时候开始的？",
+      "note": {
+        "split": "いつから|ですか。",
+        "pairs": [
+          "什么时候",
+          [
+            "是",
+            "开始的"
+          ]
+        ],
+        "title": "いつから",
+        "explanation": "いつ 问时间，から 标明从那时开始。"
+      },
+      "kana": "いつからですか。",
+      "romaji": "Itsu kara desu ka?",
+      "soundHint": "伊次 卡拉 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-clinic-07",
+      "scene": "clinic",
+      "order": 7,
+      "speaker": "患者",
+      "text": "昨日の夜からです。",
+      "meaning": "从昨天晚上开始。",
+      "note": {
+        "split": "昨日の夜|からです。",
+        "pairs": [
+          "昨天晚上",
+          [
+            "从",
+            "开始"
+          ]
+        ],
+        "title": "昨日の夜",
+        "explanation": "用 の 把昨天和夜晚连起来，から 放在整个时间之后。"
+      },
+      "kana": "きのうのよるからです。",
+      "romaji": "Kinou no yoru kara desu.",
+      "soundHint": "基诺— 诺 哟鲁 卡拉 德斯"
+    },
+    {
+      "id": "ja-phrase-clinic-08",
+      "scene": "clinic",
+      "order": 8,
+      "speaker": "医生",
+      "text": "口を開けてください。",
+      "meaning": "请张开嘴。",
+      "note": {
+        "split": "口を開けて|ください。",
+        "pairs": [
+          "张开嘴",
+          "请"
+        ],
+        "title": "開けて",
+        "explanation": "開ける 去掉 る 加 て，接 ください 表示请求。"
+      },
+      "kana": "くちをあけてください。",
+      "romaji": "Kuchi o akete kudasai.",
+      "soundHint": "库奇 哦 阿凯泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-clinic-09",
+      "scene": "clinic",
+      "order": 9,
+      "speaker": "患者",
+      "text": "どこで薬をもらえますか。",
+      "meaning": "我在哪里拿药？",
+      "note": {
+        "split": "どこで|薬をもらえますか。",
+        "pairs": [
+          "在哪里",
+          [
+            "我",
+            "拿药"
+          ]
+        ],
+        "title": "もらえますか",
+        "explanation": "もらう 表示领取，可能形式用来询问能否拿到。"
+      },
+      "kana": "どこでくすりをもらえますか。",
+      "romaji": "Doko de kusuri o moraemasu ka?",
+      "soundHint": "多阔 德 库苏里 哦 莫拉诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-clinic-10",
+      "scene": "clinic",
+      "order": 10,
+      "speaker": "医生",
+      "text": "薬局は一階です。",
+      "meaning": "药房在一楼。",
+      "note": {
+        "split": "薬局は|一階|です。",
+        "pairs": [
+          "药房",
+          "一楼",
+          "在"
+        ],
+        "title": "一階",
+        "explanation": "数楼层的量词是 階，一楼要读 いっかい。"
+      },
+      "kana": "やっきょくはいっかいです。",
+      "romaji": "Yakkyoku wa ikkai desu.",
+      "soundHint": "呀·巧库 瓦 伊·凯 德斯"
+    },
+    {
+      "id": "ja-phrase-phone-01",
+      "scene": "phone",
+      "order": 1,
+      "speaker": "来电人",
+      "text": "もしもし、田中さんはいらっしゃいますか。",
+      "meaning": "您好，我想找田中先生。",
+      "note": {
+        "split": "もしもし、|田中さんは|いらっしゃいますか。",
+        "pairs": [
+          "您好",
+          "田中先生",
+          "我想找"
+        ],
+        "title": "いらっしゃいますか",
+        "explanation": "用 いる 的尊敬说法确认对方是否在。"
+      },
+      "kana": "もしもし、たなかさんはいらっしゃいますか。",
+      "romaji": "Moshimoshi, Tanaka san wa irasshaimasu ka?",
+      "soundHint": "莫西莫西 塔纳卡 三 瓦 伊拉·夏伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-phone-02",
+      "scene": "phone",
+      "order": 2,
+      "speaker": "接听人",
+      "text": "失礼ですが、どちら様ですか。",
+      "meaning": "请问您是哪位？",
+      "note": {
+        "split": "失礼ですが、|どちら様ですか。",
+        "pairs": [
+          "请问",
+          "您是哪位"
+        ],
+        "title": "どちら様",
+        "explanation": "电话中用这个说法礼貌询问来电人身份。"
+      },
+      "kana": "しつれいですが、どちらさまですか。",
+      "romaji": "Shitsurei desu ga, dochirasama desu ka?",
+      "soundHint": "西次雷— 德斯 嘎 多奇拉萨马 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-phone-03",
+      "scene": "phone",
+      "order": 3,
+      "speaker": "来电人",
+      "text": "東京支店の小林です。",
+      "meaning": "我是小林，来自东京分公司。",
+      "note": {
+        "split": "東京支店の|小林|です。",
+        "pairs": [
+          "来自东京分公司",
+          "小林",
+          "我是"
+        ],
+        "title": "所属 + の + 姓名",
+        "explanation": "日语中先说所属的单位，再说自己的姓名。"
+      },
+      "kana": "とうきょうしてんのこばやしです。",
+      "romaji": "Toukyou shiten no Kobayashi desu.",
+      "soundHint": "托—巧— 西天 诺 阔巴呀西 德斯"
+    },
+    {
+      "id": "ja-phrase-phone-04",
+      "scene": "phone",
+      "order": 4,
+      "speaker": "接听人",
+      "text": "田中は会議中です。",
+      "meaning": "他正在开会。",
+      "note": {
+        "split": "田中は|会議中です。",
+        "pairs": [
+          "他",
+          "正在开会"
+        ],
+        "title": "中",
+        "explanation": "接在 会議 后读 ちゅう，表示会议正在进行。"
+      },
+      "kana": "たなかはかいぎちゅうです。",
+      "romaji": "Tanaka wa kaigichuu desu.",
+      "soundHint": "塔纳卡 瓦 凯吉秋— 德斯"
+    },
+    {
+      "id": "ja-phrase-phone-05",
+      "scene": "phone",
+      "order": 5,
+      "speaker": "来电人",
+      "text": "伝言をお願いできますか。",
+      "meaning": "我能留个言吗？",
+      "note": {
+        "split": "伝言を|お願いできますか。",
+        "pairs": [
+          "留个言",
+          [
+            "我能",
+            "吗"
+          ]
+        ],
+        "title": "お願いできますか",
+        "explanation": "委婉地问是否可以拜托对方做一件事。"
+      },
+      "kana": "でんごんをおねがいできますか。",
+      "romaji": "Dengon o onegai dekimasu ka?",
+      "soundHint": "电锅嗯 哦 哦内盖 德基马斯 卡"
+    },
+    {
+      "id": "ja-phrase-phone-06",
+      "scene": "phone",
+      "order": 6,
+      "speaker": "接听人",
+      "text": "はい、どうぞ。",
+      "meaning": "当然，请说。",
+      "note": {
+        "split": "はい、|どうぞ。",
+        "pairs": [
+          "当然",
+          "请说"
+        ],
+        "title": "どうぞ",
+        "explanation": "表示请对方说，省去了双方都明白的动作。"
+      },
+      "kana": "はい、どうぞ。",
+      "romaji": "Hai, douzo.",
+      "soundHint": "哈伊 多—佐"
+    },
+    {
+      "id": "ja-phrase-phone-07",
+      "scene": "phone",
+      "order": 7,
+      "speaker": "来电人",
+      "text": "折り返し電話するように伝えてください。",
+      "meaning": "请让他给我回电话。",
+      "note": {
+        "split": "折り返し電話するように|伝えてください。",
+        "pairs": [
+          "给我回电话",
+          "请让他"
+        ],
+        "title": "ように伝える",
+        "explanation": "把希望对方做的事放在 ように 前，再请人转达。"
+      },
+      "kana": "おりかえしでんわするようにつたえてください。",
+      "romaji": "Orikaeshi denwa suru you ni tsutaete kudasai.",
+      "soundHint": "哦里卡诶西 电瓦 苏鲁 哟— 尼 次塔诶泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-phone-08",
+      "scene": "phone",
+      "order": 8,
+      "speaker": "接听人",
+      "text": "お客様の電話番号を教えてください。",
+      "meaning": "您的电话号码是多少？",
+      "note": {
+        "split": "お客様の|電話番号を|教えてください。",
+        "pairs": [
+          "您的",
+          "电话号码",
+          "是多少"
+        ],
+        "title": "教えてください",
+        "explanation": "请对方告知某项信息时，信息后面用 を。"
+      },
+      "kana": "おきゃくさまのでんわばんごうをおしえてください。",
+      "romaji": "Okyakusama no denwabangou o oshiete kudasai.",
+      "soundHint": "哦恰库萨马 诺 电瓦班锅— 哦 哦西诶泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-phone-09",
+      "scene": "phone",
+      "order": 9,
+      "speaker": "来电人",
+      "text": "メッセージを送ります。",
+      "meaning": "我会发短信给您。",
+      "note": {
+        "split": "メッセージを|送ります。",
+        "pairs": [
+          "发短信给您",
+          "我会"
+        ],
+        "title": "送ります",
+        "explanation": "这是 送る 的礼貌形式，听话人清楚收件人时可以省略。"
+      },
+      "kana": "めっせーじをおくります。",
+      "romaji": "Messeeji o okurimasu.",
+      "soundHint": "梅·赛—吉 哦 哦库里马斯"
+    },
+    {
+      "id": "ja-phrase-phone-10",
+      "scene": "phone",
+      "order": 10,
+      "speaker": "接听人",
+      "text": "わかりました。伝えておきます。",
+      "meaning": "好的，我会转告他。",
+      "note": {
+        "split": "わかりました。|伝えておきます。",
+        "pairs": [
+          "好的",
+          "我会转告他"
+        ],
+        "title": "～ておきます",
+        "explanation": "表示先做好某事，这里表示会把话转达好。"
+      },
+      "kana": "わかりました。つたえておきます。",
+      "romaji": "Wakarimashita. Tsutaete okimasu.",
+      "soundHint": "瓦卡里马西塔 次塔诶泰 哦基马斯"
+    },
+    {
+      "id": "ja-phrase-library-01",
+      "scene": "library",
+      "order": 1,
+      "speaker": "读者",
+      "text": "図書カードを作りたいです。",
+      "meaning": "我想办张借书证。",
+      "note": {
+        "split": "図書カードを|作りたいです。",
+        "pairs": [
+          "办张借书证",
+          "我想"
+        ],
+        "title": "作りたい",
+        "explanation": "把 作ります 的 ます 换成 たい，表示想办理。"
+      },
+      "kana": "としょかーどをつくりたいです。",
+      "romaji": "Tosho kaado o tsukuritai desu.",
+      "soundHint": "托肖 卡—多 哦 次库里泰 德斯"
+    },
+    {
+      "id": "ja-phrase-library-02",
+      "scene": "library",
+      "order": 2,
+      "speaker": "管理员",
+      "text": "身分証を見せてください。",
+      "meaning": "请出示身份证件。",
+      "note": {
+        "split": "身分証を|見せて|ください。",
+        "pairs": [
+          "身份证件",
+          "出示",
+          "请"
+        ],
+        "title": "見せる",
+        "explanation": "表示让别人看，前面用 を 标记出示的东西。"
+      },
+      "kana": "みぶんしょうをみせてください。",
+      "romaji": "Mibun shou o misete kudasai.",
+      "soundHint": "米布恩 肖— 哦 米赛泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-library-03",
+      "scene": "library",
+      "order": 3,
+      "speaker": "读者",
+      "text": "子どもの本はどこですか。",
+      "meaning": "儿童读物在哪里？",
+      "note": {
+        "split": "子どもの本は|どこですか。",
+        "pairs": [
+          "儿童读物",
+          "在哪里"
+        ],
+        "title": "の",
+        "explanation": "把 子ども 和 本 连起来，表示给孩子看的书。"
+      },
+      "kana": "こどものほんはどこですか。",
+      "romaji": "Kodomo no hon wa doko desu ka?",
+      "soundHint": "阔多莫 诺 洪 瓦 多阔 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-library-04",
+      "scene": "library",
+      "order": 4,
+      "speaker": "管理员",
+      "text": "二階にあります。",
+      "meaning": "在二楼。",
+      "note": {
+        "split": "二階に|あります。",
+        "pairs": [
+          "二楼",
+          "在"
+        ],
+        "title": "にあります",
+        "explanation": "在 に 前面放地点，说明物品在哪里。"
+      },
+      "kana": "にかいにあります。",
+      "romaji": "Nikai ni arimasu.",
+      "soundHint": "尼凯 尼 阿里马斯"
+    },
+    {
+      "id": "ja-phrase-library-05",
+      "scene": "library",
+      "order": 5,
+      "speaker": "读者",
+      "text": "一度に本を何冊借りられますか。",
+      "meaning": "我一次能借几本书？",
+      "note": {
+        "split": "一度に|本を何冊|借りられますか。",
+        "pairs": [
+          "一次",
+          "几本书",
+          [
+            "我",
+            "能借"
+          ]
+        ],
+        "title": "何冊",
+        "explanation": "数书用 冊，问能借几本用 何冊 和可能形式。"
+      },
+      "kana": "いちどにほんをなんさつかりられますか。",
+      "romaji": "Ichido ni hon o nansatsu kariraremasu ka?",
+      "soundHint": "伊奇多 尼 洪 哦 纳嗯萨次 卡里拉雷马斯 卡"
+    },
+    {
+      "id": "ja-phrase-library-06",
+      "scene": "library",
+      "order": 6,
+      "speaker": "管理员",
+      "text": "五冊まで借りられます。",
+      "meaning": "最多可以借五本。",
+      "note": {
+        "split": "五冊|まで|借りられます。",
+        "pairs": [
+          "五本",
+          "最多",
+          "可以借"
+        ],
+        "title": "まで",
+        "explanation": "数量后接 まで 表示最多到这个数量。"
+      },
+      "kana": "ごさつまでかりられます。",
+      "romaji": "Gosatsu made kariraremasu.",
+      "soundHint": "锅萨次 马德 卡里拉雷马斯"
+    },
+    {
+      "id": "ja-phrase-library-07",
+      "scene": "library",
+      "order": 7,
+      "speaker": "读者",
+      "text": "この本の返却期限はいつですか。",
+      "meaning": "这些书什么时候到期？",
+      "note": {
+        "split": "この本の|返却期限は|いつですか。",
+        "pairs": [
+          "这些书",
+          "到期",
+          "什么时候"
+        ],
+        "title": "返却期限",
+        "explanation": "归还期限用 返却期限，询问日期用 いつですか。"
+      },
+      "kana": "このほんのへんきゃくきげんはいつですか。",
+      "romaji": "Kono hon no henkyaku kigen wa itsu desu ka?",
+      "soundHint": "阔诺 洪 诺 黑嗯恰库 基根 瓦 伊次 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-library-08",
+      "scene": "library",
+      "order": 8,
+      "speaker": "管理员",
+      "text": "来週の水曜日より前に返してください。",
+      "meaning": "请在下周三之前还书。",
+      "note": {
+        "split": "来週の水曜日より前に|返して|ください。",
+        "pairs": [
+          "在下周三之前",
+          "还书",
+          "请"
+        ],
+        "title": "より前に",
+        "explanation": "放在日期后表示早于这一天，返す 是归还。"
+      },
+      "kana": "らいしゅうのすいようびよりまえにかえしてください。",
+      "romaji": "Raishuu no suiyoubi yori mae ni kaeshite kudasai.",
+      "soundHint": "来咻— 诺 苏伊哟—比 哟里 马诶 尼 卡诶西泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-library-09",
+      "scene": "library",
+      "order": 9,
+      "speaker": "读者",
+      "text": "オンラインで延長できますか。",
+      "meaning": "我可以在线续借吗？",
+      "note": {
+        "split": "オンラインで|延長できますか。",
+        "pairs": [
+          "在线续借",
+          [
+            "我可以",
+            "吗"
+          ]
+        ],
+        "title": "できますか",
+        "explanation": "用名词 延長 加 できますか 询问能否延长时间。"
+      },
+      "kana": "おんらいんでえんちょうできますか。",
+      "romaji": "Onrain de enchou dekimasu ka?",
+      "soundHint": "翁来嗯 德 恩巧— 德基马斯 卡"
+    },
+    {
+      "id": "ja-phrase-library-10",
+      "scene": "library",
+      "order": 10,
+      "speaker": "管理员",
+      "text": "はい、ご自分のアカウントにログインしてください。",
+      "meaning": "可以，请登录您的账户。",
+      "note": {
+        "split": "はい、|ご自分のアカウントに|ログインしてください。",
+        "pairs": [
+          "可以",
+          "您的账户",
+          "请登录"
+        ],
+        "title": "に",
+        "explanation": "标出登录的目标，ログインする 接请求时变成 ログインしてください。"
+      },
+      "kana": "はい、ごじぶんのあかうんとにろぐいんしてください。",
+      "romaji": "Hai, go jibun no akaunto ni roguin shite kudasai.",
+      "soundHint": "哈伊 锅 吉布恩 诺 阿卡温托 尼 罗古因 西泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-weather-01",
+      "scene": "weather",
+      "order": 1,
+      "speaker": "你",
+      "text": "明日の天気はどうですか。",
+      "meaning": "明天天气怎么样？",
+      "note": {
+        "split": "明日の|天気は|どうですか。",
+        "pairs": [
+          "明天",
+          "天气",
+          "怎么样"
+        ],
+        "title": "明日の",
+        "explanation": "在时间名词后加 の，可以修饰后面的 天気。"
+      },
+      "kana": "あしたのてんきはどうですか。",
+      "romaji": "Ashita no tenki wa dou desu ka?",
+      "soundHint": "阿西塔 诺 天基 瓦 多— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-weather-02",
+      "scene": "weather",
+      "order": 2,
+      "speaker": "朋友",
+      "text": "朝は雨が降るかもしれません。",
+      "meaning": "早上可能会下雨。",
+      "note": {
+        "split": "朝は|雨が降るかもしれません。",
+        "pairs": [
+          "早上",
+          "可能会下雨"
+        ],
+        "title": "かもしれません",
+        "explanation": "接在动词普通形后，表示可能会发生。"
+      },
+      "kana": "あさはあめがふるかもしれません。",
+      "romaji": "Asa wa ame ga furu kamo shiremasen.",
+      "soundHint": "阿萨 瓦 阿梅 嘎 夫鲁 卡莫 西雷马森"
+    },
+    {
+      "id": "ja-phrase-weather-03",
+      "scene": "weather",
+      "order": 3,
+      "speaker": "你",
+      "text": "傘を持っていったほうがいいですか。",
+      "meaning": "我应该带伞吗？",
+      "note": {
+        "split": "傘を持っていった|ほうがいいですか。",
+        "pairs": [
+          "带伞",
+          [
+            "我应该",
+            "吗"
+          ]
+        ],
+        "title": "～たほうがいい",
+        "explanation": "动词用た形再接这个结构，询问这样做是否更好。"
+      },
+      "kana": "かさをもっていったほうがいいですか。",
+      "romaji": "Kasa o motte itta hou ga ii desu ka?",
+      "soundHint": "卡萨 哦 莫·泰 伊·塔 霍— 嘎 伊— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-weather-04",
+      "scene": "weather",
+      "order": 4,
+      "speaker": "朋友",
+      "text": "そうですね、風も強くなりそうです。",
+      "meaning": "带上吧，风也会很大。",
+      "note": {
+        "split": "そうですね、|風も強くなりそうです。",
+        "pairs": [
+          "带上吧",
+          "风也会很大"
+        ],
+        "title": "～そうです",
+        "explanation": "接在动词ます形去掉ます后表示看起来要发生。"
+      },
+      "kana": "そうですね、かぜもつよくなりそうです。",
+      "romaji": "Soudesune, kaze mo tsuyoku nari sou desu.",
+      "soundHint": "索—德苏内 卡泽 莫 次哟库 纳里 索— 德斯"
+    },
+    {
+      "id": "ja-phrase-weather-05",
+      "scene": "weather",
+      "order": 5,
+      "speaker": "你",
+      "text": "今は何度ですか。",
+      "meaning": "现在几度？",
+      "note": {
+        "split": "今は|何度ですか。",
+        "pairs": [
+          "现在",
+          "几度"
+        ],
+        "title": "何度",
+        "explanation": "度 在这里表示温度，何度 读 なんど。"
+      },
+      "kana": "いまはなんどですか。",
+      "romaji": "Ima wa nando desu ka?",
+      "soundHint": "伊马 瓦 纳嗯多 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-weather-06",
+      "scene": "weather",
+      "order": 6,
+      "speaker": "朋友",
+      "text": "八度しかありません。",
+      "meaning": "只有八度。",
+      "note": {
+        "split": "八度|しかありません。",
+        "pairs": [
+          "八度",
+          "只有"
+        ],
+        "title": "しか～ない",
+        "explanation": "数量后用 しか 搭配否定形式，表示只有这么多。"
+      },
+      "kana": "はちどしかありません。",
+      "romaji": "Hachido shika arimasen.",
+      "soundHint": "哈奇多 西卡 阿里马森"
+    },
+    {
+      "id": "ja-phrase-weather-07",
+      "scene": "weather",
+      "order": 7,
+      "speaker": "你",
+      "text": "厚いコートを着ていきます。",
+      "meaning": "我会穿上厚外套。",
+      "note": {
+        "split": "厚いコートを|着て|いきます。",
+        "pairs": [
+          "厚外套",
+          "穿上",
+          "我会"
+        ],
+        "title": "着ていく",
+        "explanation": "穿上衣服再出门，两个动作通过 て 连接。"
+      },
+      "kana": "あついこーとをきていきます。",
+      "romaji": "Atsui kooto o kite ikimasu.",
+      "soundHint": "阿次伊 阔—托 哦 基泰 伊基马斯"
+    },
+    {
+      "id": "ja-phrase-weather-08",
+      "scene": "weather",
+      "order": 8,
+      "speaker": "朋友",
+      "text": "午後は晴れるでしょう。",
+      "meaning": "下午应该会放晴。",
+      "note": {
+        "split": "午後は|晴れるでしょう。",
+        "pairs": [
+          "下午",
+          "应该会放晴"
+        ],
+        "title": "でしょう",
+        "explanation": "放在动词普通形后面，表达对天气的推测。"
+      },
+      "kana": "ごごははれるでしょう。",
+      "romaji": "Gogo wa hareru deshou.",
+      "soundHint": "锅锅 瓦 哈雷鲁 德肖—"
+    },
+    {
+      "id": "ja-phrase-weather-09",
+      "scene": "weather",
+      "order": 9,
+      "speaker": "你",
+      "text": "では、少し遅く出かけましょう。",
+      "meaning": "那我们晚点出门吧。",
+      "note": {
+        "split": "では、|少し遅く|出かけましょう。",
+        "pairs": [
+          "那我们",
+          "晚点",
+          "出门吧"
+        ],
+        "title": "～ましょう",
+        "explanation": "把 出かけます 的 ます 换成 ましょう，邀请对方一起出门。"
+      },
+      "kana": "では、すこしおそくでかけましょう。",
+      "romaji": "Dewa, sukoshi osoku dekakemashou.",
+      "soundHint": "德瓦 斯阔西 哦索库 德卡凯马肖—"
+    },
+    {
+      "id": "ja-phrase-weather-10",
+      "scene": "weather",
+      "order": 10,
+      "speaker": "朋友",
+      "text": "はい、お昼の後で会いましょう。",
+      "meaning": "好，午饭后见。",
+      "note": {
+        "split": "はい、|お昼の後で|会いましょう。",
+        "pairs": [
+          "好",
+          "午饭后",
+          "见"
+        ],
+        "title": "名词 + の後で",
+        "explanation": "把作为时间参照的事情放在 の後で 前面。"
+      },
+      "kana": "はい、おひるのあとであいましょう。",
+      "romaji": "Hai, ohiru no ato de aimashou.",
+      "soundHint": "哈伊 哦希鲁 诺 阿托 德 爱马肖—"
+    },
+    {
+      "id": "ja-phrase-office-01",
+      "scene": "office",
+      "order": 1,
+      "speaker": "你",
+      "text": "会議は何時に始まりますか。",
+      "meaning": "会议几点开始？",
+      "note": {
+        "split": "会議は|何時に|始まりますか。",
+        "pairs": [
+          "会议",
+          "几点",
+          "开始"
+        ],
+        "title": "何時に",
+        "explanation": "问具体几点开始，在时间后加 に。"
+      },
+      "kana": "かいぎはなんじにはじまりますか。",
+      "romaji": "Kaigi wa nanji ni hajimarimasu ka?",
+      "soundHint": "凯吉 瓦 纳嗯吉 尼 哈吉马里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-office-02",
+      "scene": "office",
+      "order": 2,
+      "speaker": "同事",
+      "text": "十時に始まる予定でした。",
+      "meaning": "原定十点开始。",
+      "note": {
+        "split": "十時に|始まる|予定でした。",
+        "pairs": [
+          "十点",
+          "开始",
+          "原定"
+        ],
+        "title": "予定でした",
+        "explanation": "动词原形放在 予定 前，加 でした 表示原来的计划。"
+      },
+      "kana": "じゅうじにはじまるよていでした。",
+      "romaji": "Juuji ni hajimaru yotei deshita.",
+      "soundHint": "啾—吉 尼 哈吉马鲁 哟泰— 德西塔"
+    },
+    {
+      "id": "ja-phrase-office-03",
+      "scene": "office",
+      "order": 3,
+      "speaker": "你",
+      "text": "十一時に変更できますか。",
+      "meaning": "能改到十一点吗？",
+      "note": {
+        "split": "十一時に|変更できますか。",
+        "pairs": [
+          "十一点",
+          [
+            "能改到",
+            "吗"
+          ]
+        ],
+        "title": "に変更する",
+        "explanation": "に 表示变更后的时间，できますか 用来征求意见。"
+      },
+      "kana": "じゅういちじにへんこうできますか。",
+      "romaji": "Juuichiji ni henkou dekimasu ka?",
+      "soundHint": "啾—伊奇吉 尼 黑嗯阔— 德基马斯 卡"
+    },
+    {
+      "id": "ja-phrase-office-04",
+      "scene": "office",
+      "order": 4,
+      "speaker": "同事",
+      "text": "十一時なら空いています。",
+      "meaning": "我十一点有空。",
+      "note": {
+        "split": "十一時なら|空いています。",
+        "pairs": [
+          "十一点",
+          [
+            "我",
+            "有空"
+          ]
+        ],
+        "title": "なら",
+        "explanation": "在时间后面加 なら，表示如果是这个时间就可以。"
+      },
+      "kana": "じゅういちじならあいています。",
+      "romaji": "Juuichiji nara aite imasu.",
+      "soundHint": "啾—伊奇吉 纳拉 爱泰 伊马斯"
+    },
+    {
+      "id": "ja-phrase-office-05",
+      "scene": "office",
+      "order": 5,
+      "speaker": "你",
+      "text": "リンクを送ってもらえますか。",
+      "meaning": "你能把链接发给我吗？",
+      "note": {
+        "split": "リンクを送って|もらえますか。",
+        "pairs": [
+          "把链接发给我",
+          [
+            "你能",
+            "吗"
+          ]
+        ],
+        "title": "～てもらえますか",
+        "explanation": "在 送って 后接这个说法，表示能否请你发给我。"
+      },
+      "kana": "りんくをおくってもらえますか。",
+      "romaji": "Rinku o okutte moraemasu ka?",
+      "soundHint": "林库 哦 哦库·泰 莫拉诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-office-06",
+      "scene": "office",
+      "order": 6,
+      "speaker": "同事",
+      "text": "たった今、グループに送りました。",
+      "meaning": "我刚刚发到群里了。",
+      "note": {
+        "split": "たった今、|グループに送りました。",
+        "pairs": [
+          "刚刚",
+          [
+            "我",
+            "发到群里了"
+          ]
+        ],
+        "title": "たった今",
+        "explanation": "强调就在刚才，后面的动词用礼貌过去式。"
+      },
+      "kana": "たったいま、ぐるーぷにおくりました。",
+      "romaji": "Tattaima, guruupu ni okurimashita.",
+      "soundHint": "塔·泰马 古鲁—普 尼 哦库里马西塔"
+    },
+    {
+      "id": "ja-phrase-office-07",
+      "scene": "office",
+      "order": 7,
+      "speaker": "你",
+      "text": "皆さん、私の画面が見えますか。",
+      "meaning": "大家能看到我的屏幕吗？",
+      "note": {
+        "split": "皆さん、|私の画面が|見えますか。",
+        "pairs": [
+          "大家",
+          "我的屏幕吗",
+          "能看到"
+        ],
+        "title": "見える",
+        "explanation": "自然地看得见用 見える，看到的内容用 が 标出。"
+      },
+      "kana": "みなさん、わたしのがめんがみえますか。",
+      "romaji": "Minasan, watashi no gamen ga miemasu ka?",
+      "soundHint": "米纳桑 瓦塔西 诺 嘎面 嘎 米诶马斯 卡"
+    },
+    {
+      "id": "ja-phrase-office-08",
+      "scene": "office",
+      "order": 8,
+      "speaker": "同事",
+      "text": "はい、でも字が小さすぎます。",
+      "meaning": "可以，但字太小了。",
+      "note": {
+        "split": "はい、|でも字が|小さすぎます。",
+        "pairs": [
+          "可以",
+          "但字",
+          "太小了"
+        ],
+        "title": "～すぎます",
+        "explanation": "小さい 去掉 い 再接 すぎます，表示过小。"
+      },
+      "kana": "はい、でもじがちいさすぎます。",
+      "romaji": "Hai, demo ji ga chiisa sugimasu.",
+      "soundHint": "哈伊 德莫 吉 嘎 奇—萨 苏吉马斯"
+    },
+    {
+      "id": "ja-phrase-office-09",
+      "scene": "office",
+      "order": 9,
+      "speaker": "你",
+      "text": "少し拡大しますね。",
+      "meaning": "我来放大一点。",
+      "note": {
+        "split": "少し拡大|しますね。",
+        "pairs": [
+          "放大一点",
+          "我来"
+        ],
+        "title": "ね",
+        "explanation": "这里的 ね 用来提示对方接下来自己要做的事。"
+      },
+      "kana": "すこしかくだいしますね。",
+      "romaji": "Sukoshi kakudai shimasu ne.",
+      "soundHint": "斯阔西 卡库戴 西马斯 内"
+    },
+    {
+      "id": "ja-phrase-office-10",
+      "scene": "office",
+      "order": 10,
+      "speaker": "同事",
+      "text": "私が議事録を取ります。",
+      "meaning": "我来记会议记录。",
+      "note": {
+        "split": "私が|議事録を取ります。",
+        "pairs": [
+          "我来",
+          "记会议记录"
+        ],
+        "title": "私が",
+        "explanation": "用 が 强调由谁来负责，議事録 是会议记录。"
+      },
+      "kana": "わたしがぎじろくをとります。",
+      "romaji": "Watashi ga gijiroku o torimasu.",
+      "soundHint": "瓦塔西 嘎 吉吉罗库 哦 托里马斯"
+    },
+    {
+      "id": "ja-phrase-lost-01",
+      "scene": "lost",
+      "order": 1,
+      "speaker": "失主",
+      "text": "財布をなくしました。",
+      "meaning": "我弄丢了钱包。",
+      "note": {
+        "split": "財布を|なくしました。",
+        "pairs": [
+          "钱包",
+          "我弄丢了"
+        ],
+        "title": "なくしました",
+        "explanation": "なくす 表示把东西弄丢，用 を 指出丢了什么。"
+      },
+      "kana": "さいふをなくしました。",
+      "romaji": "Saifu o nakushimashita.",
+      "soundHint": "赛夫 哦 纳库西马西塔"
+    },
+    {
+      "id": "ja-phrase-lost-02",
+      "scene": "lost",
+      "order": 2,
+      "speaker": "工作人员",
+      "text": "最後にどこで見ましたか。",
+      "meaning": "您最后一次在哪里见过它？",
+      "note": {
+        "split": "最後に|どこで|見ましたか。",
+        "pairs": [
+          "最后一次",
+          "在哪里",
+          [
+            "您",
+            "见过它"
+          ]
+        ],
+        "title": "最後に",
+        "explanation": "先说明最后一次，再用 どこで 问动作发生的地点。"
+      },
+      "kana": "さいごにどこでみましたか。",
+      "romaji": "Saigo ni doko de mimashita ka?",
+      "soundHint": "赛锅 尼 多阔 德 米马西塔 卡"
+    },
+    {
+      "id": "ja-phrase-lost-03",
+      "scene": "lost",
+      "order": 3,
+      "speaker": "失主",
+      "text": "バスの中だったと思います。",
+      "meaning": "我想是在公交车上。",
+      "note": {
+        "split": "バスの中だった|と思います。",
+        "pairs": [
+          "是在公交车上",
+          "我想"
+        ],
+        "title": "と思います",
+        "explanation": "把推测放在 と 前，だった 表示过去的情况。"
+      },
+      "kana": "ばすのなかだったとおもいます。",
+      "romaji": "Basu no naka datta to omoimasu.",
+      "soundHint": "巴斯 诺 纳卡 达·塔 托 哦莫伊马斯"
+    },
+    {
+      "id": "ja-phrase-lost-04",
+      "scene": "lost",
+      "order": 4,
+      "speaker": "工作人员",
+      "text": "何色ですか。",
+      "meaning": "它是什么颜色的？",
+      "note": {
+        "split": "何色|ですか。",
+        "pairs": [
+          "什么颜色的",
+          "它是"
+        ],
+        "title": "何色",
+        "explanation": "问颜色读作 なにいろ，已知物品时可省略话题。"
+      },
+      "kana": "なにいろですか。",
+      "romaji": "Naniiro desu ka?",
+      "soundHint": "纳尼—罗 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-lost-05",
+      "scene": "lost",
+      "order": 5,
+      "speaker": "失主",
+      "text": "黒くて、赤いひもが付いています。",
+      "meaning": "是黑色的，有一条红色的带子。",
+      "note": {
+        "split": "黒くて、|赤いひもが付いています。",
+        "pairs": [
+          "是黑色的",
+          "有一条红色的带子"
+        ],
+        "title": "黒くて",
+        "explanation": "黒い 去掉 い 加 くて，把颜色和后面的特征连起来。"
+      },
+      "kana": "くろくて、あかいひもがついています。",
+      "romaji": "Kurokute, akai himo ga tsuite imasu.",
+      "soundHint": "库罗库泰 阿凯 希莫 嘎 次伊泰 伊马斯"
+    },
+    {
+      "id": "ja-phrase-lost-06",
+      "scene": "lost",
+      "order": 6,
+      "speaker": "工作人员",
+      "text": "中には何が入っていますか。",
+      "meaning": "里面有什么？",
+      "note": {
+        "split": "中には|何が入っていますか。",
+        "pairs": [
+          "里面",
+          "有什么"
+        ],
+        "title": "中には",
+        "explanation": "に 提示位置，は 把里面作为询问的话题。"
+      },
+      "kana": "なかにはなにがはいっていますか。",
+      "romaji": "Naka ni wa nani ga haitte imasu ka?",
+      "soundHint": "纳卡 尼 瓦 纳尼 嘎 海·泰 伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-lost-07",
+      "scene": "lost",
+      "order": 7,
+      "speaker": "失主",
+      "text": "カードが二枚と写真が一枚あります。",
+      "meaning": "有两张卡和一张照片。",
+      "note": {
+        "split": "カードが二枚と|写真が一枚|あります。",
+        "pairs": [
+          "两张卡",
+          "和一张照片",
+          "有"
+        ],
+        "title": "枚",
+        "explanation": "卡和照片等薄片用 枚，数量放在名词之后。"
+      },
+      "kana": "かーどがにまいとしゃしんがいちまいあります。",
+      "romaji": "Kaado ga nimai to shashin ga ichimai arimasu.",
+      "soundHint": "卡—多 嘎 尼迈 托 夏新 嘎 伊奇迈 阿里马斯"
+    },
+    {
+      "id": "ja-phrase-lost-08",
+      "scene": "lost",
+      "order": 8,
+      "speaker": "工作人员",
+      "text": "こちらがお客様の財布ですか。",
+      "meaning": "这是您的钱包吗？",
+      "note": {
+        "split": "こちらが|お客様の財布ですか。",
+        "pairs": [
+          "这是",
+          "您的钱包吗"
+        ],
+        "title": "こちら",
+        "explanation": "比 これ 更礼貌地指面前的东西，か 表示提问。"
+      },
+      "kana": "こちらがおきゃくさまのさいふですか。",
+      "romaji": "Kochira ga okyakusama no saifu desu ka?",
+      "soundHint": "阔奇拉 嘎 哦恰库萨马 诺 赛夫 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-lost-09",
+      "scene": "lost",
+      "order": 9,
+      "speaker": "失主",
+      "text": "はい、私のです。",
+      "meaning": "是的，就是我的！",
+      "note": {
+        "split": "はい、|私のです。",
+        "pairs": [
+          "是的",
+          "就是我的"
+        ],
+        "title": "私の",
+        "explanation": "这里的 の 可以代替前面出现过的钱包。"
+      },
+      "kana": "はい、わたしのです。",
+      "romaji": "Hai, watashi no desu.",
+      "soundHint": "哈伊 瓦塔西 诺 德斯"
+    },
+    {
+      "id": "ja-phrase-lost-10",
+      "scene": "lost",
+      "order": 10,
+      "speaker": "工作人员",
+      "text": "こちらに署名してください。",
+      "meaning": "请在这里签名。",
+      "note": {
+        "split": "こちらに|署名して|ください。",
+        "pairs": [
+          "在这里",
+          "签名",
+          "请"
+        ],
+        "title": "に",
+        "explanation": "签名要落在这个位置，用 に 标出写入的位置。"
+      },
+      "kana": "こちらにしょめいしてください。",
+      "romaji": "Kochira ni shomei shite kudasai.",
+      "soundHint": "阔奇拉 尼 肖梅— 西泰 库达赛"
+    },
+    {
+      "id": "ja-phrase-friends-01",
+      "scene": "friends",
+      "order": 1,
+      "speaker": "你",
+      "text": "土曜日は暇ですか。",
+      "meaning": "你周六有空吗？",
+      "note": {
+        "split": "土曜日は|暇ですか。",
+        "pairs": [
+          "周六",
+          [
+            "你",
+            "有空吗"
+          ]
+        ],
+        "title": "暇ですか",
+        "explanation": "询问朋友有没有空，先用 は 提出日期。"
+      },
+      "kana": "どようびはひまですか。",
+      "romaji": "Doyoubi wa hima desu ka?",
+      "soundHint": "多哟—比 瓦 希马 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-friends-02",
+      "scene": "friends",
+      "order": 2,
+      "speaker": "朋友",
+      "text": "午前中は仕事です。",
+      "meaning": "上午我得上班。",
+      "note": {
+        "split": "午前中は|仕事です。",
+        "pairs": [
+          "上午",
+          "我得上班"
+        ],
+        "title": "午前中",
+        "explanation": "指整个上午，仕事です 在这里表示有工作安排。"
+      },
+      "kana": "ごぜんちゅうはしごとです。",
+      "romaji": "Gozenchuu wa shigoto desu.",
+      "soundHint": "锅怎秋— 瓦 西锅托 德斯"
+    },
+    {
+      "id": "ja-phrase-friends-03",
+      "scene": "friends",
+      "order": 3,
+      "speaker": "你",
+      "text": "午後、一緒に映画を見に行きませんか。",
+      "meaning": "下午一起去看电影怎么样？",
+      "note": {
+        "split": "午後、|一緒に映画を見に|行きませんか。",
+        "pairs": [
+          "下午",
+          "一起去看电影",
+          "怎么样"
+        ],
+        "title": "～に行きませんか",
+        "explanation": "动作目的放在 に 前，再用否定问句礼貌邀约。"
+      },
+      "kana": "ごご、いっしょにえいがをみにいきませんか。",
+      "romaji": "Gogo, issho ni eiga o mi ni ikimasen ka?",
+      "soundHint": "锅锅 伊·肖 尼 诶—嘎 哦 米 尼 伊基马森 卡"
+    },
+    {
+      "id": "ja-phrase-friends-04",
+      "scene": "friends",
+      "order": 4,
+      "speaker": "朋友",
+      "text": "いいですね。あの新作が見たいです。",
+      "meaning": "好啊，我正想看那部新片。",
+      "note": {
+        "split": "いいですね。|あの新作が見たいです。",
+        "pairs": [
+          "好啊",
+          "我正想看那部新片"
+        ],
+        "title": "見たい",
+        "explanation": "想看的东西可以用 が 标出，見たい 表示想看。"
+      },
+      "kana": "いいですね。あのしんさくがみたいです。",
+      "romaji": "Ii desu ne. Ano shinsaku ga mitai desu.",
+      "soundHint": "伊— 德斯 内 阿诺 新萨库 嘎 米泰 德斯"
+    },
+    {
+      "id": "ja-phrase-friends-05",
+      "scene": "friends",
+      "order": 5,
+      "speaker": "你",
+      "text": "どこで会いましょうか。",
+      "meaning": "我们在哪儿见面？",
+      "note": {
+        "split": "どこで|会いましょうか。",
+        "pairs": [
+          "在哪儿",
+          [
+            "我们",
+            "见面"
+          ]
+        ],
+        "title": "～ましょうか",
+        "explanation": "见面地点未定时，用这个句尾向对方提议或商量。"
+      },
+      "kana": "どこであいましょうか。",
+      "romaji": "Doko de aimashou ka?",
+      "soundHint": "多阔 德 爱马肖— 卡"
+    },
+    {
+      "id": "ja-phrase-friends-06",
+      "scene": "friends",
+      "order": 6,
+      "speaker": "朋友",
+      "text": "映画館の前で会いましょう。",
+      "meaning": "在电影院门口见吧。",
+      "note": {
+        "split": "映画館の|前で|会いましょう。",
+        "pairs": [
+          "在电影院",
+          "门口",
+          "见吧"
+        ],
+        "title": "～の前で",
+        "explanation": "地点加 の前 表示前面，再用 で 指出见面的位置。"
+      },
+      "kana": "えいがかんのまえであいましょう。",
+      "romaji": "Eigakan no mae de aimashou.",
+      "soundHint": "诶—嘎坎 诺 马诶 德 爱马肖—"
+    },
+    {
+      "id": "ja-phrase-friends-07",
+      "scene": "friends",
+      "order": 7,
+      "speaker": "你",
+      "text": "二時で大丈夫ですか。",
+      "meaning": "两点方便吗？",
+      "note": {
+        "split": "二時で|大丈夫ですか。",
+        "pairs": [
+          "两点",
+          "方便吗"
+        ],
+        "title": "で",
+        "explanation": "用 で 提出具体选项，再请对方确认。"
+      },
+      "kana": "にじでだいじょうぶですか。",
+      "romaji": "Niji de daijoubu desu ka?",
+      "soundHint": "尼吉 德 戴乔—布 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-friends-08",
+      "scene": "friends",
+      "order": 8,
+      "speaker": "朋友",
+      "text": "三十分遅くしてもいいですか。",
+      "meaning": "能晚半小时吗？",
+      "note": {
+        "split": "三十分遅くして|もいいですか。",
+        "pairs": [
+          "晚半小时",
+          [
+            "能",
+            "吗"
+          ]
+        ],
+        "title": "～てもいい",
+        "explanation": "请求允许时用动词的 て 形加 もいいですか。"
+      },
+      "kana": "さんじゅっぷんおそくしてもいいですか。",
+      "romaji": "Sanjuppun osoku shite mo ii desu ka?",
+      "soundHint": "桑啾·普嗯 哦索库 西泰 莫 伊— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-friends-09",
+      "scene": "friends",
+      "order": 9,
+      "speaker": "你",
+      "text": "大丈夫です。二時半に会いましょう。",
+      "meaning": "没问题，两点半见。",
+      "note": {
+        "split": "大丈夫です。|二時半に|会いましょう。",
+        "pairs": [
+          "没问题",
+          "两点半",
+          "见"
+        ],
+        "title": "半",
+        "explanation": "在小时后加 半 表示再过半小时，に 标明时间。"
+      },
+      "kana": "だいじょうぶです。にじはんにあいましょう。",
+      "romaji": "Daijoubu desu. Nijihan ni aimashou.",
+      "soundHint": "戴乔—布 德斯 尼 吉汉 尼 爱马肖—"
+    },
+    {
+      "id": "ja-phrase-friends-10",
+      "scene": "friends",
+      "order": 10,
+      "speaker": "朋友",
+      "text": "土曜日をとても楽しみにしています。",
+      "meaning": "我很期待周六。",
+      "note": {
+        "split": "土曜日を|とても|楽しみにしています。",
+        "pairs": [
+          "周六",
+          "我很",
+          "期待"
+        ],
+        "title": "楽しみにしている",
+        "explanation": "表示一直期待某事，用 を 指明期待的事情。"
+      },
+      "kana": "どようびをとてもたのしみにしています。",
+      "romaji": "Doyoubi o totemo tanoshimi ni shite imasu.",
+      "soundHint": "多哟—比 哦 托泰莫 塔诺西米 尼 西泰 伊马斯"
+    },
+    {
+      "id": "ja-phrase-post-01",
+      "scene": "post",
+      "order": 1,
+      "speaker": "顾客",
+      "text": "この荷物を送りたいです。",
+      "meaning": "我想寄这个包裹。",
+      "note": {
+        "split": "この荷物を|送りたいです。",
+        "pairs": [
+          "这个包裹",
+          "我想寄"
+        ],
+        "title": "送りたい",
+        "explanation": "把 送ります 的 ます 换成 たい，表示想寄送。"
+      },
+      "kana": "このにもつをおくりたいです。",
+      "romaji": "Kono nimotsu o okuritai desu.",
+      "soundHint": "阔诺 尼莫次 哦 哦库里泰 德斯"
+    },
+    {
+      "id": "ja-phrase-post-02",
+      "scene": "post",
+      "order": 2,
+      "speaker": "职员",
+      "text": "どちらまで送りますか。",
+      "meaning": "要寄到哪里？",
+      "note": {
+        "split": "どちらまで|送りますか。",
+        "pairs": [
+          "哪里",
+          "要寄到"
+        ],
+        "title": "どちらまで",
+        "explanation": "用 どちら 礼貌地询问要送到的目的地。"
+      },
+      "kana": "どちらまでおくりますか。",
+      "romaji": "Dochira made okurimasu ka?",
+      "soundHint": "多奇拉 马德 哦库里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-post-03",
+      "scene": "post",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "大阪までお願いします。",
+      "meaning": "请寄到大阪。",
+      "note": {
+        "split": "大阪まで|お願いします。",
+        "pairs": [
+          "大阪",
+          "请寄到"
+        ],
+        "title": "まで",
+        "explanation": "标出寄送终点，省略双方已知的寄送动作。"
+      },
+      "kana": "おおさかまでおねがいします。",
+      "romaji": "Oosaka made onegai shimasu.",
+      "soundHint": "哦—萨卡 马德 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-post-04",
+      "scene": "post",
+      "order": 4,
+      "speaker": "职员",
+      "text": "中身は何ですか。",
+      "meaning": "里面装的是什么？",
+      "note": {
+        "split": "中身は|何ですか。",
+        "pairs": [
+          "里面装的",
+          "是什么"
+        ],
+        "title": "中身",
+        "explanation": "指容器里的东西，何 在 です 前读 なん。"
+      },
+      "kana": "なかみはなんですか。",
+      "romaji": "Nakami wa nan desu ka?",
+      "soundHint": "纳卡米 瓦 纳嗯 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-post-05",
+      "scene": "post",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "服だけです。",
+      "meaning": "只有几件衣服。",
+      "note": {
+        "split": "服|だけです。",
+        "pairs": [
+          "几件衣服",
+          "只有"
+        ],
+        "title": "だけ",
+        "explanation": "接在名词后面，表示仅限前面说的东西。"
+      },
+      "kana": "ふくだけです。",
+      "romaji": "Fuku dake desu.",
+      "soundHint": "夫库 达凯 德斯"
+    },
+    {
+      "id": "ja-phrase-post-06",
+      "scene": "post",
+      "order": 6,
+      "speaker": "职员",
+      "text": "速達でよろしいですか。",
+      "meaning": "您需要加急服务吗？",
+      "note": {
+        "split": "速達で|よろしいですか。",
+        "pairs": [
+          "加急服务",
+          [
+            "您需要",
+            "吗"
+          ]
+        ],
+        "title": "速達で",
+        "explanation": "用 で 标明寄送方式，よろしいですか 表示确认。"
+      },
+      "kana": "そくたつでよろしいですか。",
+      "romaji": "Sokutatsu de yoroshii desu ka?",
+      "soundHint": "索库塔次 德 哟罗西— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-post-07",
+      "scene": "post",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "普通郵便なら何日かかりますか。",
+      "meaning": "普通邮寄要几天？",
+      "note": {
+        "split": "普通郵便なら|何日|かかりますか。",
+        "pairs": [
+          "普通邮寄",
+          "几天",
+          "要"
+        ],
+        "title": "何日",
+        "explanation": "这里用来询问天数，读 なんにち。"
+      },
+      "kana": "ふつうゆうびんならなんにちかかりますか。",
+      "romaji": "Futsuu yuubin nara nan nichi kakarimasu ka?",
+      "soundHint": "夫次— 优—宾 纳拉 纳嗯 尼奇 卡卡里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-post-08",
+      "scene": "post",
+      "order": 8,
+      "speaker": "职员",
+      "text": "普通は二日かかります。",
+      "meaning": "一般需要两天。",
+      "note": {
+        "split": "普通は|二日|かかります。",
+        "pairs": [
+          "一般",
+          "两天",
+          "需要"
+        ],
+        "title": "二日",
+        "explanation": "作为两天的时长读 ふつか，放在 かかります 前。"
+      },
+      "kana": "ふつうはふつかかかります。",
+      "romaji": "Futsuu wa futsuka kakarimasu.",
+      "soundHint": "夫次— 瓦 夫次卡 卡卡里马斯"
+    },
+    {
+      "id": "ja-phrase-post-09",
+      "scene": "post",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "では、普通郵便でお願いします。",
+      "meaning": "那就普通邮寄吧。",
+      "note": {
+        "split": "では、|普通郵便で|お願いします。",
+        "pairs": [
+          "那就",
+          "普通邮寄",
+          "吧"
+        ],
+        "title": "では",
+        "explanation": "表示顺着刚才听到的信息作出选择。"
+      },
+      "kana": "では、ふつうゆうびんでおねがいします。",
+      "romaji": "Dewa, futsuu yuubin de onegai shimasu.",
+      "soundHint": "德瓦 夫次— 优—宾 德 哦内盖 西马斯"
+    },
+    {
+      "id": "ja-phrase-post-10",
+      "scene": "post",
+      "order": 10,
+      "speaker": "职员",
+      "text": "こちらが追跡番号です。",
+      "meaning": "这是您的查询号码。",
+      "note": {
+        "split": "こちらが|追跡番号です。",
+        "pairs": [
+          "这是",
+          "您的查询号码"
+        ],
+        "title": "こちらが",
+        "explanation": "把号码指给对方看时，用 が 标出眼前这一项。"
+      },
+      "kana": "こちらがついせきばんごうです。",
+      "romaji": "Kochira ga tsuiseki bangou desu.",
+      "soundHint": "阔奇拉 嘎 次伊赛基 班锅— 德斯"
+    },
+    {
+      "id": "ja-phrase-rent-01",
+      "scene": "rent",
+      "order": 1,
+      "speaker": "租客",
+      "text": "この部屋はまだ空いていますか。",
+      "meaning": "这套公寓还空着吗？",
+      "note": {
+        "split": "この部屋は|まだ空いていますか。",
+        "pairs": [
+          "这套公寓",
+          "还空着吗"
+        ],
+        "title": "まだ",
+        "explanation": "放在肯定形式前面表示仍然保持某种状态。"
+      },
+      "kana": "このへやはまだあいていますか。",
+      "romaji": "Kono heya wa mada aite imasu ka?",
+      "soundHint": "阔诺 黑呀 瓦 马达 爱泰 伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-rent-02",
+      "scene": "rent",
+      "order": 2,
+      "speaker": "房东",
+      "text": "はい、内見をご希望ですか。",
+      "meaning": "是的，您想看房吗？",
+      "note": {
+        "split": "はい、|内見をご希望ですか。",
+        "pairs": [
+          "是的",
+          "您想看房吗"
+        ],
+        "title": "ご希望ですか",
+        "explanation": "询问对方是否有某种意愿，内見 指实地看房。"
+      },
+      "kana": "はい、ないけんをごきぼうですか。",
+      "romaji": "Hai, naiken o go kibou desu ka?",
+      "soundHint": "哈伊 奈肯 哦 锅 基波— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-rent-03",
+      "scene": "rent",
+      "order": 3,
+      "speaker": "租客",
+      "text": "毎月の家賃はいくらですか。",
+      "meaning": "每月租金是多少？",
+      "note": {
+        "split": "毎月の|家賃は|いくらですか。",
+        "pairs": [
+          "每月",
+          "租金",
+          "是多少"
+        ],
+        "title": "いくら",
+        "explanation": "询问金额，先说要问的费用，再问 いくらですか。"
+      },
+      "kana": "まいつきのやちんはいくらですか。",
+      "romaji": "Maitsuki no yachin wa ikura desu ka?",
+      "soundHint": "迈次基 诺 呀奇嗯 瓦 伊库拉 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-rent-04",
+      "scene": "rent",
+      "order": 4,
+      "speaker": "房东",
+      "text": "月に八万円です。",
+      "meaning": "每月八万日元。",
+      "note": {
+        "split": "月に|八万円です。",
+        "pairs": [
+          "每月",
+          "八万日元"
+        ],
+        "title": "月に",
+        "explanation": "用来说明每月的金额，八万 读 はちまん。"
+      },
+      "kana": "つきにはちまんえんです。",
+      "romaji": "Tsuki ni hachiman'en desu.",
+      "soundHint": "次基 尼 哈奇满恩 德斯"
+    },
+    {
+      "id": "ja-phrase-rent-05",
+      "scene": "rent",
+      "order": 5,
+      "speaker": "租客",
+      "text": "家賃に水道代は含まれていますか。",
+      "meaning": "房租里包含水费吗？",
+      "note": {
+        "split": "家賃に|水道代は含まれていますか。",
+        "pairs": [
+          "房租里",
+          [
+            "包含水费",
+            "吗"
+          ]
+        ],
+        "title": "含まれています",
+        "explanation": "表示某笔钱已经包含在内，用 に 指出包含在哪一项里。"
+      },
+      "kana": "やちんにすいどうだいはふくまれていますか。",
+      "romaji": "Yachin ni suidoudai wa fukumarete imasu ka?",
+      "soundHint": "呀奇嗯 尼 苏伊多—戴 瓦 夫库马雷泰 伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-rent-06",
+      "scene": "rent",
+      "order": 6,
+      "speaker": "房东",
+      "text": "水道代と電気代は別です。",
+      "meaning": "水费和电费另付。",
+      "note": {
+        "split": "水道代と|電気代は|別です。",
+        "pairs": [
+          "水费",
+          "和电费",
+          "另付"
+        ],
+        "title": "別です",
+        "explanation": "说明费用分开算，と 连接两种费用。"
+      },
+      "kana": "すいどうだいとでんきだいはべつです。",
+      "romaji": "Suidoudai to denkidai wa betsu desu.",
+      "soundHint": "苏伊多—戴 托 电基戴 瓦 贝次 德斯"
+    },
+    {
+      "id": "ja-phrase-rent-07",
+      "scene": "rent",
+      "order": 7,
+      "speaker": "租客",
+      "text": "猫を飼ってもいいですか。",
+      "meaning": "可以养猫吗？",
+      "note": {
+        "split": "猫を飼って|もいいですか。",
+        "pairs": [
+          "养猫",
+          [
+            "可以",
+            "吗"
+          ]
+        ],
+        "title": "飼ってもいい",
+        "explanation": "飼う 的 て 形是 飼って，后面接 もいい 表示允许。"
+      },
+      "kana": "ねこをかってもいいですか。",
+      "romaji": "Neko o katte mo ii desu ka?",
+      "soundHint": "内阔 哦 卡·泰 莫 伊— 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-rent-08",
+      "scene": "rent",
+      "order": 8,
+      "speaker": "房东",
+      "text": "はい、でも一匹だけです。",
+      "meaning": "可以，但只能养一只。",
+      "note": {
+        "split": "はい、|でも一匹だけです。",
+        "pairs": [
+          "可以",
+          "但只能养一只"
+        ],
+        "title": "一匹",
+        "explanation": "数猫等小动物用 匹，一只读 いっぴき。"
+      },
+      "kana": "はい、でもいっぴきだけです。",
+      "romaji": "Hai, demo ippiki dake desu.",
+      "soundHint": "哈伊 德莫 伊·皮基 达凯 德斯"
+    },
+    {
+      "id": "ja-phrase-rent-09",
+      "scene": "rent",
+      "order": 9,
+      "speaker": "租客",
+      "text": "早ければいつ入居できますか。",
+      "meaning": "最早什么时候能搬进来？",
+      "note": {
+        "split": "早ければ|いつ|入居できますか。",
+        "pairs": [
+          "最早",
+          "什么时候",
+          "能搬进来"
+        ],
+        "title": "早ければ",
+        "explanation": "早い 去掉 い 加 ければ，表示如果快的话。"
+      },
+      "kana": "はやければいつにゅうきょできますか。",
+      "romaji": "Hayakere ba itsu nyuukyo dekimasu ka?",
+      "soundHint": "哈呀凯雷 巴 伊次 纽—巧 德基马斯 卡"
+    },
+    {
+      "id": "ja-phrase-rent-10",
+      "scene": "rent",
+      "order": 10,
+      "speaker": "房东",
+      "text": "来月から入居できます。",
+      "meaning": "下个月就可以入住。",
+      "note": {
+        "split": "来月から|入居できます。",
+        "pairs": [
+          "下个月",
+          "就可以入住"
+        ],
+        "title": "から",
+        "explanation": "说明最早从下个月开始可以入住。"
+      },
+      "kana": "らいげつからにゅうきょできます。",
+      "romaji": "Raigetsu kara nyuukyo dekimasu.",
+      "soundHint": "来给次 卡拉 纽—巧 德基马斯"
+    },
+    {
+      "id": "ja-phrase-market-01",
+      "scene": "market",
+      "order": 1,
+      "speaker": "顾客",
+      "text": "このりんごはいくらですか。",
+      "meaning": "这些苹果怎么卖？",
+      "note": {
+        "split": "このりんごは|いくらですか。",
+        "pairs": [
+          "这些苹果",
+          "怎么卖"
+        ],
+        "title": "この",
+        "explanation": "后面要接名词，指说话人身边的东西。"
+      },
+      "kana": "このりんごはいくらですか。",
+      "romaji": "Kono ringo wa ikura desu ka?",
+      "soundHint": "阔诺 铃果 瓦 伊库拉 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-market-02",
+      "scene": "market",
+      "order": 2,
+      "speaker": "摊主",
+      "text": "一個二百円です。",
+      "meaning": "一个两百日元。",
+      "note": {
+        "split": "一個|二百円です。",
+        "pairs": [
+          "一个",
+          "两百日元"
+        ],
+        "title": "一個",
+        "explanation": "数苹果这类物品可用 個，一个读作 いっこ。"
+      },
+      "kana": "いっこにひゃくえんです。",
+      "romaji": "Ikko nihyakuen desu.",
+      "soundHint": "伊·阔 尼夏库恩 德斯"
+    },
+    {
+      "id": "ja-phrase-market-03",
+      "scene": "market",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "どちらのほうが甘いですか。",
+      "meaning": "哪种更甜？",
+      "note": {
+        "split": "どちらのほうが|甘いですか。",
+        "pairs": [
+          "哪种",
+          "更甜"
+        ],
+        "title": "ほうが",
+        "explanation": "比较两个选项时用 どちらのほうが 询问哪一个更符合。"
+      },
+      "kana": "どちらのほうがあまいですか。",
+      "romaji": "Dochira no hou ga amai desu ka?",
+      "soundHint": "多奇拉 诺 霍— 嘎 阿迈 德斯 卡"
+    },
+    {
+      "id": "ja-phrase-market-04",
+      "scene": "market",
+      "order": 4,
+      "speaker": "摊主",
+      "text": "赤いほうが甘いです。",
+      "meaning": "红色的更甜。",
+      "note": {
+        "split": "赤いほうが|甘いです。",
+        "pairs": [
+          "红色的",
+          "更甜"
+        ],
+        "title": "赤いほう",
+        "explanation": "用颜色加 ほう 指比较中的一方。"
+      },
+      "kana": "あかいほうがあまいです。",
+      "romaji": "Akai hou ga amai desu.",
+      "soundHint": "阿凯 霍— 嘎 阿迈 德斯"
+    },
+    {
+      "id": "ja-phrase-market-05",
+      "scene": "market",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "赤いりんごを三つください。",
+      "meaning": "请给我三个红苹果。",
+      "note": {
+        "split": "赤いりんごを三つ|ください。",
+        "pairs": [
+          "三个红苹果",
+          "请给我"
+        ],
+        "title": "三つ",
+        "explanation": "三个读作 みっつ，放在要买的东西后面。"
+      },
+      "kana": "あかいりんごをみっつください。",
+      "romaji": "Akai ringo o mittsu kudasai.",
+      "soundHint": "阿凯 铃果 哦 米·次 库达赛"
+    },
+    {
+      "id": "ja-phrase-market-06",
+      "scene": "market",
+      "order": 6,
+      "speaker": "摊主",
+      "text": "ほかに何かいりますか。",
+      "meaning": "还要别的吗？",
+      "note": {
+        "split": "ほかに何か|いりますか。",
+        "pairs": [
+          "别的吗",
+          "还要"
+        ],
+        "title": "ほかに",
+        "explanation": "表示除此之外，何か 表示不确定的某样东西。"
+      },
+      "kana": "ほかになにかいりますか。",
+      "romaji": "Hoka ni nani ka irimasu ka?",
+      "soundHint": "霍卡 尼 纳尼 卡 伊里马斯 卡"
+    },
+    {
+      "id": "ja-phrase-market-07",
+      "scene": "market",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "この桃は熟していますか。",
+      "meaning": "这些桃子熟了吗？",
+      "note": {
+        "split": "この桃は|熟していますか。",
+        "pairs": [
+          "这些桃子",
+          [
+            "熟了",
+            "吗"
+          ]
+        ],
+        "title": "熟しています",
+        "explanation": "熟す 表示成熟，ている 在这里说明成熟后的状态。"
+      },
+      "kana": "このももはじゅくしていますか。",
+      "romaji": "Kono momo wa jukushite imasu ka?",
+      "soundHint": "阔诺 莫莫 瓦 啾库西泰 伊马斯 卡"
+    },
+    {
+      "id": "ja-phrase-market-08",
+      "scene": "market",
+      "order": 8,
+      "speaker": "摊主",
+      "text": "明日がちょうど食べ頃です。",
+      "meaning": "明天吃正好。",
+      "note": {
+        "split": "明日が|ちょうど食べ頃です。",
+        "pairs": [
+          "明天",
+          "吃正好"
+        ],
+        "title": "食べ頃",
+        "explanation": "动词ます形去掉ます再接 頃，表示适合吃的时候。"
+      },
+      "kana": "あしたがちょうどたべごろです。",
+      "romaji": "Ashita ga choudo tabegoro desu.",
+      "soundHint": "阿西塔 嘎 巧—多 塔贝锅罗 德斯"
+    },
+    {
+      "id": "ja-phrase-market-09",
+      "scene": "market",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "バナナも一房ください。",
+      "meaning": "我还要一串香蕉。",
+      "note": {
+        "split": "バナナも一房|ください。",
+        "pairs": [
+          "一串香蕉",
+          "我还要"
+        ],
+        "title": "一房",
+        "explanation": "数成串的香蕉时用 房，一串读 ひとふさ。"
+      },
+      "kana": "ばななもひとふさください。",
+      "romaji": "Banana mo hitofusa kudasai.",
+      "soundHint": "巴纳纳 莫 希托夫萨 库达赛"
+    },
+    {
+      "id": "ja-phrase-market-10",
+      "scene": "market",
+      "order": 10,
+      "speaker": "摊主",
+      "text": "全部で九百円です。",
+      "meaning": "一共九百日元。",
+      "note": {
+        "split": "全部で|九百円です。",
+        "pairs": [
+          "一共",
+          "九百日元"
+        ],
+        "title": "九百円",
+        "explanation": "百 在九后面读 ひゃく，九百读 きゅうひゃく。"
+      },
+      "kana": "ぜんぶできゅうひゃくえんです。",
+      "romaji": "Zenbu de kyuuhyakuen desu.",
+      "soundHint": "怎布 德 丘—夏库恩 德斯"
     }
   ]
 }

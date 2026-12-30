@@ -16,7 +16,7 @@ const message = computed(() => {
   if (game.status === 'finished') return '全部配对完成！'
   if (game.locked) return '这两张不匹配，记住它们的位置再试试。'
   if (game.flipped.length === 1) return '再翻开一张卡片，寻找对应的配对。'
-  return game.moves === 0 ? '翻开任意两张卡片，每两张算作一步。' : '继续寻找单词与中文释义的配对。'
+  return game.moves === 0 ? '翻开任意两张卡片，每两张算作一步。' : game.mode?.kind === 'phrase' ? '继续寻找句子与中文意思的配对。' : '继续寻找单词与中文释义的配对。'
 })
 
 watch(
@@ -58,7 +58,7 @@ onBeforeUnmount(() => {
 
     <div class="game-heading">
       <div>
-        <p class="game-kicker">{{ game.mode.language === 'ja' ? '日语' : '英语' }} · {{ game.mode.pairs }} 对单词</p>
+        <p class="game-kicker">{{ game.mode.language === 'ja' ? '日语' : '英语' }} · {{ game.mode.kind === 'phrase' ? '场景会话 · ' + game.mode.pairs + ' 对句子' : game.mode.pairs + ' 对单词' }}</p>
         <h1>{{ game.mode.title }}</h1>
       </div>
       <div class="best-mini">
@@ -80,7 +80,7 @@ onBeforeUnmount(() => {
     <p class="game-message" aria-live="polite">{{ message }}</p>
     <p v-if="error || speechError" class="error" role="alert">{{ error || speechError }}</p>
 
-    <div class="board" :class="'pairs-' + game.mode.pairs">
+    <div class="board" :class="['pairs-' + game.mode.pairs, { 'phrase-board': game.mode.kind === 'phrase' }]">
       <MemoryCard
         v-for="(card, index) in game.cards"
         :key="card.uid"
@@ -138,4 +138,15 @@ h1 { font-size: 32px; letter-spacing: -.02em; }
   .board { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 }
 .game-page > .error { text-align: center; margin-bottom: 14px; }
+.board.phrase-board { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.board.phrase-board :deep(.card-word) { font-size: 19px; }
+.board.phrase-board :deep(.card-meaning) { font-size: 18px; }
+@media (min-width: 601px) and (max-width: 899px) {
+  .board.phrase-board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .board.phrase-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .board.phrase-board :deep(.card-word) { font-size: 16px; }
+  .board.phrase-board :deep(.card-meaning) { font-size: 16px; }
+}
 </style>

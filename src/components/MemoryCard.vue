@@ -24,7 +24,7 @@ const wordSize = computed(() => {
 <template>
   <div
     class="memory-card"
-    :class="{ revealed: visible, matched: card.matched, mismatch, meaning: card.type === 'meaning' }"
+    :class="{ 'phrase-memory': w.kind === 'phrase', revealed: visible, matched: card.matched, mismatch, meaning: card.type === 'meaning' }"
   >
     <div class="card-inner">
       <div class="card-face card-back" :aria-hidden="visible">
@@ -39,7 +39,7 @@ const wordSize = computed(() => {
         <div class="card-content">
           <template v-if="card.type === 'word'">
             <strong class="card-word" :class="wordSize" :lang="w.language === 'ja' ? 'ja' : 'en'">{{ w.word }}</strong>
-            <span v-if="w.reading" class="card-reading" :lang="w.language === 'ja' ? 'ja' : 'en'">
+            <span v-if="w.reading && !(w.kind === 'phrase' && w.reading === w.word)" class="card-reading" :lang="w.language === 'ja' ? 'ja' : 'en'">
               {{ w.language === 'ja' ? w.reading : '/' + w.reading + '/' }}
             </span>
           </template>
@@ -239,5 +239,29 @@ const wordSize = computed(() => {
 }
 @media (prefers-reduced-motion: reduce) {
   .card-inner { transition-duration: .01s; }
+}
+.memory-card.phrase-memory { height: 220px; }
+.phrase-memory .card-content { padding: 23px 2px 34px; gap: 8px; overflow-wrap: normal; }
+.phrase-memory.meaning .card-content { padding: 23px 2px 10px; }
+.phrase-memory .card-word,
+.phrase-memory .card-word.medium,
+.phrase-memory .card-word.small { font-size: 19px; line-height: 1.4; letter-spacing: 0; }
+.phrase-memory .card-meaning,
+.phrase-memory .card-meaning.medium,
+.phrase-memory .card-meaning.small { font-size: 18px; line-height: 1.45; }
+.phrase-memory .card-word[lang='ja'] { overflow-wrap: anywhere; }
+.phrase-memory .card-reading { font-size: 14px; line-height: 1.45; }
+@media (max-width: 600px) {
+  .memory-card.phrase-memory { height: 220px; }
+  .phrase-memory .card-content { padding: 24px 3px 34px; gap: 7px; }
+  .phrase-memory.meaning .card-content { padding: 24px 3px 10px; }
+  .phrase-memory .card-word,
+  .phrase-memory .card-word.medium,
+  .phrase-memory .card-word.small { font-size: 16px; line-height: 1.4; }
+  .phrase-memory .card-meaning,
+  .phrase-memory .card-meaning.medium,
+  .phrase-memory .card-meaning.small { font-size: 16px; line-height: 1.45; }
+  .phrase-memory .card-reading { font-size: 13px; line-height: 1.45; }
+  .phrase-memory .card-speaker { width: 28px; height: 28px; }
 }
 </style>

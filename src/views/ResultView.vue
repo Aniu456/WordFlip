@@ -3,10 +3,12 @@ import { ref, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import SpeakButton from '@/components/SpeakButton.vue'
 import { useGameStore } from '@/stores/game'
+import { useVocabularyStore } from '@/stores/vocabulary'
 import { formatTime } from '@/utils/vocabulary'
 import { speechError, stopSpeaking } from '@/utils/speech'
 
 const game = useGameStore()
+const vocab = useVocabularyStore()
 const router = useRouter()
 const starting = ref(false)
 const error = ref('')
@@ -40,7 +42,7 @@ onBeforeUnmount(stopSpeaking)
       <div class="result-stats">
         <div><strong>{{ formatTime(game.seconds) }}</strong><span>完成用时</span></div>
         <div><strong>{{ game.moves }}</strong><span>翻牌步数</span></div>
-        <div><strong>{{ game.words.length }}</strong><span>配对单词</span></div>
+        <div><strong>{{ game.words.length }}</strong><span>{{ game.mode.kind === 'phrase' ? '配对句子' : '配对单词' }}</span></div>
       </div>
       <p v-if="game.currentBest" class="best">
         最佳成绩：{{ game.currentBest.moves }} 步 · {{ formatTime(game.currentBest.seconds) }}
@@ -49,14 +51,19 @@ onBeforeUnmount(stopSpeaking)
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <div class="actions">
         <button type="button" class="button primary" :disabled="starting" @click="again">再来一局</button>
+        <RouterLink
+          v-if="game.mode.kind === 'phrase'"
+          :to="{ name: 'phrases', params: { language: game.mode.language, scene: game.mode.scene === 'all' ? game.words[0].category : game.mode.scene } }"
+          class="button secondary"
+        >查看点读卡片</RouterLink>
         <RouterLink to="/" class="button secondary">返回</RouterLink>
       </div>
     </section>
 
     <section class="panel review">
       <div class="review-heading">
-        <h2>本局单词复习</h2>
-        <span>共 {{ game.words.length }} 个单词</span>
+        <h2>{{ game.mode.kind === 'phrase' ? '本局句子复习' : '本局单词复习' }}</h2>
+        <span>共 {{ game.words.length }} {{ game.mode.kind === 'phrase' ? '句' : '个单词' }}</span>
       </div>
       <p v-if="speechError" class="error" role="alert">{{ speechError }}</p>
       <ul>
@@ -65,9 +72,10 @@ onBeforeUnmount(stopSpeaking)
             <strong :lang="w.language === 'ja' ? 'ja' : 'en'">{{ w.word }}</strong>
             <span v-if="w.reading" :lang="w.language === 'ja' ? 'ja' : 'en'">
               {{ w.language === 'ja' ? w.reading : '/' + w.reading + '/' }}
-              <span v-if="w.romaji" class="romaji" lang="ja-Latn">{{ w.romaji }}</span>
+              <span v-if="w.romaji && (w.kind !== 'phrase' || vocab.hints.romaji)" class="romaji" lang="ja-Latn">{{ w.romaji }}</span>
             </span>
-            <span v-else>暂无音标</span>
+            <span v-else-if="w.kind !== 'phrase'">暂无音标</span>
+            <span v-if="w.kind === 'phrase' && vocab.hints.soundHint">谐音：{{ w.soundHint }}</span>
           </div>
           <p>{{ w.pos ? w.pos + ' ' : '' }}{{ w.meaning }}</p>
           <SpeakButton :word="w" />
@@ -118,4 +126,6 @@ li p { font-size: 15px; line-height: 1.5; }
   .romaji { display: block; margin-left: 0; margin-top: 3px; }
   .actions .button { flex: 1; min-width: 0; padding-left: 10px; padding-right: 10px; }
 }
+.actions { flex-wrap: wrap; }
+.review-word > span { overflow-wrap: anywhere; }
 </style>

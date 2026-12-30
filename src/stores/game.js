@@ -45,10 +45,12 @@ export const useGameStore = defineStore('game', () => {
   async function start() {
     clearTimers()
     const lang = vocab.language
-    await vocab.load(lang)
-    const book = vocab.books && vocab.data[lang].books.find((b) => b.id === vocab.selections[lang])
+    const source = vocab.sources[lang]
+    const loaded = await vocab.load(lang, source)
+    const id = source === 'phrases' ? vocab.phraseSelections[lang] : vocab.selections[lang]
+    const book = loaded.books.find((b) => b.id === id)
     if (!book) throw new Error('请选择一个词库')
-    const count = vocab.pairs
+    const count = vocab.roundSize(book)
     const pool = shuffle(vocab.bookWords(lang, book.id).filter((w) => w.meaning))
     const selected = []
     for (const w of pool) {
@@ -70,6 +72,8 @@ export const useGameStore = defineStore('game', () => {
       language: lang,
       bookId: book.id,
       title: book.title,
+      kind: source === 'phrases' ? 'phrase' : 'word',
+      scene: book.scene || null,
       pairs: count,
     }
     flipped.value = []

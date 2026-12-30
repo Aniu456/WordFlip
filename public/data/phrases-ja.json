@@ -1,0 +1,698 @@
+{
+  "version": 1,
+  "language": "ja",
+  "scenes": [
+    {
+      "id": "restaurant",
+      "title": "餐厅",
+      "description": "从进店、点餐到结账离开"
+    },
+    {
+      "id": "convenience",
+      "title": "便利店",
+      "description": "挑选便餐并在收银台结账"
+    },
+    {
+      "id": "directions",
+      "title": "问路",
+      "description": "向路人询问并确认路线"
+    },
+    {
+      "id": "hotel",
+      "title": "酒店",
+      "description": "办理入住、咨询设施与退房"
+    },
+    {
+      "id": "transport",
+      "title": "车站与交通",
+      "description": "买票、乘车并在目的地下车"
+    },
+    {
+      "id": "shopping",
+      "title": "购物",
+      "description": "挑选服装、试穿并付款"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "ja-phrase-restaurant-01",
+      "scene": "restaurant",
+      "order": 1,
+      "speaker": "店员",
+      "text": "いらっしゃいませ。",
+      "kana": "いらっしゃいませ。",
+      "romaji": "Irasshaimase.",
+      "meaning": "欢迎光临。",
+      "soundHint": "伊拉虾伊马塞"
+    },
+    {
+      "id": "ja-phrase-restaurant-02",
+      "scene": "restaurant",
+      "order": 2,
+      "speaker": "店员",
+      "text": "何名様ですか。",
+      "kana": "なんめいさまですか。",
+      "romaji": "Nanmei-sama desu ka?",
+      "meaning": "请问几位？",
+      "soundHint": "南梅萨马 德斯卡"
+    },
+    {
+      "id": "ja-phrase-restaurant-03",
+      "scene": "restaurant",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "二人です。",
+      "kana": "ふたりです。",
+      "romaji": "Futari desu.",
+      "meaning": "两位。",
+      "soundHint": "夫塔利 德斯"
+    },
+    {
+      "id": "ja-phrase-restaurant-04",
+      "scene": "restaurant",
+      "order": 4,
+      "speaker": "店员",
+      "text": "こちらへどうぞ。",
+      "kana": "こちらへどうぞ。",
+      "romaji": "Kochira e douzo.",
+      "meaning": "这边请。",
+      "soundHint": "阔其拉埃 多佐"
+    },
+    {
+      "id": "ja-phrase-restaurant-05",
+      "scene": "restaurant",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "メニューをお願いします。",
+      "kana": "メニューをおねがいします。",
+      "romaji": "Menyuu o onegaishimasu.",
+      "meaning": "请给我菜单。",
+      "soundHint": "梅纽 哦 哦内盖西马斯"
+    },
+    {
+      "id": "ja-phrase-restaurant-06",
+      "scene": "restaurant",
+      "order": 6,
+      "speaker": "顾客",
+      "text": "これをください。",
+      "kana": "これをください。",
+      "romaji": "Kore o kudasai.",
+      "meaning": "请给我这个。",
+      "soundHint": "阔雷 哦 库达赛"
+    },
+    {
+      "id": "ja-phrase-restaurant-07",
+      "scene": "restaurant",
+      "order": 7,
+      "speaker": "店员",
+      "text": "お待たせしました。",
+      "kana": "おまたせしました。",
+      "romaji": "Omatase shimashita.",
+      "meaning": "让您久等了。",
+      "soundHint": "哦马塔塞西马锡塔"
+    },
+    {
+      "id": "ja-phrase-restaurant-08",
+      "scene": "restaurant",
+      "order": 8,
+      "speaker": "顾客",
+      "text": "お会計をお願いします。",
+      "kana": "おかいけいをおねがいします。",
+      "romaji": "Okaikei o onegaishimasu.",
+      "meaning": "请结账。",
+      "soundHint": "哦凯凯 哦 哦内盖西马斯"
+    },
+    {
+      "id": "ja-phrase-restaurant-09",
+      "scene": "restaurant",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "ごちそうさまでした。",
+      "kana": "ごちそうさまでした。",
+      "romaji": "Gochisousama deshita.",
+      "meaning": "多谢款待，我吃好了。",
+      "soundHint": "锅七索萨马 德锡塔"
+    },
+    {
+      "id": "ja-phrase-restaurant-10",
+      "scene": "restaurant",
+      "order": 10,
+      "speaker": "店员",
+      "text": "またお越しくださいませ。",
+      "kana": "またおこしくださいませ。",
+      "romaji": "Mata okoshi kudasaimase.",
+      "meaning": "欢迎下次再来。",
+      "soundHint": "马塔 哦阔西库达赛马塞"
+    },
+    {
+      "id": "ja-phrase-convenience-01",
+      "scene": "convenience",
+      "order": 1,
+      "speaker": "顾客",
+      "text": "飲み物はどこですか。",
+      "kana": "のみものはどこですか。",
+      "romaji": "Nomimono wa doko desu ka?",
+      "meaning": "饮料在哪里？",
+      "soundHint": "诺米莫诺瓦 多阔德斯卡"
+    },
+    {
+      "id": "ja-phrase-convenience-02",
+      "scene": "convenience",
+      "order": 2,
+      "speaker": "店员",
+      "text": "あちらの棚にあります。",
+      "kana": "あちらのたなにあります。",
+      "romaji": "Achira no tana ni arimasu.",
+      "meaning": "在那边的货架上。",
+      "soundHint": "阿其拉诺 塔纳尼 阿里马斯"
+    },
+    {
+      "id": "ja-phrase-convenience-03",
+      "scene": "convenience",
+      "order": 3,
+      "speaker": "店员",
+      "text": "お弁当は温めますか。",
+      "kana": "おべんとうはあたためますか。",
+      "romaji": "Obentou wa atatamemasu ka?",
+      "meaning": "便当需要加热吗？",
+      "soundHint": "哦本托瓦 阿塔塔梅马斯卡"
+    },
+    {
+      "id": "ja-phrase-convenience-04",
+      "scene": "convenience",
+      "order": 4,
+      "speaker": "顾客",
+      "text": "はい、お願いします。",
+      "kana": "はい、おねがいします。",
+      "romaji": "Hai, onegaishimasu.",
+      "meaning": "好的，麻烦您了。",
+      "soundHint": "哈伊 哦内盖西马斯"
+    },
+    {
+      "id": "ja-phrase-convenience-05",
+      "scene": "convenience",
+      "order": 5,
+      "speaker": "店员",
+      "text": "袋はご利用ですか。",
+      "kana": "ふくろはごりようですか。",
+      "romaji": "Fukuro wa goriyou desu ka?",
+      "meaning": "您需要购物袋吗？",
+      "soundHint": "夫库罗瓦 锅利约德斯卡"
+    },
+    {
+      "id": "ja-phrase-convenience-06",
+      "scene": "convenience",
+      "order": 6,
+      "speaker": "顾客",
+      "text": "袋は大丈夫です。",
+      "kana": "ふくろはだいじょうぶです。",
+      "romaji": "Fukuro wa daijoubu desu.",
+      "meaning": "不用袋子了。",
+      "soundHint": "夫库罗瓦 戴乔布德斯"
+    },
+    {
+      "id": "ja-phrase-convenience-07",
+      "scene": "convenience",
+      "order": 7,
+      "speaker": "店员",
+      "text": "全部で五百円です。",
+      "kana": "ぜんぶでごひゃくえんです。",
+      "romaji": "Zenbu de gohyaku-en desu.",
+      "meaning": "一共五百日元。",
+      "soundHint": "真布德 锅恰库恩德斯"
+    },
+    {
+      "id": "ja-phrase-convenience-08",
+      "scene": "convenience",
+      "order": 8,
+      "speaker": "顾客",
+      "text": "カードで払えますか。",
+      "kana": "カードではらえますか。",
+      "romaji": "Kaado de haraemasu ka?",
+      "meaning": "可以用卡支付吗？",
+      "soundHint": "卡多德 哈拉埃马斯卡"
+    },
+    {
+      "id": "ja-phrase-convenience-09",
+      "scene": "convenience",
+      "order": 9,
+      "speaker": "店员",
+      "text": "お釣りとレシートです。",
+      "kana": "おつりとレシートです。",
+      "romaji": "Otsuri to reshiito desu.",
+      "meaning": "这是找零和小票。",
+      "soundHint": "哦次利托 雷西托德斯"
+    },
+    {
+      "id": "ja-phrase-convenience-10",
+      "scene": "convenience",
+      "order": 10,
+      "speaker": "顾客",
+      "text": "ありがとうございました。",
+      "kana": "ありがとうございました。",
+      "romaji": "Arigatou gozaimashita.",
+      "meaning": "谢谢您。",
+      "soundHint": "阿里嘎托 锅匝伊马锡塔"
+    },
+    {
+      "id": "ja-phrase-directions-01",
+      "scene": "directions",
+      "order": 1,
+      "speaker": "你",
+      "text": "すみません、ちょっといいですか。",
+      "kana": "すみません、ちょっといいですか。",
+      "romaji": "Sumimasen, chotto ii desu ka?",
+      "meaning": "打扰一下，可以问您一下吗？",
+      "soundHint": "斯密马森 乔托 伊伊德斯卡"
+    },
+    {
+      "id": "ja-phrase-directions-02",
+      "scene": "directions",
+      "order": 2,
+      "speaker": "路人",
+      "text": "はい、どうしましたか。",
+      "kana": "はい、どうしましたか。",
+      "romaji": "Hai, dou shimashita ka?",
+      "meaning": "好的，有什么事吗？",
+      "soundHint": "哈伊 多西马锡塔卡"
+    },
+    {
+      "id": "ja-phrase-directions-03",
+      "scene": "directions",
+      "order": 3,
+      "speaker": "你",
+      "text": "駅への行き方を教えてください。",
+      "kana": "えきへのいきかたをおしえてください。",
+      "romaji": "Eki e no ikikata o oshiete kudasai.",
+      "meaning": "请告诉我去车站怎么走。",
+      "soundHint": "埃基埃诺 伊基卡塔 哦西埃泰库达赛"
+    },
+    {
+      "id": "ja-phrase-directions-04",
+      "scene": "directions",
+      "order": 4,
+      "speaker": "路人",
+      "text": "この道をまっすぐ行ってください。",
+      "kana": "このみちをまっすぐいってください。",
+      "romaji": "Kono michi o massugu itte kudasai.",
+      "meaning": "请沿着这条路直走。",
+      "soundHint": "阔诺米奇 哦 马苏古 伊泰库达赛"
+    },
+    {
+      "id": "ja-phrase-directions-05",
+      "scene": "directions",
+      "order": 5,
+      "speaker": "路人",
+      "text": "信号を右に曲がってください。",
+      "kana": "しんごうをみぎにまがってください。",
+      "romaji": "Shingou o migi ni magatte kudasai.",
+      "meaning": "到红绿灯处请右转。",
+      "soundHint": "新锅 哦 米吉尼 马嘎泰库达赛"
+    },
+    {
+      "id": "ja-phrase-directions-06",
+      "scene": "directions",
+      "order": 6,
+      "speaker": "你",
+      "text": "歩いてどのくらいですか。",
+      "kana": "あるいてどのくらいですか。",
+      "romaji": "Aruite dono kurai desu ka?",
+      "meaning": "走路大概要多久？",
+      "soundHint": "阿鲁伊泰 多诺库拉伊 德斯卡"
+    },
+    {
+      "id": "ja-phrase-directions-07",
+      "scene": "directions",
+      "order": 7,
+      "speaker": "路人",
+      "text": "十分くらいです。",
+      "kana": "じゅっぷんくらいです。",
+      "romaji": "Juppun kurai desu.",
+      "meaning": "大约十分钟。",
+      "soundHint": "久喷库拉伊 德斯"
+    },
+    {
+      "id": "ja-phrase-directions-08",
+      "scene": "directions",
+      "order": 8,
+      "speaker": "你",
+      "text": "地図で教えてもらえますか。",
+      "kana": "ちずでおしえてもらえますか。",
+      "romaji": "Chizu de oshiete moraemasu ka?",
+      "meaning": "能在地图上指给我看吗？",
+      "soundHint": "奇兹德 哦西埃泰 莫拉埃马斯卡"
+    },
+    {
+      "id": "ja-phrase-directions-09",
+      "scene": "directions",
+      "order": 9,
+      "speaker": "路人",
+      "text": "今いる場所はここです。",
+      "kana": "いまいるばしょはここです。",
+      "romaji": "Ima iru basho wa koko desu.",
+      "meaning": "我们现在在这里。",
+      "soundHint": "伊马伊鲁 巴肖瓦 阔阔德斯"
+    },
+    {
+      "id": "ja-phrase-directions-10",
+      "scene": "directions",
+      "order": 10,
+      "speaker": "你",
+      "text": "助かりました。どうもありがとう。",
+      "kana": "たすかりました。どうもありがとう。",
+      "romaji": "Tasukarimashita. Doumo arigatou.",
+      "meaning": "您帮了大忙了，非常感谢。",
+      "soundHint": "塔斯卡利马锡塔 多莫 阿里嘎托"
+    },
+    {
+      "id": "ja-phrase-hotel-01",
+      "scene": "hotel",
+      "order": 1,
+      "speaker": "你",
+      "text": "チェックインをお願いします。",
+      "kana": "チェックインをおねがいします。",
+      "romaji": "Chekkuin o onegaishimasu.",
+      "meaning": "我想办理入住。",
+      "soundHint": "切库因 哦 哦内盖西马斯"
+    },
+    {
+      "id": "ja-phrase-hotel-02",
+      "scene": "hotel",
+      "order": 2,
+      "speaker": "前台",
+      "text": "ご予約のお名前をお願いします。",
+      "kana": "ごよやくのおなまえをおねがいします。",
+      "romaji": "Goyoyaku no onamae o onegaishimasu.",
+      "meaning": "请告诉我预订时的姓名。",
+      "soundHint": "锅约雅库诺 哦纳马埃 哦内盖西马斯"
+    },
+    {
+      "id": "ja-phrase-hotel-03",
+      "scene": "hotel",
+      "order": 3,
+      "speaker": "你",
+      "text": "張です。予約しています。",
+      "kana": "ちょうです。よやくしています。",
+      "romaji": "Chou desu. Yoyaku shite imasu.",
+      "meaning": "我姓张，我预订过房间。",
+      "soundHint": "乔 德斯 约雅库 西泰伊马斯"
+    },
+    {
+      "id": "ja-phrase-hotel-04",
+      "scene": "hotel",
+      "order": 4,
+      "speaker": "前台",
+      "text": "パスポートをお見せください。",
+      "kana": "パスポートをおみせください。",
+      "romaji": "Pasupooto o omise kudasai.",
+      "meaning": "请出示护照。",
+      "soundHint": "帕斯波托 哦 哦米塞库达赛"
+    },
+    {
+      "id": "ja-phrase-hotel-05",
+      "scene": "hotel",
+      "order": 5,
+      "speaker": "前台",
+      "text": "お部屋は五階です。",
+      "kana": "おへやはごかいです。",
+      "romaji": "Oheya wa gokai desu.",
+      "meaning": "您的房间在五楼。",
+      "soundHint": "哦黑雅瓦 锅凯德斯"
+    },
+    {
+      "id": "ja-phrase-hotel-06",
+      "scene": "hotel",
+      "order": 6,
+      "speaker": "你",
+      "text": "朝食は何時からですか。",
+      "kana": "ちょうしょくはなんじからですか。",
+      "romaji": "Choushoku wa nanji kara desu ka?",
+      "meaning": "早餐几点开始？",
+      "soundHint": "乔肖库瓦 南吉卡拉 德斯卡"
+    },
+    {
+      "id": "ja-phrase-hotel-07",
+      "scene": "hotel",
+      "order": 7,
+      "speaker": "前台",
+      "text": "朝七時から九時までです。",
+      "kana": "あさしちじからくじまでです。",
+      "romaji": "Asa shichiji kara kuji made desu.",
+      "meaning": "早上七点到九点。",
+      "soundHint": "阿萨西奇吉卡拉 库吉马德德斯"
+    },
+    {
+      "id": "ja-phrase-hotel-08",
+      "scene": "hotel",
+      "order": 8,
+      "speaker": "你",
+      "text": "タオルをもう一枚ください。",
+      "kana": "タオルをもういちまいください。",
+      "romaji": "Taoru o mou ichimai kudasai.",
+      "meaning": "请再给我一条毛巾。",
+      "soundHint": "塔奥尔 哦 莫伊奇迈 库达赛"
+    },
+    {
+      "id": "ja-phrase-hotel-09",
+      "scene": "hotel",
+      "order": 9,
+      "speaker": "你",
+      "text": "チェックアウトをお願いします。",
+      "kana": "チェックアウトをおねがいします。",
+      "romaji": "Chekkuauto o onegaishimasu.",
+      "meaning": "我想办理退房。",
+      "soundHint": "切库阿乌托 哦 哦内盖西马斯"
+    },
+    {
+      "id": "ja-phrase-hotel-10",
+      "scene": "hotel",
+      "order": 10,
+      "speaker": "前台",
+      "text": "またのご利用をお待ちしております。",
+      "kana": "またのごりようをおまちしております。",
+      "romaji": "Mata no goriyou o omachi shite orimasu.",
+      "meaning": "期待您再次光临。",
+      "soundHint": "马塔诺 锅利约 哦 哦马奇西泰奥利马斯"
+    },
+    {
+      "id": "ja-phrase-transport-01",
+      "scene": "transport",
+      "order": 1,
+      "speaker": "你",
+      "text": "新宿まで行きたいです。",
+      "kana": "しんじゅくまでいきたいです。",
+      "romaji": "Shinjuku made ikitai desu.",
+      "meaning": "我想去新宿。",
+      "soundHint": "新久库马德 伊基泰德斯"
+    },
+    {
+      "id": "ja-phrase-transport-02",
+      "scene": "transport",
+      "order": 2,
+      "speaker": "站员",
+      "text": "こちらの切符売り場をご利用ください。",
+      "kana": "こちらのきっぷうりばをごりようください。",
+      "romaji": "Kochira no kippu uriba o goriyou kudasai.",
+      "meaning": "请使用这边的售票处。",
+      "soundHint": "阔其拉诺 基普乌利巴 哦 锅利约库达赛"
+    },
+    {
+      "id": "ja-phrase-transport-03",
+      "scene": "transport",
+      "order": 3,
+      "speaker": "你",
+      "text": "切符を一枚ください。",
+      "kana": "きっぷをいちまいください。",
+      "romaji": "Kippu o ichimai kudasai.",
+      "meaning": "请给我一张车票。",
+      "soundHint": "基普 哦 伊奇迈 库达赛"
+    },
+    {
+      "id": "ja-phrase-transport-04",
+      "scene": "transport",
+      "order": 4,
+      "speaker": "你",
+      "text": "どのホームから乗りますか。",
+      "kana": "どのホームからのりますか。",
+      "romaji": "Dono hoomu kara norimasu ka?",
+      "meaning": "从哪个站台上车？",
+      "soundHint": "多诺 霍姆卡拉 诺利马斯卡"
+    },
+    {
+      "id": "ja-phrase-transport-05",
+      "scene": "transport",
+      "order": 5,
+      "speaker": "站员",
+      "text": "三番線の電車に乗ってください。",
+      "kana": "さんばんせんのでんしゃにのってください。",
+      "romaji": "Sanbansen no densha ni notte kudasai.",
+      "meaning": "请乘坐三号站台的电车。",
+      "soundHint": "散班森诺 典虾尼 诺泰库达赛"
+    },
+    {
+      "id": "ja-phrase-transport-06",
+      "scene": "transport",
+      "order": 6,
+      "speaker": "你",
+      "text": "乗り換えは必要ですか。",
+      "kana": "のりかえはひつようですか。",
+      "romaji": "Norikae wa hitsuyou desu ka?",
+      "meaning": "需要换乘吗？",
+      "soundHint": "诺利卡埃瓦 西茨约德斯卡"
+    },
+    {
+      "id": "ja-phrase-transport-07",
+      "scene": "transport",
+      "order": 7,
+      "speaker": "站员",
+      "text": "乗り換えなしで行けます。",
+      "kana": "のりかえなしでいけます。",
+      "romaji": "Norikae nashi de ikemasu.",
+      "meaning": "不用换乘就能到。",
+      "soundHint": "诺利卡埃纳西德 伊科马斯"
+    },
+    {
+      "id": "ja-phrase-transport-08",
+      "scene": "transport",
+      "order": 8,
+      "speaker": "你",
+      "text": "すみません、降ります。",
+      "kana": "すみません、おります。",
+      "romaji": "Sumimasen, orimasu.",
+      "meaning": "不好意思，我要下车。",
+      "soundHint": "斯密马森 哦利马斯"
+    },
+    {
+      "id": "ja-phrase-transport-09",
+      "scene": "transport",
+      "order": 9,
+      "speaker": "车内广播",
+      "text": "まもなく新宿に着きます。",
+      "kana": "まもなくしんじゅくにつきます。",
+      "romaji": "Mamonaku Shinjuku ni tsukimasu.",
+      "meaning": "列车即将到达新宿。",
+      "soundHint": "马莫纳库 新久库尼 次基马斯"
+    },
+    {
+      "id": "ja-phrase-transport-10",
+      "scene": "transport",
+      "order": 10,
+      "speaker": "你",
+      "text": "西口はどちらですか。",
+      "kana": "にしぐちはどちらですか。",
+      "romaji": "Nishiguchi wa dochira desu ka?",
+      "meaning": "西出口在哪边？",
+      "soundHint": "尼西古其瓦 多其拉德斯卡"
+    },
+    {
+      "id": "ja-phrase-shopping-01",
+      "scene": "shopping",
+      "order": 1,
+      "speaker": "店员",
+      "text": "何かお探しですか。",
+      "kana": "なにかおさがしですか。",
+      "romaji": "Nani ka osagashi desu ka?",
+      "meaning": "您在找什么吗？",
+      "soundHint": "纳尼卡 哦萨嘎西德斯卡"
+    },
+    {
+      "id": "ja-phrase-shopping-02",
+      "scene": "shopping",
+      "order": 2,
+      "speaker": "顾客",
+      "text": "見ているだけです。",
+      "kana": "みているだけです。",
+      "romaji": "Mite iru dake desu.",
+      "meaning": "我只是随便看看。",
+      "soundHint": "米泰伊鲁达科德斯"
+    },
+    {
+      "id": "ja-phrase-shopping-03",
+      "scene": "shopping",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "これはいくらですか。",
+      "kana": "これはいくらですか。",
+      "romaji": "Kore wa ikura desu ka?",
+      "meaning": "这个多少钱？",
+      "soundHint": "阔雷瓦 伊库拉德斯卡"
+    },
+    {
+      "id": "ja-phrase-shopping-04",
+      "scene": "shopping",
+      "order": 4,
+      "speaker": "店员",
+      "text": "三千円です。",
+      "kana": "さんぜんえんです。",
+      "romaji": "Sanzen-en desu.",
+      "meaning": "三千日元。",
+      "soundHint": "散真恩德斯"
+    },
+    {
+      "id": "ja-phrase-shopping-05",
+      "scene": "shopping",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "試着してもいいですか。",
+      "kana": "しちゃくしてもいいですか。",
+      "romaji": "Shichaku shite mo ii desu ka?",
+      "meaning": "可以试穿吗？",
+      "soundHint": "西恰库西泰莫 伊伊德斯卡"
+    },
+    {
+      "id": "ja-phrase-shopping-06",
+      "scene": "shopping",
+      "order": 6,
+      "speaker": "店员",
+      "text": "試着室はあちらです。",
+      "kana": "しちゃくしつはあちらです。",
+      "romaji": "Shichakushitsu wa achira desu.",
+      "meaning": "试衣间在那边。",
+      "soundHint": "西恰库西茨瓦 阿其拉德斯"
+    },
+    {
+      "id": "ja-phrase-shopping-07",
+      "scene": "shopping",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "もう少し大きいのはありますか。",
+      "kana": "もうすこしおおきいのはありますか。",
+      "romaji": "Mou sukoshi ookii no wa arimasu ka?",
+      "meaning": "有大一点的吗？",
+      "soundHint": "莫苏阔西 哦基伊诺瓦 阿里马斯卡"
+    },
+    {
+      "id": "ja-phrase-shopping-08",
+      "scene": "shopping",
+      "order": 8,
+      "speaker": "店员",
+      "text": "このサイズはいかがですか。",
+      "kana": "このサイズはいかがですか。",
+      "romaji": "Kono saizu wa ikaga desu ka?",
+      "meaning": "这个尺码怎么样？",
+      "soundHint": "阔诺 赛兹瓦 伊卡嘎德斯卡"
+    },
+    {
+      "id": "ja-phrase-shopping-09",
+      "scene": "shopping",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "これにします。",
+      "kana": "これにします。",
+      "romaji": "Kore ni shimasu.",
+      "meaning": "我要这个了。",
+      "soundHint": "阔雷尼 西马斯"
+    },
+    {
+      "id": "ja-phrase-shopping-10",
+      "scene": "shopping",
+      "order": 10,
+      "speaker": "店员",
+      "text": "ギフト包装もできます。",
+      "kana": "ギフトほうそうもできます。",
+      "romaji": "Gifuto housou mo dekimasu.",
+      "meaning": "也可以做礼品包装。",
+      "soundHint": "吉夫托 霍索莫 德基马斯"
+    }
+  ]
+}

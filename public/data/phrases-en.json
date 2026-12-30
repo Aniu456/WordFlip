@@ -1,0 +1,578 @@
+{
+  "version": 1,
+  "language": "en",
+  "scenes": [
+    {
+      "id": "restaurant",
+      "title": "餐厅",
+      "description": "从进店入座到点餐结账"
+    },
+    {
+      "id": "hotel",
+      "title": "酒店入住",
+      "description": "办理入住并了解酒店服务"
+    },
+    {
+      "id": "airport",
+      "title": "机场",
+      "description": "值机、安检、登机和入境"
+    },
+    {
+      "id": "shopping",
+      "title": "购物",
+      "description": "挑选商品、试穿和付款"
+    },
+    {
+      "id": "directions",
+      "title": "问路",
+      "description": "向路人询问路线并确认方向"
+    },
+    {
+      "id": "smalltalk",
+      "title": "日常寒暄",
+      "description": "从打招呼、近况交流到告别"
+    }
+  ],
+  "phrases": [
+    {
+      "id": "en-phrase-restaurant-01",
+      "scene": "restaurant",
+      "order": 1,
+      "speaker": "店员",
+      "text": "Welcome! Do you have a reservation?",
+      "meaning": "欢迎！您有预订吗？",
+      "soundHint": "维尔卡姆！杜 优 海夫 额 瑞泽维申？"
+    },
+    {
+      "id": "en-phrase-restaurant-02",
+      "scene": "restaurant",
+      "order": 2,
+      "speaker": "顾客",
+      "text": "No, a table for two, please.",
+      "meaning": "没有，请给我一张两人桌。",
+      "soundHint": "诺，额 忒布尔 佛 图，普利兹。"
+    },
+    {
+      "id": "en-phrase-restaurant-03",
+      "scene": "restaurant",
+      "order": 3,
+      "speaker": "店员",
+      "text": "Right this way, please.",
+      "meaning": "请这边走。",
+      "soundHint": "赖特 迪斯 维，普利兹。"
+    },
+    {
+      "id": "en-phrase-restaurant-04",
+      "scene": "restaurant",
+      "order": 4,
+      "speaker": "顾客",
+      "text": "Could I see the menu, please?",
+      "meaning": "请让我看一下菜单，好吗？",
+      "soundHint": "库德 艾 西 泽 麦纽，普利兹？"
+    },
+    {
+      "id": "en-phrase-restaurant-05",
+      "scene": "restaurant",
+      "order": 5,
+      "speaker": "店员",
+      "text": "Are you ready to order?",
+      "meaning": "您可以点餐了吗？",
+      "soundHint": "阿 优 瑞迪 图 奥德？"
+    },
+    {
+      "id": "en-phrase-restaurant-06",
+      "scene": "restaurant",
+      "order": 6,
+      "speaker": "顾客",
+      "text": "I'd like the chicken sandwich.",
+      "meaning": "我想要鸡肉三明治。",
+      "soundHint": "艾德 莱克 泽 奇肯 桑德维奇。"
+    },
+    {
+      "id": "en-phrase-restaurant-07",
+      "scene": "restaurant",
+      "order": 7,
+      "speaker": "店员",
+      "text": "Would you like anything to drink?",
+      "meaning": "您想喝点什么吗？",
+      "soundHint": "伍德 优 莱克 埃尼星 图 锥克？"
+    },
+    {
+      "id": "en-phrase-restaurant-08",
+      "scene": "restaurant",
+      "order": 8,
+      "speaker": "顾客",
+      "text": "Some water, please.",
+      "meaning": "请给我一些水。",
+      "soundHint": "萨姆 沃特，普利兹。"
+    },
+    {
+      "id": "en-phrase-restaurant-09",
+      "scene": "restaurant",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "Could we have the check, please?",
+      "meaning": "请给我们账单，好吗？",
+      "soundHint": "库德 维 海夫 泽 切克，普利兹？"
+    },
+    {
+      "id": "en-phrase-restaurant-10",
+      "scene": "restaurant",
+      "order": 10,
+      "speaker": "店员",
+      "text": "Thank you. Have a nice evening!",
+      "meaning": "谢谢您，祝您晚上愉快！",
+      "soundHint": "三克 优。海夫 额 奈斯 伊夫宁！"
+    },
+    {
+      "id": "en-phrase-hotel-01",
+      "scene": "hotel",
+      "order": 1,
+      "speaker": "前台",
+      "text": "Good afternoon! How can I help you?",
+      "meaning": "下午好！有什么可以帮您？",
+      "soundHint": "古德 阿夫特努恩！豪 坎 艾 海尔普 优？"
+    },
+    {
+      "id": "en-phrase-hotel-02",
+      "scene": "hotel",
+      "order": 2,
+      "speaker": "你",
+      "text": "I have a reservation under Wang.",
+      "meaning": "我用王这个姓预订了房间。",
+      "soundHint": "艾 海夫 额 瑞泽维申 安德 王。"
+    },
+    {
+      "id": "en-phrase-hotel-03",
+      "scene": "hotel",
+      "order": 3,
+      "speaker": "前台",
+      "text": "May I see your passport, please?",
+      "meaning": "请让我看一下您的护照，好吗？",
+      "soundHint": "梅 艾 西 优尔 帕斯波特，普利兹？"
+    },
+    {
+      "id": "en-phrase-hotel-04",
+      "scene": "hotel",
+      "order": 4,
+      "speaker": "你",
+      "text": "Sure, here it is.",
+      "meaning": "当然，给您。",
+      "soundHint": "舒尔，希尔 伊特 伊兹。"
+    },
+    {
+      "id": "en-phrase-hotel-05",
+      "scene": "hotel",
+      "order": 5,
+      "speaker": "前台",
+      "text": "Here's your key card.",
+      "meaning": "这是您的房卡。",
+      "soundHint": "希尔斯 优尔 基 卡德。"
+    },
+    {
+      "id": "en-phrase-hotel-06",
+      "scene": "hotel",
+      "order": 6,
+      "speaker": "你",
+      "text": "What time is breakfast?",
+      "meaning": "早餐是几点？",
+      "soundHint": "沃特 泰姆 伊兹 布莱克菲斯特？"
+    },
+    {
+      "id": "en-phrase-hotel-07",
+      "scene": "hotel",
+      "order": 7,
+      "speaker": "前台",
+      "text": "Breakfast starts at seven.",
+      "meaning": "早餐七点开始。",
+      "soundHint": "布莱克菲斯特 斯塔茨 艾特 塞文。"
+    },
+    {
+      "id": "en-phrase-hotel-08",
+      "scene": "hotel",
+      "order": 8,
+      "speaker": "你",
+      "text": "What's the Wi-Fi password?",
+      "meaning": "无线网络的密码是什么？",
+      "soundHint": "沃茨 泽 歪法伊 帕斯沃德？"
+    },
+    {
+      "id": "en-phrase-hotel-09",
+      "scene": "hotel",
+      "order": 9,
+      "speaker": "前台",
+      "text": "It's written on this card.",
+      "meaning": "密码写在这张卡片上。",
+      "soundHint": "伊茨 瑞腾 昂 迪斯 卡德。"
+    },
+    {
+      "id": "en-phrase-hotel-10",
+      "scene": "hotel",
+      "order": 10,
+      "speaker": "前台",
+      "text": "Enjoy your stay!",
+      "meaning": "祝您入住愉快！",
+      "soundHint": "恩乔伊 优尔 斯特伊！"
+    },
+    {
+      "id": "en-phrase-airport-01",
+      "scene": "airport",
+      "order": 1,
+      "speaker": "工作人员",
+      "text": "May I see your passport and ticket?",
+      "meaning": "请出示您的护照和机票，好吗？",
+      "soundHint": "梅 艾 西 优尔 帕斯波特 安德 提克特？"
+    },
+    {
+      "id": "en-phrase-airport-02",
+      "scene": "airport",
+      "order": 2,
+      "speaker": "你",
+      "text": "I'd like a window seat, please.",
+      "meaning": "我想要一个靠窗的座位。",
+      "soundHint": "艾德 莱克 额 温多 西特，普利兹。"
+    },
+    {
+      "id": "en-phrase-airport-03",
+      "scene": "airport",
+      "order": 3,
+      "speaker": "工作人员",
+      "text": "Do you have any bags to check?",
+      "meaning": "您有行李需要托运吗？",
+      "soundHint": "杜 优 海夫 埃尼 拜格斯 图 切克？"
+    },
+    {
+      "id": "en-phrase-airport-04",
+      "scene": "airport",
+      "order": 4,
+      "speaker": "你",
+      "text": "Yes, just this suitcase.",
+      "meaning": "有，只有这个行李箱。",
+      "soundHint": "耶斯，贾斯特 迪斯 苏特凯斯。"
+    },
+    {
+      "id": "en-phrase-airport-05",
+      "scene": "airport",
+      "order": 5,
+      "speaker": "工作人员",
+      "text": "Your flight leaves from Gate 12.",
+      "meaning": "您的航班从12号登机口出发。",
+      "soundHint": "优尔 弗莱特 利夫斯 弗拉姆 盖特 特维尔夫。"
+    },
+    {
+      "id": "en-phrase-airport-06",
+      "scene": "airport",
+      "order": 6,
+      "speaker": "安检员",
+      "text": "Please place your bag on the belt.",
+      "meaning": "请把您的包放在传送带上。",
+      "soundHint": "普利兹 普雷斯 优尔 拜格 昂 泽 贝尔特。"
+    },
+    {
+      "id": "en-phrase-airport-07",
+      "scene": "airport",
+      "order": 7,
+      "speaker": "工作人员",
+      "text": "Boarding will begin shortly.",
+      "meaning": "很快就要开始登机了。",
+      "soundHint": "波丁 维尔 比金 绍特利。"
+    },
+    {
+      "id": "en-phrase-airport-08",
+      "scene": "airport",
+      "order": 8,
+      "speaker": "你",
+      "text": "Could I get some water after takeoff?",
+      "meaning": "起飞后能给我一些水吗？",
+      "soundHint": "库德 艾 盖特 萨姆 沃特 阿夫特 忒克奥夫？"
+    },
+    {
+      "id": "en-phrase-airport-09",
+      "scene": "airport",
+      "order": 9,
+      "speaker": "入境官员",
+      "text": "What's the purpose of your visit?",
+      "meaning": "您此次来访的目的是什么？",
+      "soundHint": "沃茨 泽 珀珀斯 奥夫 优尔 维齐特？"
+    },
+    {
+      "id": "en-phrase-airport-10",
+      "scene": "airport",
+      "order": 10,
+      "speaker": "你",
+      "text": "I'm here on vacation.",
+      "meaning": "我是来度假的。",
+      "soundHint": "艾姆 希尔 昂 维凯申。"
+    },
+    {
+      "id": "en-phrase-shopping-01",
+      "scene": "shopping",
+      "order": 1,
+      "speaker": "店员",
+      "text": "Can I help you find anything?",
+      "meaning": "需要我帮您找什么吗？",
+      "soundHint": "坎 艾 海尔普 优 法因德 埃尼星？"
+    },
+    {
+      "id": "en-phrase-shopping-02",
+      "scene": "shopping",
+      "order": 2,
+      "speaker": "顾客",
+      "text": "I'm just looking, thanks.",
+      "meaning": "我只是看看，谢谢。",
+      "soundHint": "艾姆 贾斯特 卢金，三克斯。"
+    },
+    {
+      "id": "en-phrase-shopping-03",
+      "scene": "shopping",
+      "order": 3,
+      "speaker": "顾客",
+      "text": "How much is this shirt?",
+      "meaning": "这件衬衫多少钱？",
+      "soundHint": "豪 马奇 伊兹 迪斯 舍特？"
+    },
+    {
+      "id": "en-phrase-shopping-04",
+      "scene": "shopping",
+      "order": 4,
+      "speaker": "店员",
+      "text": "It's twenty-five dollars.",
+      "meaning": "二十五美元。",
+      "soundHint": "伊茨 特温提法伊夫 达勒斯。"
+    },
+    {
+      "id": "en-phrase-shopping-05",
+      "scene": "shopping",
+      "order": 5,
+      "speaker": "顾客",
+      "text": "Can I try it on?",
+      "meaning": "我可以试穿吗？",
+      "soundHint": "坎 艾 出赖 伊特 昂？"
+    },
+    {
+      "id": "en-phrase-shopping-06",
+      "scene": "shopping",
+      "order": 6,
+      "speaker": "店员",
+      "text": "The fitting room is over there.",
+      "meaning": "试衣间在那边。",
+      "soundHint": "泽 费廷 鲁姆 伊兹 欧弗 戴尔。"
+    },
+    {
+      "id": "en-phrase-shopping-07",
+      "scene": "shopping",
+      "order": 7,
+      "speaker": "顾客",
+      "text": "Do you have this in a larger size?",
+      "meaning": "这款有大一点的尺码吗？",
+      "soundHint": "杜 优 海夫 迪斯 因 额 拉杰 赛兹？"
+    },
+    {
+      "id": "en-phrase-shopping-08",
+      "scene": "shopping",
+      "order": 8,
+      "speaker": "店员",
+      "text": "Let me check for you.",
+      "meaning": "我帮您查一下。",
+      "soundHint": "莱特 米 切克 佛 优。"
+    },
+    {
+      "id": "en-phrase-shopping-09",
+      "scene": "shopping",
+      "order": 9,
+      "speaker": "顾客",
+      "text": "I'll take it.",
+      "meaning": "我买了。",
+      "soundHint": "艾尔 忒克 伊特。"
+    },
+    {
+      "id": "en-phrase-shopping-10",
+      "scene": "shopping",
+      "order": 10,
+      "speaker": "店员",
+      "text": "Would you like a receipt?",
+      "meaning": "您需要收据吗？",
+      "soundHint": "伍德 优 莱克 额 瑞西特？"
+    },
+    {
+      "id": "en-phrase-directions-01",
+      "scene": "directions",
+      "order": 1,
+      "speaker": "你",
+      "text": "Excuse me, could you help me?",
+      "meaning": "打扰一下，您能帮帮我吗？",
+      "soundHint": "伊克斯丘兹 米，库德 优 海尔普 米？"
+    },
+    {
+      "id": "en-phrase-directions-02",
+      "scene": "directions",
+      "order": 2,
+      "speaker": "路人",
+      "text": "Of course. Where are you going?",
+      "meaning": "当然。您要去哪里？",
+      "soundHint": "奥夫 科斯。维尔 阿 优 够因？"
+    },
+    {
+      "id": "en-phrase-directions-03",
+      "scene": "directions",
+      "order": 3,
+      "speaker": "你",
+      "text": "How do I get to the train station?",
+      "meaning": "去火车站怎么走？",
+      "soundHint": "豪 杜 艾 盖特 图 泽 出瑞恩 斯特伊申？"
+    },
+    {
+      "id": "en-phrase-directions-04",
+      "scene": "directions",
+      "order": 4,
+      "speaker": "路人",
+      "text": "Go straight for two blocks.",
+      "meaning": "直走过两个街区。",
+      "soundHint": "够 斯特瑞特 佛 图 布拉克斯。"
+    },
+    {
+      "id": "en-phrase-directions-05",
+      "scene": "directions",
+      "order": 5,
+      "speaker": "路人",
+      "text": "Then turn left at the traffic light.",
+      "meaning": "然后在红绿灯处左转。",
+      "soundHint": "登 特恩 莱夫特 艾特 泽 出拉菲克 莱特。"
+    },
+    {
+      "id": "en-phrase-directions-06",
+      "scene": "directions",
+      "order": 6,
+      "speaker": "你",
+      "text": "Is it far from here?",
+      "meaning": "离这里远吗？",
+      "soundHint": "伊兹 伊特 法尔 弗拉姆 希尔？"
+    },
+    {
+      "id": "en-phrase-directions-07",
+      "scene": "directions",
+      "order": 7,
+      "speaker": "路人",
+      "text": "It's about a ten-minute walk.",
+      "meaning": "走路大约十分钟。",
+      "soundHint": "伊茨 额包特 额 腾米尼特 沃克。"
+    },
+    {
+      "id": "en-phrase-directions-08",
+      "scene": "directions",
+      "order": 8,
+      "speaker": "你",
+      "text": "Is there a bus that goes there?",
+      "meaning": "有到那里的公交车吗？",
+      "soundHint": "伊兹 戴尔 额 巴斯 扎特 够兹 戴尔？"
+    },
+    {
+      "id": "en-phrase-directions-09",
+      "scene": "directions",
+      "order": 9,
+      "speaker": "路人",
+      "text": "The bus stop is across the street.",
+      "meaning": "公交车站在街对面。",
+      "soundHint": "泽 巴斯 斯塔普 伊兹 额克罗斯 泽 斯特瑞特。"
+    },
+    {
+      "id": "en-phrase-directions-10",
+      "scene": "directions",
+      "order": 10,
+      "speaker": "你",
+      "text": "Thanks a lot for your help!",
+      "meaning": "非常感谢您的帮助！",
+      "soundHint": "三克斯 额 拉特 佛 优尔 海尔普！"
+    },
+    {
+      "id": "en-phrase-smalltalk-01",
+      "scene": "smalltalk",
+      "order": 1,
+      "speaker": "对方",
+      "text": "Hi! How have you been?",
+      "meaning": "嗨！你最近怎么样？",
+      "soundHint": "嗨！豪 海夫 优 宾？"
+    },
+    {
+      "id": "en-phrase-smalltalk-02",
+      "scene": "smalltalk",
+      "order": 2,
+      "speaker": "你",
+      "text": "I've been good, thanks. And you?",
+      "meaning": "我挺好的，谢谢。你呢？",
+      "soundHint": "艾夫 宾 古德，三克斯。安德 优？"
+    },
+    {
+      "id": "en-phrase-smalltalk-03",
+      "scene": "smalltalk",
+      "order": 3,
+      "speaker": "对方",
+      "text": "Pretty well. It's been a while!",
+      "meaning": "还不错。好久不见！",
+      "soundHint": "普瑞提 维尔。伊茨 宾 额 瓦伊尔！"
+    },
+    {
+      "id": "en-phrase-smalltalk-04",
+      "scene": "smalltalk",
+      "order": 4,
+      "speaker": "你",
+      "text": "What did you do last weekend?",
+      "meaning": "你上周末做了什么？",
+      "soundHint": "沃特 迪德 优 杜 拉斯特 维克安德？"
+    },
+    {
+      "id": "en-phrase-smalltalk-05",
+      "scene": "smalltalk",
+      "order": 5,
+      "speaker": "对方",
+      "text": "I went hiking with some friends.",
+      "meaning": "我和几个朋友去徒步了。",
+      "soundHint": "艾 温特 海金 维兹 萨姆 弗瑞恩兹。"
+    },
+    {
+      "id": "en-phrase-smalltalk-06",
+      "scene": "smalltalk",
+      "order": 6,
+      "speaker": "你",
+      "text": "That sounds like fun.",
+      "meaning": "听起来很有趣。",
+      "soundHint": "扎特 桑兹 莱克 凡。"
+    },
+    {
+      "id": "en-phrase-smalltalk-07",
+      "scene": "smalltalk",
+      "order": 7,
+      "speaker": "对方",
+      "text": "How's work going these days?",
+      "meaning": "最近工作怎么样？",
+      "soundHint": "豪兹 沃克 够因 迪兹 德伊兹？"
+    },
+    {
+      "id": "en-phrase-smalltalk-08",
+      "scene": "smalltalk",
+      "order": 8,
+      "speaker": "你",
+      "text": "It's been busy, but I enjoy it.",
+      "meaning": "一直很忙，不过我挺喜欢的。",
+      "soundHint": "伊茨 宾 比齐，巴特 艾 恩乔伊 伊特。"
+    },
+    {
+      "id": "en-phrase-smalltalk-09",
+      "scene": "smalltalk",
+      "order": 9,
+      "speaker": "你",
+      "text": "Sorry, I have to get going.",
+      "meaning": "抱歉，我得走了。",
+      "soundHint": "萨瑞，艾 海夫 图 盖特 够因。"
+    },
+    {
+      "id": "en-phrase-smalltalk-10",
+      "scene": "smalltalk",
+      "order": 10,
+      "speaker": "对方",
+      "text": "Great seeing you. Take care!",
+      "meaning": "很高兴见到你。保重！",
+      "soundHint": "格瑞特 西因 优。忒克 凯尔！"
+    }
+  ]
+}

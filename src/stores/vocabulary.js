@@ -8,7 +8,60 @@ export const difficulties = [
   { pairs: 12, label: '挑战', description: '24 张卡片' },
 ]
 
-const files = { en: 'wordbooks.json', ja: 'japanese.json' }
+const files = {
+  en: 'wordbooks.json',
+  ja: 'japanese.json',
+  'en-phrases': 'phrases-en.json',
+  'ja-phrases': 'phrases-ja.json',
+}
+
+export function sourceKey(lang, source = 'words') {
+  return source === 'phrases' ? lang + '-phrases' : lang
+}
+
+function normalizePhrases(data, language) {
+  if (!Array.isArray(data.scenes) || !Array.isArray(data.phrases)) {
+    throw new Error('会话数据格式不正确')
+  }
+  return {
+    words: data.phrases.map((p) => ({
+      id: p.id,
+      kind: 'phrase',
+      language,
+      word: p.text,
+      reading: language === 'ja' ? p.kana : '',
+      romaji: p.romaji || '',
+      soundHint: p.soundHint,
+      speaker: p.speaker,
+      order: p.order,
+      category: p.scene,
+      speech: language === 'ja' ? p.kana : p.text,
+      meaning: p.meaning,
+      senses: [p.meaning],
+      pos: '',
+    })),
+    books: [
+      ...data.scenes.map((s) => ({
+        id: 'scene-' + s.id,
+        scene: s.id,
+        title: s.title,
+        subtitle: '',
+        description: s.description,
+        kind: 'phrase',
+        count: data.phrases.filter((p) => p.scene === s.id).length,
+      })),
+      {
+        id: 'scene-all',
+        scene: 'all',
+        title: '全部场景',
+        subtitle: '',
+        description: '混合练习所有场景的会话用语',
+        kind: 'phrase',
+        count: data.phrases.length,
+      },
+    ],
+  }
+}
 
 function normalize(data, language) {
   if (!Array.isArray(data.words)) throw new Error('词库格式不正确')
@@ -63,63 +116,97 @@ function normalize(data, language) {
 export const useVocabularyStore = defineStore('vocabulary', () => {
   const saved = readStorage('word-flip-preferences', {}) || {}
   const language = ref(saved.language === 'ja' ? 'ja' : 'en')
+  const sources = ref({
+    en: saved.sources?.en === 'phrases' ? 'phrases' : 'words',
+    ja: saved.sources?.ja === 'phrases' ? 'phrases' : 'words',
+  })
+  const phraseSelections = ref({
+    en: saved.phraseSelections?.en || 'scene-restaurant',
+    ja: saved.phraseSelections?.ja || 'scene-restaurant',
+  })
+  const hints = ref({
+    soundHint: saved.hints?.soundHint !== false,
+    romaji: saved.hints?.romaji !== false,
+  })
   const selections = ref({
     en: saved.selections?.en || 'cet4',
     ja: saved.selections?.ja || 'all',
   })
   const pairs = ref([6, 8, 12].includes(saved.pairs) ? saved.pairs : 8)
-  const data = shallowReactive({ en: null, ja: null })
-  const loading = ref({ en: false, ja: false })
-  const errors = ref({ en: '', ja: '' })
+  const data = shallowReactive({ en: null, ja: null, 'en-phrases': null, 'ja-phrases': null })
+  const loading = ref({ en: false, ja: false, 'en-phrases': false, 'ja-phrases': false })
+  const errors = ref({ en: '', ja: '', 'en-phrases': '', 'ja-phrases': '' })
   const pending = {}
 
-  const books = computed(() => data[language.value]?.books || [])
-  const bookId = computed(() => selections.value[language.value])
+  const isPhrases = computed(() => sources.value[language.value] === 'phrases')
+  const activeKey = computed(() => sourceKey(language.value, sources.value[language.value]))
+  const books = computed(() => data[activeKey.value]?.books || [])
+  const bookId = computed(() =>
+    isPhrases.value
+      ? phraseSelections.value[language.value]
+      : selections.value[language.value],
+  )
   const currentBook = computed(() => books.value.find((b) => b.id === bookId.value))
-  const modeKey = computed(() => [language.value, bookId.value, pairs.value].join(':'))
 
-  async function load(lang = language.value) {
-    if (data[lang]) return data[lang]
-    if (pending[lang]) return pending[lang]
-    loading.value[lang] = true
-    errors.value[lang] = ''
-    pending[lang] = (async () => {
+  function roundSize(book, requested = pairs.value) {
+    return book?.kind === 'phrase' ? Math.min(requested, book.count) : requested
+  }
+  const activePairs = computed(() => roundSize(currentBook.value))
+  const modeKey = computed(() => [language.value, bookId.value, activePairs.value].join(':'))
+
+  async function load(lang = language.value, source = 'words') {
+    const key = sourceKey(lang, source)
+    if (data[key]) return data[key]
+    if (pending[key]) return pending[key]
+    loading.value[key] = true
+    errors.value[key] = ''
+    pending[key] = (async () => {
       try {
-        const response = await fetch(import.meta.env.BASE_URL + 'data/' + files[lang])
+        const response = await fetch(import.meta.env.BASE_URL + 'data/' + files[key])
         if (!response.ok) throw new Error('HTTP ' + response.status)
-        const result = normalize(await response.json(), lang)
-        data[lang] = result
-        if (!result.books.some((b) => b.id === selections.value[lang])) {
-          selections.value[lang] = result.books[0]?.id || ''
+        const json = await response.json()
+        const result = source === 'phrases' ? normalizePhrases(json, lang) : normalize(json, lang)
+        data[key] = result
+        const target = source === 'phrases' ? phraseSelections : selections
+        if (!result.books.some((b) => b.id === target.value[lang])) {
+          target.value[lang] = result.books[0]?.id || ''
         }
         return result
       } catch (error) {
-        errors.value[lang] = '词库加载失败，请检查网络连接后重试。'
+        errors.value[key] = '词库加载失败，请检查网络连接后重试。'
         throw error
       } finally {
-        loading.value[lang] = false
-        delete pending[lang]
+        loading.value[key] = false
+        delete pending[key]
       }
     })()
-    return pending[lang]
+    return pending[key]
   }
 
   function bookWords(lang, id) {
+    if (id.startsWith('scene-')) {
+      const words = data[sourceKey(lang, 'phrases')]?.words || []
+      return id === 'scene-all' ? words : words.filter((w) => 'scene-' + w.category === id)
+    }
     const words = data[lang]?.words || []
     if (lang === 'en') return words.filter((w) => w.books.includes(id))
     return id === 'all' ? words : words.filter((w) => w.category === id)
   }
 
   function selectBook(id) {
-    selections.value[language.value] = id
+    const target = isPhrases.value ? phraseSelections : selections
+    target.value[language.value] = id
   }
 
   watch(
-    [language, selections, pairs],
+    [language, selections, pairs, sources, phraseSelections, hints],
     () => writeStorage('word-flip-preferences', {
       language: language.value,
       selections: selections.value,
       pairs: pairs.value,
+      sources: sources.value,
+      phraseSelections: phraseSelections.value,
+      hints: hints.value,
     }),
     { deep: true },
   )
@@ -127,6 +214,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   return {
     language, selections, pairs, data, loading, errors,
     books, bookId, currentBook, modeKey,
+    sources, phraseSelections, hints, isPhrases, activeKey, activePairs, roundSize,
     load, bookWords, selectBook,
   }
 })

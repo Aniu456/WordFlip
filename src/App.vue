@@ -1,7 +1,10 @@
 <script setup>
 import { RouterLink, RouterView } from "vue-router"
 
+import { useVocabularyStore } from './stores/vocabulary'
+
 const base = import.meta.env.BASE_URL
+const vocab = useVocabularyStore()
 </script>
 
 <template>
@@ -12,7 +15,10 @@ const base = import.meta.env.BASE_URL
           <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
           <span>WordFlip</span>
         </RouterLink>
-        <span class="header-note">英语 <b>·</b> 日语</span>
+        <nav class="main-nav" aria-label="主导航">
+          <RouterLink to="/" :class="{ active: ['home', 'game', 'result'].includes($route.name) }">翻牌游戏</RouterLink>
+          <RouterLink :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.phraseSelections[vocab.language] === 'scene-all' ? 'restaurant' : vocab.phraseSelections[vocab.language].replace('scene-', '') } }" :class="{ active: $route.name === 'phrases' }">场景会话</RouterLink>
+        </nav>
       </div>
     </header>
     <RouterView />
@@ -129,5 +135,12 @@ const base = import.meta.env.BASE_URL
     padding-top: 28px;
     font-size: 11px;
   }
+}
+.main-nav { display: flex; align-items: center; gap: 6px; }
+.main-nav a { padding: 7px 12px; border-radius: 9px; text-decoration: none; color: var(--muted); font-size: 14px; }
+.main-nav a.active { background: var(--soft); color: var(--accent); font-weight: 600; }
+@media (max-width: 600px) {
+  .main-nav { gap: 2px; }
+  .main-nav a { padding: 6px 8px; font-size: 13px; }
 }
 </style>

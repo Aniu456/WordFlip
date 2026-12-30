@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { difficulties, useVocabularyStore } from '@/stores/vocabulary'
 import { useGameStore } from '@/stores/game'
@@ -11,14 +11,25 @@ const router = useRouter()
 const starting = ref(false)
 const error = ref('')
 
-function load(lang = vocab.language) {
-  vocab.load(lang).catch(() => {})
+function load() {
+  vocab.load(vocab.language, vocab.sources[vocab.language]).catch(() => {})
 }
 onMounted(() => load())
-watch(() => vocab.language, (lang) => {
+watch(() => vocab.activeKey, () => {
   error.value = ''
-  load(lang)
+  load()
 })
+
+const availableDifficulties = computed(() =>
+  difficulties.map((d) => {
+    const n = vocab.roundSize(vocab.currentBook, d.pairs)
+    return { ...d, actual: n, description: n * 2 + ' 张卡片' }
+  }),
+)
+
+function setSource(source) {
+  vocab.sources[vocab.language] = source
+}
 
 async function start() {
   if (starting.value) return
@@ -77,12 +88,16 @@ async function start() {
 
       <fieldset>
         <legend><span>02</span> 选择词库</legend>
-        <div v-if="vocab.loading[vocab.language]" class="load-state" role="status">正在加载词库…</div>
-        <div v-else-if="vocab.errors[vocab.language]" class="load-state error" role="alert">
-          {{ vocab.errors[vocab.language] }}
+        <div class="source-tabs" role="group" aria-label="学习内容">
+          <button type="button" :class="{ active: !vocab.isPhrases }" :aria-pressed="!vocab.isPhrases" :disabled="starting" @click="setSource('words')">单词词库</button>
+          <button type="button" :class="{ active: vocab.isPhrases }" :aria-pressed="vocab.isPhrases" :disabled="starting" @click="setSource('phrases')">场景会话</button>
+        </div>
+        <div v-if="vocab.loading[vocab.activeKey]" class="load-state" role="status">正在加载词库…</div>
+        <div v-else-if="vocab.errors[vocab.activeKey]" class="load-state error" role="alert">
+          {{ vocab.errors[vocab.activeKey] }}
           <button type="button" class="text-button" @click="load()">重试</button>
         </div>
-        <div v-else class="book-grid" :class="{ categories: vocab.language === 'ja' }">
+        <div v-else class="book-grid" :class="{ categories: vocab.language === 'ja' && !vocab.isPhrases, scenes: vocab.isPhrases }">
           <button
             v-for="book in vocab.books"
             :key="book.id"
@@ -93,10 +108,14 @@ async function start() {
             :disabled="starting"
             @click="vocab.selectBook(book.id)"
           >
-            <span class="book-subtitle" v-if="vocab.language === 'en'">{{ book.subtitle }}</span>
+            <span class="book-subtitle" v-if="vocab.language === 'en' && !vocab.isPhrases">{{ book.subtitle }}</span>
             <strong>{{ book.title }}</strong>
-            <small>{{ book.count.toLocaleString('zh-CN') }} 个单词</small>
+            <small>{{ book.count.toLocaleString('zh-CN') }} {{ vocab.isPhrases ? '句' : '个单词' }}</small>
           </button>
+        </div>
+        <div v-if="vocab.isPhrases && vocab.currentBook" class="scene-link">
+          <span>每局随机抽取句子；想按对话顺序学习，可以先看点读卡片。</span>
+          <RouterLink :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.currentBook.scene === 'all' ? 'restaurant' : vocab.currentBook.scene } }">查看点读卡片 →</RouterLink>
         </div>
       </fieldset>
 
@@ -104,7 +123,7 @@ async function start() {
         <legend><span>03</span> 选择难度</legend>
         <div class="difficulty-grid">
           <button
-            v-for="d in difficulties"
+            v-for="d in availableDifficulties"
             :key="d.pairs"
             type="button"
             class="difficulty-option"
@@ -114,11 +133,12 @@ async function start() {
             @click="vocab.pairs = d.pairs"
           >
             <strong>{{ d.label }}</strong>
-            <span>{{ d.pairs }} 对 <small>· {{ d.description }}</small></span>
+            <span>{{ d.actual }} 对 <small>· {{ d.description }}</small></span>
           </button>
         </div>
       </fieldset>
 
+      <p v-if="vocab.isPhrases && vocab.currentBook && vocab.currentBook.count < 12" class="difficulty-note">每个场景有 {{ vocab.currentBook.count }} 句，挑战模式使用该场景的全部句子；选择「全部场景」可玩 12 对。</p>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <div class="start-row">
         <div class="record">
@@ -128,7 +148,7 @@ async function start() {
           </strong>
           <span v-else class="muted">还没有记录，来挑战第一次吧</span>
         </div>
-        <button type="button" class="button primary start-button" :disabled="starting || !vocab.currentBook || vocab.loading[vocab.language]" @click="start">
+        <button type="button" class="button primary start-button" :disabled="starting || !vocab.currentBook || vocab.loading[vocab.activeKey]" @click="start">
           {{ starting ? '正在开始…' : '开始翻牌' }} <span aria-hidden="true">→</span>
         </button>
       </div>
@@ -253,5 +273,17 @@ legend span { color: var(--accent); font-size: 12px; margin-right: 7px; font-var
   .record { flex-direction: row; justify-content: space-between; align-items: center; gap: 10px; }
   .start-button { width: 100%; }
   .how-to { grid-template-columns: 1fr; gap: 15px; }
+}
+.source-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 12px; background: #f3f3ec; border-radius: 11px; }
+.source-tabs button { border: 0; border-radius: 8px; background: transparent; padding: 8px 16px; font-size: 14px; color: var(--muted); }
+.source-tabs button.active { background: white; color: var(--accent); font-weight: 650; box-shadow: 0 1px 4px rgba(39,57,47,.1); }
+.scene-link { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+.scene-link a { color: var(--accent); font-weight: 600; text-decoration: none; }
+.difficulty-note { margin-top: 10px; color: var(--muted); font-size: 12px; }
+@media (min-width: 761px) {
+  .book-grid.scenes { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+  .book-grid.scenes { grid-template-columns: repeat(2, 1fr); }
 }
 </style>

@@ -1,10 +1,20 @@
-# WordFlip
+# WordFlip · 英语与日语翻牌游戏
 
-使用 Vue 3、Pinia、Vue Router 和 Vite 开发的英语、日语单词翻牌配对游戏。
+**[开始翻牌](https://wordflip.benny.ltd/)** · [英语点读](https://wordflip.benny.ltd/phrases/en/restaurant) · [日语点读](https://wordflip.benny.ltd/phrases/ja/restaurant) · [语音试听](https://wordflip.benny.ltd/audio/credits.html)
 
-[在线体验](https://aniu456.github.io/WordFlip/) · [语音试听与来源](https://aniu456.github.io/WordFlip/audio/credits.html)
+翻开卡片，把英语或日语和中文释义配成一对。也可以先听餐厅、问路、购物等场景对话，再用同一组句子玩翻牌。手机和电脑都能直接打开，无需注册。
 
-## 运行
+- **单词**：9,403 个英语词，覆盖四级、六级和托福；400 个日语词，分为 10 个日常分类。
+- **会话**：英日共 12 个场景、120 句对话，支持常速、慢速和中文谐音。
+- **发音**：4,942 条真人录音，其余词条和会话使用预生成语音。详见[语音来源和许可](https://wordflip.benny.ltd/audio/credits.html)。
+
+**GitHub Pages 备用入口：** [翻牌游戏](https://aniu456.github.io/WordFlip/) · [英语点读](https://aniu456.github.io/WordFlip/#/phrases/en/restaurant) · [日语点读](https://aniu456.github.io/WordFlip/#/phrases/ja/restaurant) · [语音试听](https://aniu456.github.io/WordFlip/audio/credits.html)
+
+两个站点分别保存本机的练习偏好和最佳成绩。
+
+## 本地运行
+
+使用 Vue 3、Pinia、Vue Router 和 Vite 开发。
 
 ```sh
 pnpm install

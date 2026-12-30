@@ -7,11 +7,22 @@ const props = defineProps({
   card: { type: Object, required: true },
   index: { type: Number, required: true },
   showSoundHint: { type: Boolean, default: true },
+  faceUp: Boolean,
+  suggested: Boolean,
   mismatch: { type: Boolean, default: false },
 })
 const emit = defineEmits(['flip'])
 const w = computed(() => props.card.word)
-const visible = computed(() => props.card.open || props.card.matched)
+const visible = computed(() => props.faceUp || props.card.open || props.card.matched)
+const selectable = computed(() => !props.card.matched && (props.faceUp || !props.card.open))
+const label = computed(() => {
+  const prefix = props.suggested ? '选这张，' : ''
+  if (!visible.value) return `${prefix}翻开第 ${props.index + 1} 张卡片`
+  const text = props.card.type === 'meaning'
+    ? `中文：${w.value.meaning}`
+    : `${w.value.language === 'ja' ? '日语' : '英语'}：${w.value.word}`
+  return prefix + text
+})
 const wordSize = computed(() => {
   const n = [...w.value.word].length
   if (props.card.type === 'meaning') {
@@ -26,18 +37,22 @@ const wordSize = computed(() => {
 <template>
   <div
     class="memory-card"
-    :class="{ 'phrase-memory': w.kind === 'phrase', revealed: visible, matched: card.matched, mismatch, meaning: card.type === 'meaning' }"
+    :class="{
+      'phrase-memory': w.kind === 'phrase', 'face-up': faceUp, revealed: visible,
+      selected: faceUp && card.open && !card.matched && !mismatch,
+      matched: card.matched, suggested, mismatch, meaning: card.type === 'meaning',
+    }"
   >
     <button
       type="button"
       class="flip-control"
-      :aria-label="visible ? (card.type === 'word' ? w.word : w.meaning) : '翻开第 ' + (index + 1) + ' 张卡片'"
-      :aria-pressed="visible"
-      :aria-disabled="visible"
-      @click="!visible && emit('flip', card.uid)"
+      :aria-label="label"
+      :aria-pressed="card.open"
+      :aria-disabled="!selectable"
+      @click="selectable && emit('flip', card.uid)"
     ></button>
     <div class="card-inner">
-      <div class="card-face card-back" aria-hidden="true">
+      <div v-if="!faceUp" class="card-face card-back" aria-hidden="true">
         <span class="back-corner">{{ String(index + 1).padStart(2, '0') }}</span>
         <svg class="back-symbol" viewBox="0 0 112 82" fill="none">
           <path fill="#c6f4ff" d="M11 41Q12 50 19 51Q12 52 11 61Q10 52 3 51Q10 50 11 41ZM96 9Q97 19 105 20Q97 21 96 31Q95 21 87 20Q95 19 96 9Z" />
@@ -252,7 +267,34 @@ const wordSize = computed(() => {
   z-index: 1;
   scroll-margin-top: 78px;
 }
-.revealed .flip-control { pointer-events: none; }
+.flip-control[aria-disabled="true"] { pointer-events: none; }
+.face-up .card-inner, .face-up .card-front { transform: none; transform-style: flat; }
+.face-up .card-speaker { position: relative; z-index: 2; }
+.selected .card-front {
+  --edge: #1956c5;
+  background: #dfedff;
+  --bevel: inset 0 0 0 3px #75aaff;
+}
+.suggested .card-face {
+  outline: 4px solid #ffac15;
+  outline-offset: 1px;
+}
+.suggested { scroll-margin-block: 150px 18px; }
+.suggested::after {
+  content: "选这张";
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--gold);
+  border: 2px solid var(--text);
+  border-radius: 20px;
+  padding: 0 7px;
+  font-size: 12px;
+  font-weight: 750;
+  pointer-events: none;
+}
 .reward {
   position: absolute;
   inset: 0 0 auto;

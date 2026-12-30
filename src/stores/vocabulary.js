@@ -1,8 +1,8 @@
 import { computed, ref, shallowReactive, watch } from 'vue'
 import { defineStore } from 'pinia'
-import { cleanMeaning, readStorage, writeStorage } from '@/utils/vocabulary'
-import { englishHint } from '@/utils/englishHint'
-import { japaneseHint } from '@/utils/japaneseHint'
+import { cleanMeaning, readStorage, writeStorage } from '../utils/vocabulary.js'
+import { englishHint } from '../utils/englishHint.js'
+import { japaneseHint } from '../utils/japaneseHint.js'
 
 export const difficulties = [
   { pairs: 6, label: '简单' },
@@ -19,6 +19,11 @@ const files = {
 
 export function sourceKey(lang, source = 'words') {
   return source === 'phrases' ? lang + '-phrases' : lang
+}
+
+export function scoreKey(language, book, count, faceUp) {
+  // 保留旧版翻牌成绩的键。
+  return [language, book, count].join(':') + (faceUp ? ':open' : '')
 }
 
 function normalizePhrases(data, language) {
@@ -137,6 +142,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
     ja: saved.selections?.ja || 'all',
   })
   const pairs = ref([6, 8, 12].includes(saved.pairs) ? saved.pairs : 8)
+  const faceUp = ref(saved.faceUp === true)
   const data = shallowReactive({ en: null, ja: null, 'en-phrases': null, 'ja-phrases': null })
   const loading = ref({ en: false, ja: false, 'en-phrases': false, 'ja-phrases': false })
   const errors = ref({ en: '', ja: '', 'en-phrases': '', 'ja-phrases': '' })
@@ -156,7 +162,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
     return book?.kind === 'phrase' ? Math.min(requested, book.count) : requested
   }
   const activePairs = computed(() => roundSize(currentBook.value))
-  const modeKey = computed(() => [language.value, bookId.value, activePairs.value].join(':'))
+  const modeKey = computed(() => scoreKey(language.value, bookId.value, activePairs.value, faceUp.value))
 
   async function load(lang = language.value, source = 'words') {
     const key = sourceKey(lang, source)
@@ -203,11 +209,12 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   }
 
   watch(
-    [language, selections, pairs, sources, phraseSelections, hints],
+    [language, selections, pairs, faceUp, sources, phraseSelections, hints],
     () => writeStorage('word-flip-preferences', {
       language: language.value,
       selections: selections.value,
       pairs: pairs.value,
+      faceUp: faceUp.value,
       sources: sources.value,
       phraseSelections: phraseSelections.value,
       hints: hints.value,
@@ -216,7 +223,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   )
 
   return {
-    language, selections, pairs, data, loading, errors,
+    language, selections, pairs, faceUp, data, loading, errors,
     books, bookId, currentBook, modeKey,
     sources, phraseSelections, hints, isPhrases, activeKey, activePairs, roundSize,
     load, bookWords, selectBook,

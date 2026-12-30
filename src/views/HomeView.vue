@@ -1,6 +1,7 @@
 <script setup>
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
+import ModeSwitch from '@/components/ModeSwitch.vue'
 import { difficulties, useVocabularyStore } from '@/stores/vocabulary'
 import { useGameStore } from '@/stores/game'
 import { formatTime } from '@/utils/vocabulary'
@@ -149,12 +150,15 @@ async function start() {
         </div>
 
         <p v-if="error" class="error" role="alert">{{ error }}</p>
-        <button type="button" class="button primary start-button" :disabled="starting || !vocab.currentBook || vocab.loading[vocab.activeKey]" @click="start">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M5 4a2 2 0 0 1 3-2l13 8a2.3 2.3 0 0 1 0 4L8 22a2 2 0 0 1-3-2Z" />
-          </svg>
-          {{ starting ? '正在开始…' : '开始翻牌' }}
-        </button>
+        <div class="launch">
+          <ModeSwitch :disabled="starting" />
+          <button type="button" class="button primary start-button" :disabled="starting || !vocab.currentBook || vocab.loading[vocab.activeKey]" @click="start">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M5 4a2 2 0 0 1 3-2l13 8a2.3 2.3 0 0 1 0 4L8 22a2 2 0 0 1-3-2Z" />
+            </svg>
+            {{ starting ? '正在开始…' : vocab.isPhrases ? '配对＋拼句' : vocab.faceUp ? '开始配对' : '开始翻牌' }}
+          </button>
+        </div>
       </div>
     </section>
   </main>
@@ -280,12 +284,12 @@ legend, .content-heading { margin-bottom: 11px; }
 .scene-link:hover { text-decoration: underline; }
 .difficulty-option { gap: 9px; min-height: 56px; }
 .level { width: 26px; }
+.launch { display: flex; gap: var(--gap); align-items: center; }
 .start-button {
   min-height: 60px;
-  width: min(70%, 360px);
-  justify-self: center;
+  flex: 1;
+  padding-inline: 6px;
   font-size: 21px;
-  margin-top: 7px;
   letter-spacing: .05em;
   border-width: 3px;
   border-radius: 22px;
@@ -325,11 +329,13 @@ legend, .content-heading { margin-bottom: 11px; }
   .difficulty-option { display: grid; grid-template-columns: auto auto; gap: 2px 5px; }
   .difficulty-option small { grid-column: 1 / -1; }
   .level { width: 20px; }
-  .start-button { width: 90%; min-height: 50px; font-size: 18px; margin-top: 2px; border-width: 2px; }
+  .start-button { min-height: 50px; font-size: 16px; gap: 5px; margin-top: 2px; border-width: 2px; }
+  .start-button svg { width: 18px; }
 }
 @media (max-width: 360px) {
   .categories .book-option { font-size: 12px; }
   .source-tabs button { padding-inline: 7px; }
+  .start-button svg { display: none; }
 }
 @media (max-width: 570px) and (max-height: 720px) {
   .home { padding-top: 48px; }

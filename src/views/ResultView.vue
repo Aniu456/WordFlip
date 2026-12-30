@@ -1,15 +1,28 @@
 <script setup>
-import { ref, onBeforeUnmount } from 'vue'
+import { ref, onBeforeUnmount, nextTick } from 'vue'
 import { useRouter } from 'vue-router'
 import PronunciationList from '@/components/PronunciationList.vue'
+import RecallQuiz from '@/components/RecallQuiz.vue'
 import { useGameStore } from '@/stores/game'
+import { useVocabularyStore } from '@/stores/vocabulary'
 import { formatTime } from '@/utils/vocabulary'
 import { stopSpeaking } from '@/utils/speech'
 
 const game = useGameStore()
+const vocab = useVocabularyStore()
 const router = useRouter()
 const starting = ref(false)
 const error = ref('')
+const title = ref(null)
+
+async function advance(firstTry) {
+  game.advanceReview(firstTry)
+  if (game.status === 'finished') {
+    await nextTick()
+    title.value?.focus({ preventScroll: true })
+    window.scrollTo(0, 0)
+  }
+}
 
 async function again() {
   if (starting.value) return
@@ -29,16 +42,28 @@ onBeforeUnmount(stopSpeaking)
 </script>
 
 <template>
-  <main v-if="game.mode && game.status === 'finished'" class="container result-page">
+  <RecallQuiz
+    v-if="game.status === 'reviewing'"
+    :key="game.reviewed"
+    :word="game.reviewWords[game.reviewed]"
+    :words="game.words"
+    :number="game.reviewed + 1"
+    :total="game.reviewWords.length"
+    :show-sound-hint="vocab.hints.soundHint"
+    @solved="advance"
+  />
+  <main v-else-if="game.mode && game.status === 'finished'" class="container result-page">
     <section class="panel summary">
-      <h1>全部配对！</h1>
-      <p>{{ game.mode.language === 'ja' ? '日语' : '英语' }} · {{ game.mode.title }}</p>
+      <h1 ref="title" tabindex="-1">{{ game.reviewed ? '练习完成！' : '全部配对！' }}</h1>
+      <p>{{ game.mode.language === 'ja' ? '日语' : '英语' }} · {{ game.mode.title }} · {{ game.mode.faceUp ? '明牌模式' : '经典翻牌' }}</p>
       <div class="result-stats">
-        <div><strong>{{ formatTime(game.seconds) }}</strong>用时</div>
+        <div><strong>{{ formatTime(game.seconds) }}</strong>配对用时</div>
         <div><strong>{{ game.moves }}</strong>步数</div>
         <div><strong>{{ game.words.length }}</strong>配对数</div>
       </div>
-      <p v-if="game.isNewRecord" class="new-record">✦ 新纪录！</p>
+      <p v-if="game.reviewed" class="review-score">复习 {{ game.reviewed }} 题 · 首次答对 {{ game.firstTryCount }} 题</p>
+      <p v-if="game.hinted.size" class="best">本局使用了配对提示，不计入最佳成绩</p>
+      <p v-else-if="game.isNewRecord" class="new-record">✦ 新纪录！</p>
       <p v-else-if="game.currentBest" class="best">最佳成绩：{{ game.currentBest.moves }} 步 · {{ formatTime(game.currentBest.seconds) }}</p>
       <p v-if="error" class="error" role="alert">{{ error }}</p>
       <div class="actions">
@@ -78,6 +103,7 @@ h1 {
 .result-stats div + div { border-left: 2px solid var(--line); }
 .result-stats strong { font-size: clamp(22px, 6vw, 30px); color: #275ebd; font-variant-numeric: tabular-nums; }
 .new-record { color: #985509; font-weight: 750; }
+.review-score { color: #137258; font-weight: 750; margin-bottom: 5px; }
 .best { font-size: 14px; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 16px; }
 .actions .button { min-width: 140px; }

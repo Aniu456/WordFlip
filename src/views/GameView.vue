@@ -1,20 +1,24 @@
 <script setup>
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import MemoryCard from '@/components/MemoryCard.vue'
 import { useGameStore } from '@/stores/game'
 import { useVocabularyStore } from '@/stores/vocabulary'
 import { formatTime } from '@/utils/vocabulary'
-import { loadRecordingIndex, speechError, stopSpeaking } from '@/utils/speech'
+import { loadRecordingIndex, speak, speakingId, speechError, stopSpeaking } from '@/utils/speech'
 
 const game = useGameStore()
 const vocab = useVocabularyStore()
 const router = useRouter()
 let finishTimer = null
+const readyToFinish = ref(false)
 const starting = ref(false)
 const error = ref('')
 const round = ref(0)
 const lastMatchedMove = ref(0)
+const board = ref(null)
+const selected = computed(() => game.selectedCard?.word)
+const boardDone = computed(() => game.status === 'reviewing' || game.status === 'finished')
 
 if (game.mode?.kind === 'word') loadRecordingIndex()
 
@@ -23,21 +27,46 @@ watch(() => game.matchedCount, () => {
 })
 
 const message = computed(() => {
-  if (game.status === 'finished') return '全部配对！'
+  if (boardDone.value) return '全部配对！'
   if (game.locked) return '再试一次'
+  if (game.mode.faceUp && game.selectedCard) return game.selectedCard.type === 'word' ? '找中文' : '找原文'
   if (game.flipped.length) return '再翻一张'
   if (game.moves && game.moves === lastMatchedMove.value) return '配对成功！'
-  return '翻牌配对'
+  return game.mode.faceUp ? '明牌配对' : '翻牌配对'
 })
 
-watch(
-  () => game.status,
-  (status) => {
-    if (status === 'finished') {
-      finishTimer = setTimeout(() => router.replace({ name: 'result' }), 850)
-    }
-  },
-)
+function choose(card) {
+  if (game.locked || game.status !== 'playing') return
+  game.flip(card.uid)
+  if (game.mode.faceUp && card.type === 'word' && card.open) speak(card.word)
+}
+
+async function help() {
+  game.toggleHint()
+  if (!game.hintVisible) return
+  speak(selected.value)
+  await nextTick()
+  const target = board.value?.querySelector('.suggested')
+  target?.querySelector('.flip-control')?.focus({ preventScroll: true })
+  target?.scrollIntoView({ block: 'nearest' })
+}
+
+function showResult() {
+  clearTimeout(finishTimer)
+  if (boardDone.value) router.replace({ name: 'result' })
+}
+
+watch(boardDone, (done) => {
+  if (!done) return
+  // 留出最后一张牌的朗读时间，同时避免音频加载失败卡住结算。
+  finishTimer = setTimeout(() => {
+    readyToFinish.value = true
+    finishTimer = setTimeout(showResult, 4000)
+  }, 850)
+})
+watch([readyToFinish, speakingId], ([ready, speaking]) => {
+  if (ready && !speaking) showResult()
+})
 
 async function restart() {
   if (starting.value) return
@@ -90,7 +119,7 @@ onBeforeUnmount(() => {
       class="game-button restart"
       aria-label="重新开始"
       title="重新开始"
-      :disabled="starting || game.status === 'finished'"
+      :disabled="starting || boardDone"
       @click="restart"
     >
       <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -128,19 +157,50 @@ onBeforeUnmount(() => {
           <div :style="{ width: (game.matchedCount / game.mode.pairs * 100) + '%' }"></div>
         </div>
       </div>
+      <div class="coach">
+        <div class="clue" aria-live="polite">
+          <template v-if="game.hintVisible && selected">
+            <strong :lang="selected.language">{{ selected.word }}</strong>
+            <span> → {{ selected.meaning }}</span>
+          </template>
+          <template v-else-if="selected">
+            <strong>{{ game.selectedCard.type === 'word' ? selected.word : selected.meaning }}</strong>
+          </template>
+          <template v-else-if="boardDone">{{ game.status === 'reviewing' ? '配对完成，接下来试试自己答！' : '配对完成！' }}</template>
+          <template v-else-if="game.mode.kind === 'phrase'">{{ game.mode.faceUp ? '点外语听发音，配对后练拼句' : '先翻牌配对，再听音拼句' }}</template>
+          <template v-else-if="game.mode.faceUp">点外语牌听发音，再找中文</template>
+          <template v-else>翻开一张牌，可以查看提示</template>
+        </div>
+        <button
+          type="button"
+          class="game-button help"
+          title="查看本对的原文和中文，使用后本局不计入最佳成绩"
+          :disabled="!selected || game.locked"
+          :aria-pressed="game.hintVisible"
+          @click="help"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 17c0-3-4-3-4-9a7 7 0 0 1 14 0c0 6-4 6-4 9Z" fill="#ffda57" />
+            <path d="M10 20h4m-3 3h2M10 9l2 2 2-2m-2 2v5" />
+          </svg>
+          {{ game.hintVisible ? '收起提示' : '不认识' }}
+        </button>
+      </div>
     </div>
 
     <p v-if="error || speechError" class="error" role="alert">{{ error || speechError }}</p>
 
-    <div :key="round" class="board" :class="['pairs-' + game.mode.pairs, { 'phrase-board': game.mode.kind === 'phrase' }]">
+    <div ref="board" :key="round" class="board" :class="['pairs-' + game.mode.pairs, { 'phrase-board': game.mode.kind === 'phrase' }]">
       <MemoryCard
         v-for="(card, index) in game.cards"
         :key="card.uid"
         :card="card"
         :index="index"
+        :face-up="game.mode.faceUp"
+        :suggested="game.hintVisible && !game.locked && card.pairId === selected?.id && !card.open"
         :show-sound-hint="vocab.hints.soundHint"
         :mismatch="game.locked && game.flipped.includes(card.uid)"
-        @flip="game.flip"
+        @flip="choose(card)"
       />
     </div>
   </main>
@@ -245,6 +305,25 @@ h1 span { padding: 4px 8px; border-radius: 9px; background: #ffffffa6; }
   border-radius: inherit;
   transition: width .35s ease-out;
 }
+.coach {
+  display: flex;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px 0;
+  margin-top: 7px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--muted);
+}
+.clue { flex: 1; overflow-wrap: anywhere; }
+.clue strong { color: #215abe; }
+.clue span { color: var(--text); font-weight: 700; }
+.help.game-button { background: #fff7db; font-size: 13px; font-weight: 750; height: 32px; padding: 0 10px; box-shadow: 0 2px var(--text); }
+.help.game-button:disabled { opacity: .55; }
+.help.game-button svg { width: 16px; }
+.help.game-button[aria-pressed="true"] { background: var(--gold); }
+.board :deep(.flip-control), .board :deep(.card-speaker) { scroll-margin-top: 150px; }
 .game-page > .error { margin: 0; text-align: center; }
 .board {
   --cols: 4;
@@ -282,6 +361,8 @@ h1 span { padding: 4px 8px; border-radius: 9px; background: #ffffffa6; }
   .phrase-board.pairs-8 > :last-child { grid-column: 2; }
 }
 @media (max-width: 540px) {
+  .coach { padding-inline: 9px; font-size: 13px; gap: 6px; }
+  .help.game-button { padding-inline: 6px; }
   h1 { flex-direction: column; align-items: start; gap: 1px; font-size: 16px; }
   h1 span { padding: 0; font-size: 11px; background: none; }
   .hint-toggle { font-size: 12px; }

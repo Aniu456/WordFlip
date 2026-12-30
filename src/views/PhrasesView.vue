@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import PronunciationList from '@/components/PronunciationList.vue'
+import ModeSwitch from '@/components/ModeSwitch.vue'
 import { useVocabularyStore } from '@/stores/vocabulary'
 import { useGameStore } from '@/stores/game'
 import { stopSpeaking } from '@/utils/speech'
@@ -112,7 +113,8 @@ onBeforeUnmount(stopSpeaking)
         </PronunciationList>
         <p v-if="error" class="error" role="alert">{{ error }}</p>
         <div class="practice">
-          <button type="button" class="button primary" :disabled="starting" @click="play">用本场景玩翻牌</button>
+          <ModeSwitch :disabled="starting" />
+          <button type="button" class="button primary" :disabled="starting" @click="play">配对＋听音拼句</button>
           <RouterLink to="/" class="button secondary">返回首页</RouterLink>
         </div>
       </template>

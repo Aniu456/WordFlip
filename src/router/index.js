@@ -24,10 +24,11 @@ const router = createRouter({
 
 router.beforeEach((to) => {
   const game = useGameStore()
+  const hasResult = game.status === 'reviewing' || game.status === 'finished'
   if (to.name === 'game' && game.status !== 'playing') {
-    return game.status === 'finished' ? { name: 'result' } : { name: 'home' }
+    return hasResult ? { name: 'result' } : { name: 'home' }
   }
-  if (to.name === 'result' && game.status !== 'finished') {
+  if (to.name === 'result' && !hasResult) {
     return { name: game.status === 'playing' ? 'game' : 'home' }
   }
 })

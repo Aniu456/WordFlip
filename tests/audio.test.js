@@ -6,6 +6,7 @@ import english from '../public/data/wordbooks.json' with { type: 'json' }
 import japanese from '../public/data/japanese.json' with { type: 'json' }
 import enPhrases from '../public/data/phrases-en.json' with { type: 'json' }
 import jaPhrases from '../public/data/phrases-ja.json' with { type: 'json' }
+import { talks } from '../src/data/talks.js'
 
 test('每个词条和会话都有唯一 MP3，所有真人录音均可追溯来源', () => {
   const expected = new Set([
@@ -13,6 +14,7 @@ test('每个词条和会话都有唯一 MP3，所有真人录音均可追溯来�
     ...japanese.words.map(w => w.id),
     ...enPhrases.phrases.map(w => w.id),
     ...jaPhrases.phrases.map(w => w.id),
+    ...talks.flatMap(talk => talk.words.map(w => w.id)),
   ])
   const credited = new Set(Object.keys(recordings))
   for (const { name, files } of audioPacks()) {

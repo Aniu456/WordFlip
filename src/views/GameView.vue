@@ -335,6 +335,8 @@ h1 span { padding: 4px 8px; border-radius: 9px; background: #ffffffa6; }
 }
 .pairs-6 { --card-height: clamp(142px, 27svh - 38px, 204px); }
 .phrase-board { --card-height: clamp(172px, 23svh, 208px); }
+.pairs-2, .pairs-4 { --cols: 2; }
+.pairs-3 { --cols: 3; }
 @media (min-width: 960px) {
   .pairs-10 { --cols: 5; }
   .pairs-12:not(.phrase-board) { --cols: 6; }
@@ -358,6 +360,7 @@ h1 span { padding: 4px 8px; border-radius: 9px; background: #ffffffa6; }
   .meter-heading { font-size: 12px; }
   .progress { height: 10px; }
   .phrase-board { --cols: 3; }
+  .pairs-2, .pairs-4 { --cols: 2; }
   .phrase-board.pairs-8 > :last-child { grid-column: 2; }
 }
 @media (max-width: 540px) {

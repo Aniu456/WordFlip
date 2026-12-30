@@ -42,7 +42,7 @@ router.afterEach((to, from, failure) => {
   document.title =
     to.name === 'game' ? '翻牌游戏 · WordFlip' :
     to.name === 'result' ? '本局复习 · WordFlip' :
-    to.name === 'phrases' ? '场景会话 · WordFlip' :
+    to.name === 'phrases' ? '点读卡片 · WordFlip' :
     'WordFlip · 英语与日语学习'
 })
 

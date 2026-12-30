@@ -70,7 +70,7 @@ onBeforeUnmount(stopSpeaking)
         <button type="button" class="button primary" :disabled="starting" @click="again">再来一局</button>
         <RouterLink
           v-if="game.mode.kind === 'phrase'"
-          :to="{ name: 'phrases', params: { language: game.mode.language, scene: game.mode.scene === 'all' ? game.words[0].category : game.mode.scene } }"
+          :to="{ name: 'phrases', params: { language: game.mode.language, scene: game.mode.scene } }"
           class="button secondary"
         >点读卡片</RouterLink>
         <RouterLink to="/" class="button secondary">返回首页</RouterLink>

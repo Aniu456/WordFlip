@@ -2,6 +2,8 @@
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import ModeSwitch from '@/components/ModeSwitch.vue'
+import ScenePicker from '@/components/ScenePicker.vue'
+import { talks } from '@/data/talks'
 import { difficulties, useVocabularyStore } from '@/stores/vocabulary'
 import { useGameStore } from '@/stores/game'
 import { formatTime } from '@/utils/vocabulary'
@@ -12,6 +14,7 @@ const router = useRouter()
 const starting = ref(false)
 const error = ref('')
 const best = computed(() => game.best[vocab.modeKey])
+const isTalk = computed(() => vocab.isPhrases && vocab.bookId.startsWith('scene-ted-'))
 const languages = [
   { id: 'en', name: '英语', icon: 'Aa' },
   { id: 'ja', name: '日语', icon: 'あ' },
@@ -22,6 +25,11 @@ function load() {
   vocab.load(vocab.language, vocab.sources[vocab.language]).catch(() => {})
 }
 watch(() => vocab.activeKey, load, { immediate: true })
+
+function selectPhrases(ted) {
+  vocab.sources[vocab.language] = 'phrases'
+  if (ted !== isTalk.value) vocab.selectBook(ted ? 'scene-ted-' + talks[0].id : 'scene-restaurant')
+}
 
 async function start() {
   if (starting.value) return
@@ -69,7 +77,8 @@ async function start() {
             <h2 id="content-title">练习内容</h2>
             <div class="switch-group source-tabs" role="group" aria-label="内容类型">
               <button type="button" :aria-pressed="!vocab.isPhrases" :disabled="starting" @click="vocab.sources[vocab.language] = 'words'">单词词库</button>
-              <button type="button" :aria-pressed="vocab.isPhrases" :disabled="starting" @click="vocab.sources[vocab.language] = 'phrases'">场景会话</button>
+              <button type="button" :aria-pressed="vocab.isPhrases && !isTalk" :disabled="starting" @click="selectPhrases(false)">场景会话</button>
+              <button v-if="vocab.language === 'en'" type="button" :aria-pressed="isTalk" :disabled="starting" @click="selectPhrases(true)">TED 演讲</button>
             </div>
           </div>
           <div v-if="vocab.loading[vocab.activeKey]" class="load-state" role="status">正在加载词库…</div>
@@ -77,7 +86,11 @@ async function start() {
             {{ vocab.errors[vocab.activeKey] }}
             <button type="button" class="text-button" @click="load">重试</button>
           </div>
-          <div v-else class="book-grid" :class="{ categories: vocab.language === 'ja' && !vocab.isPhrases, scenes: vocab.isPhrases }">
+          <div v-else-if="vocab.isPhrases && vocab.currentBook" class="scene-row">
+            <ScenePicker :books="vocab.books" :current="vocab.currentBook" :disabled="starting" @select="vocab.selectBook($event.id)" />
+            <RouterLink class="scene-link" :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.currentBook.scene } }">点读卡片 →</RouterLink>
+          </div>
+          <div v-else class="book-grid" :class="{ categories: vocab.language === 'ja' }">
             <button
               v-for="book in vocab.books"
               :key="book.id"
@@ -97,14 +110,9 @@ async function start() {
               </svg>
               <span>
                 {{ book.title }}
-                <small>{{ book.count.toLocaleString('zh-CN') }} {{ vocab.isPhrases ? '句' : '词' }}</small>
+                <small>{{ book.count.toLocaleString('zh-CN') }} 词</small>
               </span>
             </button>
-            <RouterLink
-              v-if="vocab.isPhrases && vocab.currentBook"
-              class="scene-link"
-              :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.currentBook.scene === 'all' ? 'restaurant' : vocab.currentBook.scene } }"
-            >点读卡片 →</RouterLink>
           </div>
         </div>
 
@@ -277,9 +285,10 @@ legend, .content-heading { margin-bottom: 11px; }
 .book-option:nth-child(2) .book-icon { color: #3985ed; }
 .book-option:nth-child(3) .book-icon { color: #9761e2; }
 .book-option small { display: block; margin-top: 2px; }
-.categories, .scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
-:is(.categories, .scenes) .book-option { font-size: 14px; padding: 11px 4px; text-align: center; }
-:is(.categories, .scenes) small { display: inline; margin-left: 4px; font-size: 12px; white-space: nowrap; }
+.categories { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.categories .book-option { font-size: 14px; padding: 11px 4px; text-align: center; }
+.categories small { display: inline; margin-left: 4px; font-size: 12px; white-space: nowrap; }
+.scene-row { display: flex; gap: var(--gap); align-items: center; }
 .scene-link { display: grid; place-items: center; font-size: 14px; font-weight: 650; color: #245ac4; text-decoration: none; }
 .scene-link:hover { text-decoration: underline; }
 .difficulty-option { gap: 9px; min-height: 56px; }
@@ -296,7 +305,7 @@ legend, .content-heading { margin-bottom: 11px; }
 }
 .load-state { padding: 26px 12px; text-align: center; background: var(--soft); border-radius: 12px; font-size: 14px; }
 @media (max-width: 730px) {
-  :is(.categories, .scenes) small { display: none; }
+  .categories small { display: none; }
 }
 @media (min-width: 571px) and (max-height: 800px) {
   .home { padding-block: 9svh 4px; }
@@ -304,7 +313,7 @@ legend, .content-heading { margin-bottom: 11px; }
   legend, .content-heading { margin-bottom: 8px; }
   .language-option { padding-block: 7px; }
   .book-option { padding-block: 10px; }
-  :is(.categories, .scenes) .book-option { padding-block: 7px; }
+  .categories .book-option { padding-block: 7px; }
   .start-button { margin-top: 1px; min-height: 54px; }
 }
 @media (max-width: 570px) {
@@ -323,9 +332,9 @@ legend, .content-heading { margin-bottom: 11px; }
   .check { transform: scale(.9); }
   .book-option { flex-direction: column; text-align: center; gap: 5px; }
   .book-icon { width: 25px; }
-  .categories, .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .scene-link { grid-column: span 2; }
-  :is(.categories, .scenes) .book-option { font-size: 13px; padding-inline: 2px; }
+  .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .categories .book-option { font-size: 13px; padding-inline: 2px; }
+  .source-tabs button { padding-inline: 7px; }
   .difficulty-option { display: grid; grid-template-columns: auto auto; gap: 2px 5px; }
   .difficulty-option small { grid-column: 1 / -1; }
   .level { width: 20px; }
@@ -334,7 +343,7 @@ legend, .content-heading { margin-bottom: 11px; }
 }
 @media (max-width: 360px) {
   .categories .book-option { font-size: 12px; }
-  .source-tabs button { padding-inline: 7px; }
+  .source-tabs button { padding-inline: 5px; font-size: 12px; }
   .start-button svg { display: none; }
 }
 @media (max-width: 570px) and (max-height: 720px) {
@@ -342,7 +351,7 @@ legend, .content-heading { margin-bottom: 11px; }
   .mascot { max-width: 72px; }
   .setup { gap: 13px; }
   legend, .content-heading { margin-bottom: 6px; }
-  .option, :is(.categories, .scenes) .book-option { padding-block: 6px; }
+  .option, .categories .book-option { padding-block: 6px; }
   .book-option { gap: 2px; }
   .start-button { padding-block: 8px; }
 }

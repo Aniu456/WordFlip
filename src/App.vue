@@ -8,7 +8,7 @@ const vocab = useVocabularyStore()
 const lesson = computed(() => {
   const language = vocab.language
   const scene = vocab.phraseSelections[language].replace(/^scene-/, '')
-  return { name: 'phrases', params: { language, scene: scene === 'all' ? 'restaurant' : scene } }
+  return { name: 'phrases', params: { language, scene } }
 })
 </script>
 

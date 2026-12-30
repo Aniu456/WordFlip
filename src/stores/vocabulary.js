@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import { cleanMeaning, readStorage, writeStorage } from '../utils/vocabulary.js'
 import { englishHint } from '../utils/englishHint.js'
 import { japaneseHint } from '../utils/japaneseHint.js'
+import { talks } from '../data/talks.js'
 
 export const difficulties = [
   { pairs: 6, label: '简单' },
@@ -26,10 +27,11 @@ export function scoreKey(language, book, count, faceUp) {
   return [language, book, count].join(':') + (faceUp ? ':open' : '')
 }
 
-function normalizePhrases(data, language) {
+export function normalizePhrases(data, language) {
   if (!Array.isArray(data.scenes) || !Array.isArray(data.phrases)) {
     throw new Error('会话数据格式不正确')
   }
+  const lessons = language === 'en' ? talks : []
   return {
     words: data.phrases.map((p) => ({
       id: p.id,
@@ -46,7 +48,9 @@ function normalizePhrases(data, language) {
       meaning: p.meaning,
       senses: [p.meaning],
       pos: '',
-    })),
+    })).concat(lessons.flatMap(talk => talk.words.map((word, index) => ({
+      ...word, order: index + 1, category: 'ted-' + talk.id, senses: [word.meaning],
+    })))),
     books: [
       ...data.scenes.map((s) => ({
         id: 'scene-' + s.id,
@@ -66,6 +70,10 @@ function normalizePhrases(data, language) {
         kind: 'phrase',
         count: data.phrases.length,
       },
+      ...lessons.map(talk => ({
+        id: 'scene-ted-' + talk.id, scene: 'ted-' + talk.id, title: talk.topic,
+        kind: 'phrase', count: talk.words.length, talk,
+      })),
     ],
   }
 }
@@ -136,6 +144,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   const hints = ref({
     soundHint: saved.hints?.soundHint !== false,
     romaji: saved.hints?.romaji !== false,
+    aligned: saved.hints?.aligned !== false,
   })
   const selections = ref({
     en: saved.selections?.en || 'cet4',
@@ -159,6 +168,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   const currentBook = computed(() => books.value.find((b) => b.id === bookId.value))
 
   function roundSize(book, requested = pairs.value) {
+    if (book?.talk && book.count === 4) return requested === 6 ? 2 : requested === 8 ? 3 : 4
     return book?.kind === 'phrase' ? Math.min(requested, book.count) : requested
   }
   const activePairs = computed(() => roundSize(currentBook.value))
@@ -196,7 +206,7 @@ export const useVocabularyStore = defineStore('vocabulary', () => {
   function bookWords(lang, id) {
     if (id.startsWith('scene-')) {
       const words = data[sourceKey(lang, 'phrases')]?.words || []
-      return id === 'scene-all' ? words : words.filter((w) => 'scene-' + w.category === id)
+      return words.filter(w => id === 'scene-all' ? !w.category.startsWith('ted-') : 'scene-' + w.category === id)
     }
     const words = data[lang]?.words || []
     if (lang === 'en') return words.filter((w) => w.books.includes(id))

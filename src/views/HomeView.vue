@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { difficulties, useVocabularyStore } from '@/stores/vocabulary'
 import { useGameStore } from '@/stores/game'
@@ -10,26 +10,17 @@ const game = useGameStore()
 const router = useRouter()
 const starting = ref(false)
 const error = ref('')
+const best = computed(() => game.best[vocab.modeKey])
+const languages = [
+  { id: 'en', name: '英语', icon: 'Aa' },
+  { id: 'ja', name: '日语', icon: 'あ' },
+]
 
 function load() {
+  error.value = ''
   vocab.load(vocab.language, vocab.sources[vocab.language]).catch(() => {})
 }
-onMounted(() => load())
-watch(() => vocab.activeKey, () => {
-  error.value = ''
-  load()
-})
-
-const availableDifficulties = computed(() =>
-  difficulties.map((d) => {
-    const n = vocab.roundSize(vocab.currentBook, d.pairs)
-    return { ...d, actual: n, description: n * 2 + ' 张卡片' }
-  }),
-)
-
-function setSource(source) {
-  vocab.sources[vocab.language] = source
-}
+watch(() => vocab.activeKey, load, { immediate: true })
 
 async function start() {
   if (starting.value) return
@@ -48,242 +39,323 @@ async function start() {
 
 <template>
   <main class="container home">
-    <section class="hero">
-      <div>
-        <p class="eyebrow">每天一点，记得更多</p>
-        <h1>翻开卡片，<br /><span>记住新单词。</span></h1>
-        <p class="intro">将单词与中文释义一一配对。<br />在轻松的翻牌游戏中，学习英语和日语。</p>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="mini mini-back">A</div>
-        <div class="mini mini-left"><small>English</small><strong>learn</strong><span>/lɜːrn/</span><em>学习</em></div>
-        <div class="mini mini-right"><small>日本語</small><strong lang="ja">言葉</strong><span lang="ja">ことば</span><em>语言；词语</em></div>
-        <span class="art-spark">✦</span>
-      </div>
-    </section>
+    <section class="panel" aria-labelledby="setup-title">
+      <h1 id="setup-title">翻牌配对</h1>
+      <img class="mascot" src="@/assets/mascot.svg" alt="" />
 
-    <section class="setup panel" aria-labelledby="setup-title">
-      <div class="section-heading">
-        <div>
-          <h2 id="setup-title">开始一局游戏</h2>
-          <p>选择语言、词库和难度，每局都会随机抽取单词。</p>
-        </div>
-      </div>
+      <div class="setup">
+        <fieldset>
+          <legend>学习语言</legend>
+          <div class="language-grid">
+            <button
+              v-for="lang in languages"
+              :key="lang.id"
+              type="button"
+              class="option language-option"
+              :aria-pressed="vocab.language === lang.id"
+              :disabled="starting"
+              @click="vocab.language = lang.id"
+            >
+              <span class="language-icon" :lang="lang.id" aria-hidden="true">{{ lang.icon }}</span>
+              {{ lang.name }}
+              <span class="check" aria-hidden="true"></span>
+            </button>
+          </div>
+        </fieldset>
 
-      <fieldset>
-        <legend><span>01</span> 选择语言</legend>
-        <div class="language-grid">
-          <button type="button" class="language-option" :class="{ selected: vocab.language === 'en' }" :aria-pressed="vocab.language === 'en'" :disabled="starting" @click="vocab.language = 'en'">
-            <span class="language-icon">Aa</span>
-            <span><strong>英语</strong><small>English · 四六级与托福词汇</small></span>
-            <span class="radio-dot"></span>
-          </button>
-          <button type="button" class="language-option" :class="{ selected: vocab.language === 'ja' }" :aria-pressed="vocab.language === 'ja'" :disabled="starting" @click="vocab.language = 'ja'">
-            <span class="language-icon japanese" lang="ja">あ</span>
-            <span><strong>日语</strong><small>日本語 · N5–N4 常用词汇</small></span>
-            <span class="radio-dot"></span>
-          </button>
+        <div role="group" aria-labelledby="content-title">
+          <div class="content-heading">
+            <h2 id="content-title">练习内容</h2>
+            <div class="switch-group source-tabs" role="group" aria-label="内容类型">
+              <button type="button" :aria-pressed="!vocab.isPhrases" :disabled="starting" @click="vocab.sources[vocab.language] = 'words'">单词词库</button>
+              <button type="button" :aria-pressed="vocab.isPhrases" :disabled="starting" @click="vocab.sources[vocab.language] = 'phrases'">场景会话</button>
+            </div>
+          </div>
+          <div v-if="vocab.loading[vocab.activeKey]" class="load-state" role="status">正在加载词库…</div>
+          <div v-else-if="vocab.errors[vocab.activeKey]" class="load-state error" role="alert">
+            {{ vocab.errors[vocab.activeKey] }}
+            <button type="button" class="text-button" @click="load">重试</button>
+          </div>
+          <div v-else class="book-grid" :class="{ categories: vocab.language === 'ja' && !vocab.isPhrases, scenes: vocab.isPhrases }">
+            <button
+              v-for="book in vocab.books"
+              :key="book.id"
+              type="button"
+              class="option book-option"
+              :aria-pressed="vocab.bookId === book.id"
+              :disabled="starting"
+              @click="vocab.selectBook(book.id)"
+            >
+              <svg v-if="vocab.activeKey === 'en'" class="book-icon" viewBox="0 0 40 50" fill="none" stroke="var(--text)" stroke-width="2.3" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="2" width="34" height="44" rx="5" fill="currentColor" />
+                <path d="M9 2h23q5 0 5 5v30H9z" fill="white" opacity=".2" />
+                <path d="M9 4V37" opacity=".5" />
+                <path d="M8 37h28v8H8a4 4 0 0 1 0-8Z" fill="#fffdf2" />
+                <path d="M23 38h7v10l-3.5-2-3.5 2z" fill="#ffd452" stroke-width="1.6" />
+                <path d="M16 13h14m-14 6h9" stroke="white" stroke-width="3" stroke-linecap="round" />
+              </svg>
+              <span>
+                {{ book.title }}
+                <small>{{ book.count.toLocaleString('zh-CN') }} {{ vocab.isPhrases ? '句' : '词' }}</small>
+              </span>
+            </button>
+            <RouterLink
+              v-if="vocab.isPhrases && vocab.currentBook"
+              class="scene-link"
+              :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.currentBook.scene === 'all' ? 'restaurant' : vocab.currentBook.scene } }"
+            >点读卡片 →</RouterLink>
+          </div>
         </div>
-      </fieldset>
 
-      <fieldset>
-        <legend><span>02</span> 选择词库</legend>
-        <div class="source-tabs" role="group" aria-label="学习内容">
-          <button type="button" :class="{ active: !vocab.isPhrases }" :aria-pressed="!vocab.isPhrases" :disabled="starting" @click="setSource('words')">单词词库</button>
-          <button type="button" :class="{ active: vocab.isPhrases }" :aria-pressed="vocab.isPhrases" :disabled="starting" @click="setSource('phrases')">场景会话</button>
+        <div role="group" aria-labelledby="level-title">
+          <div class="content-heading">
+            <h2 id="level-title">游戏难度</h2>
+            <p class="record">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#96581f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <path d="M6 5H2v2q0 5 5 5M18 5h4v2q0 5-5 5M12 15v5M8 21h8" />
+                <path d="M6 3h12v5a6 7 0 0 1-12 0z" fill="#ffd553" />
+              </svg>
+              最佳成绩
+              <strong v-if="best">{{ best.moves }} 步 · {{ formatTime(best.seconds) }}</strong>
+              <span v-else>暂无记录</span>
+            </p>
+          </div>
+          <div class="difficulty-grid">
+            <button
+              v-for="(d, index) in difficulties"
+              :key="d.pairs"
+              type="button"
+              class="option difficulty-option"
+              :aria-pressed="vocab.pairs === d.pairs"
+              :disabled="starting"
+              @click="vocab.pairs = d.pairs"
+            >
+              <svg class="level" viewBox="0 0 32 32" fill="none" stroke="var(--text)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+                <g v-if="index === 0">
+                  <path d="M16 20Q-1 22 2 7q15-1 14 13Z" fill="#9cdb58" />
+                  <path d="M16 18Q13 2 30 3q2 17-14 15Z" fill="#56ce80" />
+                  <path d="m9 13 7 7v8m0-9 8-10" />
+                </g>
+                <path v-else-if="index === 1" d="M18 1 4 19h10l-1 12 15-19H18l3-11Z" fill="#ffcb39" />
+                <g v-else>
+                  <path d="M13 1q10 4 10 14l4-6c5 11 1 21-11 21C2 30 1 17 8 10l2 5q5-5 3-14Z" fill="#ff7357" />
+                  <path d="M16 14q12 12 0 14-9-2 0-14Z" fill="#ffdc4f" stroke="none" />
+                </g>
+              </svg>
+              {{ d.label }}
+              <small>{{ vocab.roundSize(vocab.currentBook, d.pairs) }} 对</small>
+            </button>
+          </div>
         </div>
-        <div v-if="vocab.loading[vocab.activeKey]" class="load-state" role="status">正在加载词库…</div>
-        <div v-else-if="vocab.errors[vocab.activeKey]" class="load-state error" role="alert">
-          {{ vocab.errors[vocab.activeKey] }}
-          <button type="button" class="text-button" @click="load()">重试</button>
-        </div>
-        <div v-else class="book-grid" :class="{ categories: vocab.language === 'ja' && !vocab.isPhrases, scenes: vocab.isPhrases }">
-          <button
-            v-for="book in vocab.books"
-            :key="book.id"
-            type="button"
-            class="book-option"
-            :class="{ selected: vocab.bookId === book.id }"
-            :aria-pressed="vocab.bookId === book.id"
-            :disabled="starting"
-            @click="vocab.selectBook(book.id)"
-          >
-            <span class="book-subtitle" v-if="vocab.language === 'en' && !vocab.isPhrases">{{ book.subtitle }}</span>
-            <strong>{{ book.title }}</strong>
-            <small>{{ book.count.toLocaleString('zh-CN') }} {{ vocab.isPhrases ? '句' : '个单词' }}</small>
-          </button>
-        </div>
-        <div v-if="vocab.isPhrases && vocab.currentBook" class="scene-link">
-          <span>每局随机抽取句子；想按对话顺序学习，可以先看点读卡片。</span>
-          <RouterLink :to="{ name: 'phrases', params: { language: vocab.language, scene: vocab.currentBook.scene === 'all' ? 'restaurant' : vocab.currentBook.scene } }">查看点读卡片 →</RouterLink>
-        </div>
-      </fieldset>
 
-      <fieldset>
-        <legend><span>03</span> 选择难度</legend>
-        <div class="difficulty-grid">
-          <button
-            v-for="d in availableDifficulties"
-            :key="d.pairs"
-            type="button"
-            class="difficulty-option"
-            :class="{ selected: vocab.pairs === d.pairs }"
-            :aria-pressed="vocab.pairs === d.pairs"
-            :disabled="starting"
-            @click="vocab.pairs = d.pairs"
-          >
-            <strong>{{ d.label }}</strong>
-            <span>{{ d.actual }} 对 <small>· {{ d.description }}</small></span>
-          </button>
-        </div>
-      </fieldset>
-
-      <p v-if="vocab.isPhrases && vocab.currentBook && vocab.currentBook.count < 12" class="difficulty-note">每个场景有 {{ vocab.currentBook.count }} 句，挑战模式使用该场景的全部句子；选择「全部场景」可玩 12 对。</p>
-      <p v-if="error" class="error" role="alert">{{ error }}</p>
-      <div class="start-row">
-        <div class="record">
-          <span class="record-label">当前模式最佳成绩</span>
-          <strong v-if="game.best[vocab.modeKey]">
-            {{ game.best[vocab.modeKey].moves }} 步 <span>·</span> {{ formatTime(game.best[vocab.modeKey].seconds) }}
-          </strong>
-          <span v-else class="muted">还没有记录，来挑战第一次吧</span>
-        </div>
+        <p v-if="error" class="error" role="alert">{{ error }}</p>
         <button type="button" class="button primary start-button" :disabled="starting || !vocab.currentBook || vocab.loading[vocab.activeKey]" @click="start">
-          {{ starting ? '正在开始…' : '开始翻牌' }} <span aria-hidden="true">→</span>
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5 4a2 2 0 0 1 3-2l13 8a2.3 2.3 0 0 1 0 4L8 22a2 2 0 0 1-3-2Z" />
+          </svg>
+          {{ starting ? '正在开始…' : '开始翻牌' }}
         </button>
       </div>
-    </section>
-
-    <section class="how-to" aria-label="游戏玩法">
-      <div><span>1</span><p><strong>翻开两张卡片</strong><small>首次翻牌时开始计时。</small></p></div>
-      <div><span>2</span><p><strong>匹配单词与释义</strong><small>配对成功的卡片会保持翻开。</small></p></div>
-      <div><span>3</span><p><strong>完成并复习</strong><small>结束后回顾本局出现的单词。</small></p></div>
     </section>
   </main>
 </template>
 
 <style scoped>
-.hero {
+.home {
+  --pad: clamp(14px, 4vw, 34px);
+  --gap: clamp(8px, 1.6vw, 14px);
+  max-width: 756px;
+  flex: 1;
   display: grid;
-  grid-template-columns: 1.15fr .85fr;
-  align-items: center;
-  gap: 30px;
-  padding: 42px 8px 38px;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  padding-block: clamp(74px, 12svh, 112px) 14px;
 }
-.eyebrow { color: var(--accent); font-weight: 650; font-size: 13px; letter-spacing: .12em; margin-bottom: 14px; }
-h1 { font-size: clamp(36px, 5vw, 54px); line-height: 1.2; letter-spacing: -.035em; font-weight: 750; }
-h1 span { color: var(--accent); }
-.intro { margin-top: 18px; color: var(--muted); font-size: 16px; line-height: 1.8; }
-.hero-art { height: 235px; position: relative; max-width: 390px; width: 100%; justify-self: center; }
-.mini {
+.panel { position: relative; }
+h1 {
   position: absolute;
-  width: 145px;
-  height: 184px;
-  border-radius: 20px;
-  background: white;
-  border: 1px solid var(--line);
-  box-shadow: 0 16px 35px rgba(38, 64, 48, .12);
+  left: 50%;
+  top: 0;
+  transform: translate(-50%, -46%);
+  width: min(54%, 360px);
+  aspect-ratio: 360 / 96;
+  background: url('@/assets/ribbon.svg') center / contain no-repeat;
+  display: grid;
+  place-items: center;
+  padding-bottom: .65em;
+  font-size: clamp(19px, 4.4vw, 31px);
+  font-weight: 850;
+  letter-spacing: .08em;
+  color: white;
+  -webkit-text-stroke: .035em;
+  text-shadow: 0 3px #2054b3;
+  filter: drop-shadow(0 4px #253c631c);
+}
+.mascot {
+  width: 20%;
+  max-width: 14svh;
+  position: absolute;
+  right: 3%;
+  top: 0;
+  transform: translateY(-88%);
+  pointer-events: none;
+}
+.record { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-weight: 550; font-size: 13px; }
+.record span { color: var(--muted); }
+.record strong { font-variant-numeric: tabular-nums; }
+.setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(16px, 2.7svh, 24px);
+  padding: 50px var(--pad) clamp(28px, 4svh, 38px);
+}
+fieldset, legend { padding: 0; border: 0; margin: 0; min-width: 0; }
+legend, h2 { font-size: 17px; font-weight: 750; }
+legend, .content-heading { margin-bottom: 11px; }
+.content-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.language-grid, .book-grid, .difficulty-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.language-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.option {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  padding-top: 25px;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px;
+  background: white;
+  border: 2px solid #cfdef3;
+  border-radius: 16px;
+  box-shadow: 0 3px #dfeaf9;
+  font-size: 17px;
+  font-weight: 700;
+  transition: border-color .15s, background .15s, box-shadow .15s, transform .15s;
 }
-.mini small { align-self: flex-start; margin-left: 18px; font-size: 11px; color: var(--muted); }
-.mini strong { font-size: 39px; margin-top: 20px; line-height: 1.2; }
-.mini span { font-size: 13px; color: var(--muted); margin-top: 5px; }
-.mini em { font-style: normal; font-size: 13px; margin-top: auto; margin-bottom: 20px; padding: 4px 12px; background: var(--soft); border-radius: 20px; }
-.mini-left { left: 8%; top: 29px; transform: rotate(-12deg); }
-.mini-right { right: 8%; top: 15px; transform: rotate(10deg); background: #fff9ed; }
-.mini-back { left: 35%; top: 3px; background: var(--accent); border-color: var(--accent); align-items: center; justify-content: center; color: white; font-size: 50px; }
-.art-spark { position: absolute; right: 0; bottom: 16px; color: #d4a453; font-size: 29px; }
-.setup { padding: 30px 32px; }
-.section-heading h2 { font-size: 22px; letter-spacing: -.02em; }
-.section-heading p { color: var(--muted); margin-top: 7px; font-size: 14px; }
-fieldset { border: 0; padding: 0; margin: 25px 0 0; min-width: 0; }
-legend { font-size: 15px; font-weight: 650; margin-bottom: 12px; padding: 0; }
-legend span { color: var(--accent); font-size: 12px; margin-right: 7px; font-variant-numeric: tabular-nums; }
-.language-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.language-option, .book-option, .difficulty-option {
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 13px;
-  text-align: left;
-  transition: border-color .15s, background .15s, box-shadow .15s;
+.option:hover:not(:disabled) { border-color: #7fb3ff; transform: translateY(-2px); }
+.option[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+  color: #245ac4;
+  box-shadow: 0 3px #3978e9, inset 0 2px white;
 }
-.language-option { display: flex; align-items: center; gap: 14px; padding: 15px 17px; }
-.language-icon { width: 46px; height: 46px; border-radius: 12px; background: var(--soft); color: var(--accent); display: grid; place-items: center; font-family: Georgia, serif; font-size: 23px; flex: none; }
-.language-icon.japanese { background: #f8eedc; color: #a87532; font-family: "Hiragino Sans", sans-serif; }
-.language-option strong, .language-option small { display: block; }
-.language-option strong { font-size: 17px; }
-.language-option small { color: var(--muted); font-size: 12px; margin-top: 3px; }
-.radio-dot { margin-left: auto; width: 18px; height: 18px; border: 1.5px solid #d5dbd5; border-radius: 50%; flex: none; }
-.selected { border-color: var(--accent) !important; background: #f0f6ef !important; box-shadow: inset 0 0 0 1px var(--accent); }
-.selected .radio-dot { border: 5px solid var(--accent); background: white; }
-.book-grid, .difficulty-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.book-grid.categories { grid-template-columns: repeat(5, 1fr); }
-.book-option { padding: 14px 16px; display: flex; flex-direction: column; gap: 5px; }
-.book-subtitle { font-size: 11px; color: var(--accent); font-weight: 650; letter-spacing: .08em; }
-.book-option strong { font-size: 16px; }
-.book-option small { color: var(--muted); font-size: 12px; white-space: nowrap; }
-.categories .book-option { padding: 12px 10px; }
-.categories .book-option strong { font-size: 14px; }
-.difficulty-option { padding: 13px 16px; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.difficulty-option strong { font-size: 15px; }
-.difficulty-option > span { font-size: 13px; color: var(--muted); }
-.difficulty-option small { font-size: 12px; }
-.language-option:hover:not(:disabled), .book-option:hover:not(:disabled), .difficulty-option:hover:not(:disabled) { border-color: var(--accent); }
-.start-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 28px; padding-top: 23px; border-top: 1px solid var(--line); }
-.record { display: flex; flex-direction: column; gap: 5px; font-size: 14px; }
-.record-label { color: var(--muted); font-size: 12px; }
-.record strong { font-weight: 650; }
-.start-button { min-width: 180px; padding: 14px 25px; }
-.load-state { padding: 25px; text-align: center; background: var(--soft); border-radius: 12px; font-size: 14px; }
-.how-to { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; padding: 27px 8px 8px; }
-.how-to > div { display: flex; gap: 11px; align-items: flex-start; }
-.how-to span { display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--line); border-radius: 50%; font-size: 12px; color: var(--muted); flex: none; }
-.how-to strong, .how-to small { display: block; }
-.how-to strong { font-size: 13px; font-weight: 600; }
-.how-to small { color: var(--muted); font-size: 12px; margin-top: 4px; }
-@media (max-width: 760px) {
-  .book-grid.categories { grid-template-columns: repeat(3, 1fr); }
-  .difficulty-option small { display: none; }
+.option:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
+.option small { color: var(--muted); font-size: 13px; font-weight: 500; }
+.language-option { padding: 10px 18px; justify-content: flex-start; }
+.language-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: white;
+  background: #438bfd;
+  box-shadow: inset 0 -3px #2664db;
+  font: 800 20px ui-rounded, system-ui, sans-serif;
+  transform: rotate(-6deg);
 }
-@media (max-width: 600px) {
-  .hero { padding: 25px 2px 23px; grid-template-columns: 1fr; }
-  .hero-art { display: none; }
-  h1 { font-size: 32px; }
-  .intro { font-size: 14px; margin-top: 12px; }
-  .intro br { display: none; }
-  .setup { padding: 21px 16px; }
-  .section-heading h2 { font-size: 20px; }
-  fieldset { margin-top: 22px; }
-  .language-grid { gap: 9px; }
-  .language-option { padding: 12px 10px; gap: 9px; }
-  .language-icon { width: 34px; height: 36px; font-size: 18px; border-radius: 9px; }
-  .language-option strong { font-size: 15px; }
-  .language-option small, .radio-dot { display: none; }
-  .book-grid { gap: 8px; }
-  .book-grid.categories { grid-template-columns: repeat(2, 1fr); }
-  .book-option { padding: 12px 9px; }
-  .book-option strong { font-size: 14px; }
-  .book-option small { font-size: 11px; }
-  .difficulty-grid { gap: 8px; }
-  .difficulty-option { flex-direction: column; gap: 5px; padding: 12px 10px; }
-  .start-row { flex-direction: column; align-items: stretch; margin-top: 23px; padding-top: 18px; }
-  .record { flex-direction: row; justify-content: space-between; align-items: center; gap: 10px; }
-  .start-button { width: 100%; }
-  .how-to { grid-template-columns: 1fr; gap: 15px; }
+.language-icon[lang="ja"] { background: #ff8585; box-shadow: inset 0 -3px #e95c66; transform: rotate(6deg); }
+.check { margin-left: auto; width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--line); }
+[aria-pressed="true"] .check { background: var(--accent); border-color: var(--accent); }
+[aria-pressed="true"] .check::after {
+  content: '';
+  display: block;
+  width: 8px;
+  height: 4px;
+  margin: 4px auto;
+  border: solid white;
+  border-width: 0 0 2px 2px;
+  transform: rotate(-45deg);
 }
-.source-tabs { display: inline-flex; gap: 4px; padding: 4px; margin-bottom: 12px; background: #f3f3ec; border-radius: 11px; }
-.source-tabs button { border: 0; border-radius: 8px; background: transparent; padding: 8px 16px; font-size: 14px; color: var(--muted); }
-.source-tabs button.active { background: white; color: var(--accent); font-weight: 650; box-shadow: 0 1px 4px rgba(39,57,47,.1); }
-.scene-link { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; margin-top: 12px; font-size: 13px; color: var(--muted); }
-.scene-link a { color: var(--accent); font-weight: 600; text-decoration: none; }
-.difficulty-note { margin-top: 10px; color: var(--muted); font-size: 12px; }
-@media (min-width: 761px) {
-  .book-grid.scenes { grid-template-columns: repeat(4, 1fr); }
+.book-option { padding-block: 13px; text-align: left; }
+.book-icon { width: 35px; color: #2ebe88; transform: rotate(-8deg); }
+.book-option:nth-child(2) .book-icon { color: #3985ed; }
+.book-option:nth-child(3) .book-icon { color: #9761e2; }
+.book-option small { display: block; margin-top: 2px; }
+.categories, .scenes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+:is(.categories, .scenes) .book-option { font-size: 14px; padding: 11px 4px; text-align: center; }
+:is(.categories, .scenes) small { display: inline; margin-left: 4px; font-size: 12px; white-space: nowrap; }
+.scene-link { display: grid; place-items: center; font-size: 14px; font-weight: 650; color: #245ac4; text-decoration: none; }
+.scene-link:hover { text-decoration: underline; }
+.difficulty-option { gap: 9px; min-height: 56px; }
+.level { width: 26px; }
+.start-button {
+  min-height: 60px;
+  width: min(70%, 360px);
+  justify-self: center;
+  font-size: 21px;
+  margin-top: 7px;
+  letter-spacing: .05em;
+  border-width: 3px;
+  border-radius: 22px;
 }
-@media (max-width: 600px) {
-  .book-grid.scenes { grid-template-columns: repeat(2, 1fr); }
+.load-state { padding: 26px 12px; text-align: center; background: var(--soft); border-radius: 12px; font-size: 14px; }
+@media (max-width: 730px) {
+  :is(.categories, .scenes) small { display: none; }
+}
+@media (min-width: 571px) and (max-height: 800px) {
+  .home { padding-block: 9svh 4px; }
+  .setup { gap: 16px; padding-block: 44px 26px; }
+  legend, .content-heading { margin-bottom: 8px; }
+  .language-option { padding-block: 7px; }
+  .book-option { padding-block: 10px; }
+  :is(.categories, .scenes) .book-option { padding-block: 7px; }
+  .start-button { margin-top: 1px; min-height: 54px; }
+}
+@media (max-width: 570px) {
+  .home { padding-block: 56px 4px; }
+  h1 { width: 64%; }
+  .mascot { width: 21%; right: 1%; }
+  .record { gap: 4px; font-size: 12px; }
+  .record svg { width: 16px; }
+  .setup { gap: 19px; padding-block: 9vw 24px; }
+  legend, h2 { font-size: 15px; }
+  legend, .content-heading { margin-bottom: 8px; }
+  .option { gap: 7px; font-size: 15px; padding: 10px 5px; border-radius: 13px; }
+  .option small { font-size: 12px; }
+  .language-option { padding-inline: 10px; }
+  .language-icon { width: 31px; height: 31px; font-size: 17px; }
+  .check { transform: scale(.9); }
+  .book-option { flex-direction: column; text-align: center; gap: 5px; }
+  .book-icon { width: 25px; }
+  .categories, .scenes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .scene-link { grid-column: span 2; }
+  :is(.categories, .scenes) .book-option { font-size: 13px; padding-inline: 2px; }
+  .difficulty-option { display: grid; grid-template-columns: auto auto; gap: 2px 5px; }
+  .difficulty-option small { grid-column: 1 / -1; }
+  .level { width: 20px; }
+  .start-button { width: 90%; min-height: 50px; font-size: 18px; margin-top: 2px; border-width: 2px; }
+}
+@media (max-width: 360px) {
+  .categories .book-option { font-size: 12px; }
+  .source-tabs button { padding-inline: 7px; }
+}
+@media (max-width: 570px) and (max-height: 720px) {
+  .home { padding-top: 48px; }
+  .mascot { max-width: 72px; }
+  .setup { gap: 13px; }
+  legend, .content-heading { margin-bottom: 6px; }
+  .option, :is(.categories, .scenes) .book-option { padding-block: 6px; }
+  .book-option { gap: 2px; }
+  .start-button { padding-block: 8px; }
+}
+@media (max-width: 570px) and (max-height: 610px) {
+  .home { padding-top: 40px; }
+  .mascot { max-width: 60px; }
+  .difficulty-option { display: flex; min-height: 40px; }
+  .level { display: none; }
+  .start-button { min-height: 44px; padding-block: 6px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mascot { animation: peek .5s ease-out; }
+  .option[aria-pressed="true"] svg { animation: bounce .3s ease-out; }
+}
+@keyframes peek {
+  0% { transform: translateY(-70%) rotate(-7deg); opacity: 0; }
+  75% { transform: translateY(-92%) rotate(3deg); }
+}
+@keyframes bounce {
+  50% { scale: 1.17; rotate: 8deg; }
 }
 </style>

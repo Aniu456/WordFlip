@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>语音来源 · WordFlip</title>
+    <style>
+      body { margin: 0; padding: 5vw 16px; color: #253c63; background: #d8f3ff; font: 16px/1.75 system-ui, sans-serif; }
+      main { max-width: 680px; margin: auto; padding: clamp(18px, 4vw, 40px); border: 2px solid; border-radius: 24px; background: white; box-shadow: 0 4px #253c63; overflow-wrap: anywhere; }
+      h1 { font-size: 26px; margin-top: 0; }
+      h2 { font-size: 19px; margin: 1.5em 0 0; }
+      p { margin: .5em 0; }
+      a { color: #245ac4; text-underline-offset: 3px; }
+      li + li { margin-top: .6em; }
+      ul { padding-left: 1.3em; }
+      .samples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px 24px; }
+      audio { display: block; width: 100%; height: 42px; margin-top: 4px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>WordFlip · 语音来源</h1>
+      <p>英语单词中有 4,567 条真人录音，日语单词中有 375 条。其他单词和场景会话使用合成语音。音频加载失败时，会尝试调用设备朗读。</p>
+      <h2>发音试听</h2>
+      <div class="samples">
+        <div>真人 · <span lang="en">abandon</span>
+          <audio aria-label="英语真人录音" controls preload="none" src="clips/en-abandon.mp3"></audio>
+        </div>
+        <div>真人 · <span lang="ja">おはようございます</span>
+          <audio aria-label="日语真人录音" controls preload="none" src="clips/ja-1.mp3"></audio>
+        </div>
+        <div>合成 · <span lang="en">Are you ready to order?</span>
+          <audio aria-label="英语会话" controls preload="none" src="clips/en-phrase-restaurant-05.mp3"></audio>
+        </div>
+        <div>合成 · <span lang="ja">いらっしゃいませ。</span>
+          <audio aria-label="日语会话" controls preload="none" src="clips/ja-phrase-restaurant-01.mp3"></audio>
+        </div>
+      </div>
+      <h2>英语 · 真人录音</h2>
+      <p>取自 <a href="https://fsi-languages.yojik.eu/audiocollections/audiocollections.html">Shtooka / SWAC 语音集</a>。选取与词条一致的录音，裁剪首尾静音、调整响度并将 FLAC 转为单声道 MP3。</p>
+      <ul>
+        <li><a href="https://fsi-languages.yojik.eu/audiocollections/detailled/eng-wcp-us/readme.txt">eng-wcp-us</a> · Mediawiki Commons Prononciation，录音 © 2006–2007 Dvortygirl，SWAC 打包 © 2007 Nicolas Vion。<a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a></li>
+        <li><a href="https://fsi-languages.yojik.eu/audiocollections/detailled/eng-wims-mary/readme.txt">eng-wims-mary</a> · WimsEdu，Mary Maury 朗读，Bernadette Perrin-Riou、Csilla Ducrocq、Mary Maury 制作。© 2009 Bernadette Perrin-Riou、Mary Maury。<a href="https://creativecommons.org/licenses/by/3.0/us/">CC BY 3.0 US</a></li>
+        <li><a href="https://fsi-languages.yojik.eu/audiocollections/detailled/eng-balm-emmanuel/readme.txt">eng-balm-emmanuel</a> · Base audio libre de mots anglais，Emmanuel Revah、Nicolas Vion，© 2009 Emmanuel Revah。<a href="https://creativecommons.org/licenses/by/2.0/fr/">CC BY 2.0 FR</a></li>
+      </ul>
+      <h2>日语 · 真人录音</h2>
+      <ul>
+        <li><a href="https://github.com/kanjialive/kanji-data-media/tree/master/examples-audio">kanji-alive</a> · <a href="https://kanjialive.com/">Kanji alive</a> 例词录音，按词形与假名匹配，调整响度。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+        <li><a href="https://lingualibre.org/">lingua-libre</a> · <a href="https://commons.wikimedia.org/wiki/User:Fukujinzuke">Fukujinzuke</a> 朗读及录制，来自 Wikimedia Commons。裁剪首尾静音、调整响度并将 WAV 转为单声道 MP3。<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+      </ul>
+      <p><a href="recordings.json">逐条查看真人录音来源</a>：每个条目列出语音集名称及原文件名或 Wikimedia Commons 原始页面。各录音保留相应许可。</p>
+      <h2>合成语音</h2>
+      <p>使用 <a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro-82M</a>（模型权重为 Apache-2.0）预先生成。英语音色为 af_heart、am_michael，日语音色为 jf_alpha、jm_kumo。对话按角色分配音色。网页只播放生成的语音文件。</p>
+    </main>
+    <script>
+      const samples = document.querySelectorAll('audio')
+      for (const sample of samples) {
+        sample.addEventListener('play', () => {
+          for (const other of samples) if (other !== sample) other.pause()
+        })
+      }
+    </script>
+  </body>
+</html>

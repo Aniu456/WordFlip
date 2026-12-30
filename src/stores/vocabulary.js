@@ -1,11 +1,13 @@
 import { computed, ref, shallowReactive, watch } from 'vue'
 import { defineStore } from 'pinia'
 import { cleanMeaning, readStorage, writeStorage } from '@/utils/vocabulary'
+import { englishHint } from '@/utils/englishHint'
+import { japaneseHint } from '@/utils/japaneseHint'
 
 export const difficulties = [
-  { pairs: 6, label: '简单', description: '12 张卡片' },
-  { pairs: 8, label: '普通', description: '16 张卡片' },
-  { pairs: 12, label: '挑战', description: '24 张卡片' },
+  { pairs: 6, label: '简单' },
+  { pairs: 8, label: '普通' },
+  { pairs: 12, label: '挑战' },
 ]
 
 const files = {
@@ -72,6 +74,7 @@ function normalize(data, language) {
       language: 'en',
       word: w.word,
       reading: (w.phonetic || '').replace(/ә/g, 'ə'),
+      soundHint: englishHint(w.word, w.phonetic),
       romaji: '',
       speech: w.word,
       books: w.books,
@@ -95,6 +98,7 @@ function normalize(data, language) {
       word: w.word,
       reading: w.kana,
       romaji: w.romaji,
+      soundHint: japaneseHint(w.kana),
       speech: w.kana,
       meaning: w.meaning,
       senses: [w.meaning],

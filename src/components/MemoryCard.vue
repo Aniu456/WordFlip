@@ -1,10 +1,12 @@
 <script setup>
 import { computed } from 'vue'
+import { voiceLabel } from '@/utils/speech'
 import SpeakButton from './SpeakButton.vue'
 
 const props = defineProps({
   card: { type: Object, required: true },
   index: { type: Number, required: true },
+  showSoundHint: { type: Boolean, default: true },
   mismatch: { type: Boolean, default: false },
 })
 const emit = defineEmits(['flip'])
@@ -26,174 +28,218 @@ const wordSize = computed(() => {
     class="memory-card"
     :class="{ 'phrase-memory': w.kind === 'phrase', revealed: visible, matched: card.matched, mismatch, meaning: card.type === 'meaning' }"
   >
-    <div class="card-inner">
-      <div class="card-face card-back" :aria-hidden="visible">
-        <span class="back-corner">{{ String(index + 1).padStart(2, '0') }}</span>
-        <span class="back-symbol">{{ w.language === 'ja' ? 'あ' : 'A' }}</span>
-      </div>
-      <div class="card-face card-front" :aria-hidden="!visible">
-        <span class="card-label">
-          {{ card.type === 'meaning' ? '中文释义' : w.language === 'ja' ? '日本語' : 'English' }}
-        </span>
-        <span v-if="card.matched" class="match-check" aria-label="已配对">✓</span>
-        <div class="card-content">
-          <template v-if="card.type === 'word'">
-            <strong class="card-word" :class="wordSize" :lang="w.language === 'ja' ? 'ja' : 'en'">{{ w.word }}</strong>
-            <span v-if="w.reading && !(w.kind === 'phrase' && w.reading === w.word)" class="card-reading" :lang="w.language === 'ja' ? 'ja' : 'en'">
-              {{ w.language === 'ja' ? w.reading : '/' + w.reading + '/' }}
-            </span>
-          </template>
-          <template v-else>
-            <span v-if="w.pos" class="card-pos">{{ w.pos }}</span>
-            <strong class="card-meaning" :class="wordSize" lang="zh-CN">{{ w.meaning }}</strong>
-          </template>
-        </div>
-      </div>
-    </div>
     <button
       type="button"
       class="flip-control"
       :aria-label="visible ? (card.type === 'word' ? w.word : w.meaning) : '翻开第 ' + (index + 1) + ' 张卡片'"
       :aria-pressed="visible"
       :aria-disabled="visible"
-      @click="emit('flip', card.uid)"
+      @click="!visible && emit('flip', card.uid)"
     ></button>
-    <SpeakButton
-      v-show="visible && card.type === 'word'"
-      class="card-speaker"
-      :word="w"
-      :active="visible"
-    />
+    <div class="card-inner">
+      <div class="card-face card-back" aria-hidden="true">
+        <span class="back-corner">{{ String(index + 1).padStart(2, '0') }}</span>
+        <svg class="back-symbol" viewBox="0 0 112 82" fill="none">
+          <path fill="#c6f4ff" d="M11 41Q12 50 19 51Q12 52 11 61Q10 52 3 51Q10 50 11 41ZM96 9Q97 19 105 20Q97 21 96 31Q95 21 87 20Q95 19 96 9Z" />
+          <circle cx="103" cy="37" r="2.5" fill="white" />
+          <circle cx="20" cy="67" r="2" fill="white" />
+          <g transform="rotate(-9 56 41)">
+            <path
+              d="M50 10Q56 0 62 10L71 26L89 29Q99 31 92 40L79 53L81 70Q82 80 72 76L56 68L40 76Q30 80 31 70L33 53L20 40Q13 31 23 29L41 26Z"
+              fill="#ffa52f" stroke="#253c63" stroke-width="3.7" stroke-linejoin="round"
+            />
+            <path d="M51 12Q56 3 61 12L70 28L88 31Q94 32 88 38L76 49L78 64Q79 70 72 67L56 60L40 67Q33 70 34 64L36 49L24 38Q18 32 24 31L42 28Z" fill="#ffda52" />
+            <path d="M27 34L43 31M47 26L54 13" stroke="#fff5ac" stroke-width="4.5" stroke-linecap="round" />
+            <g fill="#253c63">
+              <rect x="42" y="36" width="5.5" height="10" rx="2.75" />
+              <rect x="64.5" y="36" width="5.5" height="10" rx="2.75" />
+            </g>
+            <path d="M51.5 47Q56 53 60.5 47" stroke="#253c63" stroke-width="3" stroke-linecap="round" />
+            <path d="M39 48h4m26 0h4" stroke="#ff946a" stroke-width="4" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+      <div class="card-face card-front" :aria-hidden="!visible">
+        <div class="card-heading">
+          <svg v-if="card.matched" class="match-check" viewBox="0 0 20 20" role="img" aria-label="已配对">
+            <circle cx="10" cy="10" r="10" fill="#158461" />
+            <path d="m5.5 10 3 3 6-6" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span v-if="card.type === 'meaning'" class="card-pos">{{ w.pos || '中文' }}</span>
+          <template v-else>
+            <span v-if="!card.matched" class="card-label">{{ voiceLabel(w) }}</span>
+            <SpeakButton v-show="visible" class="card-speaker" :word="w" :active="visible" />
+          </template>
+        </div>
+        <div class="card-content">
+          <template v-if="card.type === 'word'">
+            <strong class="card-word" :class="wordSize" :lang="w.language">{{ w.word }}</strong>
+            <span v-if="w.reading && w.reading !== w.word" class="card-reading" :lang="w.language">
+              {{ w.language === 'ja' ? w.reading : '/' + w.reading + '/' }}
+            </span>
+            <span v-if="showSoundHint && w.soundHint" class="sound-hint" lang="zh-CN">{{ w.soundHint }}</span>
+          </template>
+          <strong v-else class="card-meaning" :class="wordSize" lang="zh-CN">{{ w.meaning }}</strong>
+        </div>
+      </div>
+    </div>
+    <svg v-if="card.matched" class="reward" viewBox="0 0 90 38" aria-hidden="true">
+      <path fill="#ffcf48" stroke="#bd6c20" stroke-width="1.5" d="M44 2Q46 15 56 16Q46 18 44 30Q42 18 32 16Q42 15 44 2Z" />
+      <path d="m15 17 6 10m51-1 7-9" stroke="#ffad23" stroke-width="5" stroke-linecap="round" />
+      <circle cx="28" cy="8" r="3" fill="#31c89c" />
+      <circle cx="63" cy="12" r="3" fill="#ff8876" />
+    </svg>
   </div>
 </template>
 
 <style scoped>
 .memory-card {
+  --radius: 18px;
+  --speaker: 32px;
+  container-type: inline-size;
   position: relative;
   min-width: 0;
-  height: 154px;
-  perspective: 1000px;
-  border-radius: 16px;
+  min-height: var(--card-height, 150px);
+  display: grid;
+  perspective: 900px;
+  touch-action: manipulation;
 }
+/* The hidden face sizes the row before the first flip, even for long phrases. */
 .card-inner {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  min-width: 0;
+  display: grid;
   transform-style: preserve-3d;
   -webkit-transform-style: preserve-3d;
-  transition: transform 0.48s cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition: transform .4s cubic-bezier(.2,.68,.3,1), translate .15s;
 }
-.revealed .card-inner {
-  transform: rotateY(180deg);
-}
+.revealed .card-inner { transform: rotateY(180deg); }
 .card-face {
-  position: absolute;
-  inset: 0;
-  border-radius: 16px;
-  backface-visibility: hidden;
+  --edge: var(--text);
+  border: 2px solid var(--edge);
+  border-radius: var(--radius);
   -webkit-backface-visibility: hidden;
-  overflow: hidden;
-  box-shadow: 0 3px 10px rgba(39, 57, 47, 0.06);
+  backface-visibility: hidden;
+  box-shadow: var(--bevel), 0 3px var(--edge), 0 6px 8px #27578b2b;
 }
 .card-back {
-  display: grid;
-  place-items: center;
+  --bevel: inset 0 3px #92ccff, inset 0 -5px #204fac;
+  position: absolute;
+  inset: 0;
   background:
-    radial-gradient(circle at center, rgba(255,255,255,.13) 0, rgba(255,255,255,.13) 31%, transparent 32%),
-    repeating-linear-gradient(135deg, rgba(255,255,255,.045) 0 2px, transparent 2px 12px),
-    var(--accent);
-  border: 1px solid var(--accent);
-  color: #fff;
-  transition: filter .15s, transform .15s;
+    linear-gradient(125deg, #ffffff10 24%, transparent 24.5% 73%, #ffffff0d 73.5% 79%, transparent 79.5%),
+    radial-gradient(ellipse at 50% 18%, #6fbbff66, transparent 68%),
+    linear-gradient(#539af6, #3978e9 58%, #2d63cf);
+  color: white;
 }
 .card-back::before {
   content: "";
   position: absolute;
-  inset: 8px;
-  border: 1px solid rgba(255,255,255,.16);
-  border-radius: 10px;
+  inset: 6px 6px 9px;
+  border: 1.5px solid #b7deffbf;
+  border-radius: calc(var(--radius) - 7px);
 }
 .back-corner {
   position: absolute;
-  top: 15px;
-  left: 16px;
-  font-size: 11px;
-  letter-spacing: .08em;
-  opacity: .6;
+  top: 12px;
+  left: 15px;
+  font-size: 13px;
+  font-weight: 850;
   font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-shadow: 0 1px #285aaf;
 }
 .back-symbol {
-  font-family: Georgia, "Hiragino Sans", serif;
-  font-size: 34px;
-  opacity: .9;
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(76%, 132px);
+  height: 58%;
+  filter: drop-shadow(0 4px #104ba766);
+  transition: transform .22s;
 }
-.memory-card:not(.revealed):hover .card-back {
-  filter: brightness(1.12);
+@media (hover: hover) {
+  .memory-card:not(.revealed):hover .card-inner { translate: 0 -3px; }
+  .memory-card:not(.revealed):hover .back-symbol { transform: rotate(9deg) scale(1.08); }
 }
+.memory-card:not(.revealed):active .card-inner { translate: 0 3px; }
 .card-front {
+  --bevel: inset 0 -4px #e1edff;
   transform: rotateY(180deg);
   background: #fff;
-  border: 1px solid #cbd8cd;
-  padding: 13px 10px;
+  min-width: 0;
+  padding: 6px 9px 11px;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  transition: background .18s;
 }
-.meaning .card-front {
-  background: #fffaf0;
-  border-color: #e9deca;
-}
+.meaning .card-front { background: #fff9e3; --bevel: inset 0 -4px #ffe299; }
 .matched .card-front {
-  background: #eaf4e9;
-  border-color: #a7c9a8;
+  background: #effff5;
+  --edge: #218266;
+  --bevel: inset 0 -4px #b1edce;
 }
 .mismatch .card-front {
-  background: #fff3ed;
-  border-color: #dfaa91;
+  background: #fff1ed;
+  --edge: #c45047;
+  --bevel: inset 0 -4px #ffd3ca;
 }
-.card-label {
-  position: absolute;
-  top: 11px;
-  left: 13px;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .04em;
+.card-heading {
+  display: flex;
+  align-items: center;
+  min-height: var(--speaker);
+  gap: 5px;
+  font-weight: 750;
+  font-size: 12px;
+  color: #3567ba;
 }
-.match-check {
-  position: absolute;
-  right: 12px;
-  top: 9px;
-  color: #397a4c;
-  font-weight: 700;
-  font-size: 14px;
+.meaning .card-heading { min-height: 22px; color: #96611b; }
+.matched .card-heading { color: #15765a; }
+.match-check { width: 19px; flex: none; }
+.card-speaker.speak-button {
+  margin-left: auto;
+  width: var(--speaker);
+  height: var(--speaker);
+  border: 1.5px solid #98bdf5;
+  box-shadow: 0 2px #bad5ff;
+  scroll-margin-top: 78px;
 }
+.card-speaker:not(.speaking, :hover) {
+  background: #eaf4ff;
+  color: #205ec3;
+}
+.card-speaker:active:not(:disabled) { transform: translateY(2px); box-shadow: none; }
 .card-content {
+  flex: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 100%;
+  gap: 3px;
   text-align: center;
-  padding: 20px 0 24px;
   overflow-wrap: anywhere;
+  padding: 3px 0 4px;
 }
-.meaning .card-content { padding: 20px 0 4px; }
+.meaning .card-content { padding-bottom: 20px; }
 .card-word, .card-meaning {
-  font-size: 27px;
+  font-size: clamp(17px, 13cqi, 26px);
   line-height: 1.25;
-  font-weight: 650;
+  font-weight: 800;
   letter-spacing: -.015em;
+  text-wrap: pretty;
 }
-.card-meaning { font-size: 22px; font-weight: 550; }
-.card-word.medium, .card-meaning.medium { font-size: 21px; }
-.card-word.small, .card-meaning.small { font-size: 17px; }
-.card-reading {
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.3;
+.card-meaning { font-size: clamp(16px, 12cqi, 22px); font-weight: 700; }
+.card-word.medium, .card-meaning.medium { font-size: clamp(15px, 10cqi, 21px); }
+.card-word.small, .card-meaning.small { font-size: clamp(14px, 8cqi, 17px); }
+.phrase-memory .card-word, .phrase-memory .card-meaning {
+  font-size: clamp(16px, 9cqi, 19px);
+  line-height: 1.4;
+  letter-spacing: 0;
 }
-.card-pos { font-size: 12px; color: var(--muted); font-style: italic; }
+.phrase-memory .card-content { gap: 6px; }
+.card-reading, .sound-hint { font-size: clamp(12px, 8cqi, 14px); line-height: 1.4; text-wrap: balance; }
+.card-reading { color: var(--muted); }
+.sound-hint { font-weight: 650; word-break: keep-all; }
 .flip-control {
   position: absolute;
   inset: 0;
@@ -201,67 +247,49 @@ const wordSize = computed(() => {
   height: 100%;
   padding: 0;
   border: 0;
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: transparent;
   z-index: 1;
+  scroll-margin-top: 78px;
 }
-.revealed .flip-control { cursor: default; }
-.card-speaker {
+.revealed .flip-control { pointer-events: none; }
+.reward {
   position: absolute;
-  z-index: 2;
-  bottom: 10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 29px;
-  height: 29px;
+  inset: 0 0 auto;
+  margin: auto;
+  width: min(65%, 90px);
+  pointer-events: none;
+  opacity: 0;
 }
-@media (max-width: 600px) {
-  .memory-card { height: 128px; }
-  .card-face { border-radius: 12px; }
-  .flip-control { border-radius: 12px; }
-  .card-back::before { inset: 5px; border-radius: 8px; }
-  .back-corner { top: 9px; left: 11px; font-size: 10px; }
-  .back-symbol { font-size: 27px; }
-  .card-label { top: 7px; left: 8px; font-size: 9px; }
-  .match-check { right: 6px; top: 5px; font-size: 12px; }
-  .card-content { padding: 18px 0 29px; gap: 2px; }
-  .card-front { padding: 6px 5px; }
-  .card-word { font-size: 20px; }
-  .card-meaning { font-size: 17px; }
-  .card-word.medium { font-size: 16px; }
-  .card-word.small { font-size: 13px; }
-  .card-meaning.medium { font-size: 15px; }
-  .card-meaning.small { font-size: 13px; }
-  .card-reading { font-size: 11px; }
-  .card-pos { font-size: 10px; }
-  .card-speaker { bottom: 5px; width: 25px; height: 25px; }
-  .card-speaker :deep(svg) { width: 14px; height: 14px; }
+@media (min-width: 761px) and (max-height: 840px) {
+  .memory-card { --speaker: 30px; }
+  .card-front { padding-block: 5px 8px; }
+  .card-content { padding-bottom: 1px; gap: 2px; }
+  .card-word { font-size: clamp(18px, 12cqi, 22px); }
+  .card-reading, .sound-hint { font-size: 13px; line-height: 1.35; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .card-inner { transition-duration: .01s; }
+@media (max-width: 760px) {
+  .memory-card { --radius: 14px; --speaker: 34px; }
+  .card-back::before { inset: 4px 4px 7px; }
+  .back-corner { top: 9px; left: 10px; font-size: 11px; }
+  .card-front { padding: 5px 6px 8px; }
+  .card-heading { font-size: 11px; }
 }
-.memory-card.phrase-memory { height: 220px; }
-.phrase-memory .card-content { padding: 23px 2px 34px; gap: 8px; overflow-wrap: normal; }
-.phrase-memory.meaning .card-content { padding: 23px 2px 10px; }
-.phrase-memory .card-word,
-.phrase-memory .card-word.medium,
-.phrase-memory .card-word.small { font-size: 19px; line-height: 1.4; letter-spacing: 0; }
-.phrase-memory .card-meaning,
-.phrase-memory .card-meaning.medium,
-.phrase-memory .card-meaning.small { font-size: 18px; line-height: 1.45; }
-.phrase-memory .card-word[lang='ja'] { overflow-wrap: anywhere; }
-.phrase-memory .card-reading { font-size: 14px; line-height: 1.45; }
-@media (max-width: 600px) {
-  .memory-card.phrase-memory { height: 220px; }
-  .phrase-memory .card-content { padding: 24px 3px 34px; gap: 7px; }
-  .phrase-memory.meaning .card-content { padding: 24px 3px 10px; }
-  .phrase-memory .card-word,
-  .phrase-memory .card-word.medium,
-  .phrase-memory .card-word.small { font-size: 16px; line-height: 1.4; }
-  .phrase-memory .card-meaning,
-  .phrase-memory .card-meaning.medium,
-  .phrase-memory .card-meaning.small { font-size: 16px; line-height: 1.45; }
-  .phrase-memory .card-reading { font-size: 13px; line-height: 1.45; }
-  .phrase-memory .card-speaker { width: 28px; height: 28px; }
+@media (prefers-reduced-motion: no-preference) {
+  .matched { animation: pop .35s .12s ease-out; }
+  .matched .reward { animation: sparkle .6s .12s ease-out; }
+  .mismatch { animation: shake .28s .16s ease-out; }
+}
+@keyframes pop {
+  42% { transform: scale(1.04); }
+}
+@keyframes sparkle {
+  from { transform: scale(.3); }
+  30%, 55% { opacity: 1; }
+  to { transform: translateY(-28px) scale(1.12); }
+}
+@keyframes shake {
+  25%, 75% { transform: translateX(-3px); }
+  50% { transform: translateX(3px); }
 }
 </style>
